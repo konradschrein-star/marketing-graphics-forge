@@ -1,0 +1,42 @@
+{
+  "mode": "2d",
+  "title": "Video API Cost With 2× Prompt Retries",
+  "subtitle": "1,000 usable 8s clips (= 2,000 total renders / 16,000s) · verified rate cards & retry billing rules",
+  "date": "November 2026",
+  "footnote": "* All metered APIs bill prompt retries; Runway docs also note discarded/failed renders consume credits",
+  "xTitle": "usable 8s clips per $100 (at 2× retry rate) →  (further right = cheaper)",
+  "yTitle": "retry & failure billing protection ↑",
+  "xMin": 11,
+  "xMax": 5200,
+  "xTicks": [
+    { "v": 15, "label": "15" },
+    { "v": 30, "label": "30" },
+    { "v": 60, "label": "60" },
+    { "v": 125, "label": "125" },
+    { "v": 250, "label": "250" },
+    { "v": 1000, "label": "1,000" },
+    { "v": 3300, "label": "3,300" }
+  ],
+  "bands": [
+    { "yTop": 1.00, "yBot": 0.78, "label": "flat monthly quota · failed jobs auto-refunded" },
+    { "yTop": 0.78, "yBot": 0.50, "label": "pay-per-second · system errors free, prompt retries billed" },
+    { "yTop": 0.50, "yBot": 0.24, "label": "pay-per-second · failed & discarded renders billed" },
+    { "yTop": 0.24, "yBot": 0.00, "label": "prepaid credit packs · per-attempt deductions" }
+  ],
+  "points": [
+    { "name": "Avatarity Starter (Veo 3.1 Lite)", "price": "$30/mo · $0.030/usable", "x": 3333, "y": 0.91, "pos": "left", "avatarity": true, "featured": true, "badge": "0-cost fails" },
+    { "name": "Avatarity Pro (4× headroom)", "price": "$70/mo · up to 4k usable", "x": 1429, "y": 0.84, "pos": "left", "avatarity": true, "featured": true, "secondary": true },
+    { "name": "Vertex AI (Veo 3.1 Std)", "price": "$6,400/mo", "x": 15.6, "y": 0.74, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "fal.ai (Veo 3.1 Fast audio)", "price": "$2,400/mo", "x": 41.7, "y": 0.68, "pos": "left", "chip": "dark-chip", "glyph": "fal", "fs": 9.5 },
+    { "name": "Vertex AI (Veo 3.1 Fast)", "price": "$1,600/mo", "x": 62.5, "y": 0.74, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "Kling v3/v4 Standard", "price": "$1,600/mo", "x": 62.5, "y": 0.61, "pos": "left", "chip": "plain", "glyph": "K" },
+    { "name": "Replicate (Wan / MiniMax)", "price": "$1,280/mo", "x": 78.1, "y": 0.55, "pos": "left", "chip": "plain", "glyph": "R" },
+    { "name": "WaveSpeedAI (720p)", "price": "$1,120/mo", "x": 89.3, "y": 0.55, "pos": "right", "chip": "plain", "glyph": "W" },
+    { "name": "Luma Ray (720p SDR)", "price": "$960/mo", "x": 104.2, "y": 0.68, "pos": "right", "chip": "plain", "glyph": "L" },
+    { "name": "Vertex AI (Veo 3.1 Lite audio)", "price": "$800/mo", "x": 125, "y": 0.61, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "Vertex AI (Veo 3.1 Lite)", "price": "$480/mo", "x": 208.3, "y": 0.74, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "Runway Gen-4.5", "price": "$1,920/mo · $0.12/s", "x": 52.1, "y": 0.40, "pos": "right", "chip": "dark-chip", "glyph": "R" },
+    { "name": "Runway Gen-4 Turbo", "price": "$800/mo · $0.05/s", "x": 125, "y": 0.34, "pos": "right", "chip": "plain", "glyph": "R" },
+    { "name": "Kie.ai (Veo 3.1 Fast)", "price": "$700/mo* · ~$0.35/clip", "x": 142.9, "y": 0.14, "pos": "right", "chip": "muted-chip", "glyph": "K" }
+  ]
+}

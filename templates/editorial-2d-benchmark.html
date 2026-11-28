@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Marketing Graphics Forge — 2D Editorial Benchmark</title>
+  <style>
+    :root {
+      --slate-main:    #7A94B0;
+      --slate-ink:     #4F6782;
+      --slate-light:   #A3B6CB;
+      --slate-darkest: #22303F;
+      --slate-pale:    #C3D0DE;
+      --slate-tint:    #EEF2F6;
+
+      --bg:            #FFFFFF;
+      --panel:         #F4F4F5;
+      --border:        #E4E4E7;
+      --border-strong: #D4D4D8;
+      --text:          #0A0A0B;
+      --text-secondary:#6C6C72;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1400px;
+      height: 1120px;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--text);
+    }
+
+    #canvas {
+      position: relative;
+      width: 1400px;
+      height: 1120px;
+      background: var(--bg);
+    }
+
+    .header {
+      position: absolute;
+      top: 34px;
+      left: 88px;
+      right: 58px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .title {
+      font-size: 33px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 14.8px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .meta-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 4px;
+    }
+
+    .meta-date {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .meta-note {
+      font-size: 11.8px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    #plot-svg {
+      position: absolute;
+      inset: 0;
+      width: 1400px;
+      height: 1120px;
+      pointer-events: none;
+    }
+
+    #nodes-layer {
+      position: absolute;
+      inset: 0;
+      width: 1400px;
+      height: 1120px;
+    }
+
+    .point {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+    }
+
+    .point.label-left {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .icon-box {
+      width: 27px;
+      height: 27px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: -0.03em;
+    }
+
+    .point.dark-chip .icon-box {
+      background: #18181B;
+      border-color: #18181B;
+      color: #FCFCFC;
+    }
+
+    .point.muted-chip .icon-box {
+      background: #F4F4F5;
+      border-color: #D4D4D8;
+      color: #6C6C72;
+    }
+
+    .point.featured .icon-box {
+      width: 33px;
+      height: 33px;
+      border-radius: 8px;
+      background: var(--slate-darkest);
+      border: 1px solid var(--slate-darkest);
+      color: #FCFCFC;
+    }
+
+    .point.featured.secondary .icon-box {
+      width: 30px;
+      height: 30px;
+      background: var(--slate-ink);
+      border-color: var(--slate-ink);
+    }
+
+    .point-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+
+    .point-name {
+      font-size: 14.2px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .point.featured .point-name {
+      font-size: 15.8px;
+      font-weight: 800;
+      color: var(--slate-darkest);
+    }
+
+    .point-price {
+      font-size: 12.8px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+
+    .point.featured .point-price {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-ink);
+    }
+
+    .featured-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      background: var(--slate-tint);
+      border: 1px solid var(--slate-pale);
+      color: var(--slate-ink);
+      font-size: 9.8px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    .y-axis-title {
+      position: absolute;
+      left: 30px;
+      top: 560px;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .x-axis-title {
+      position: absolute;
+      left: 716px;
+      bottom: 42px;
+      transform: translateX(-50%);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .watermark {
+      position: absolute;
+      right: 54px;
+      bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas">
+    <div class="header">
+      <div>
+        <div class="title" id="chart-title"></div>
+        <div class="subtitle" id="chart-subtitle"></div>
+      </div>
+      <div class="meta-right">
+        <div class="meta-date" id="chart-date"></div>
+        <div class="meta-note" id="chart-footnote"></div>
+      </div>
+    </div>
+
+    <svg id="plot-svg" viewBox="0 0 1400 1120"></svg>
+    <div id="nodes-layer"></div>
+
+    <div class="y-axis-title" id="y-axis-title"></div>
+    <div class="x-axis-title" id="x-axis-title"></div>
+
+    <div class="watermark" id="watermark">
+      <svg width="13" height="13" viewBox="0 0 512 512" fill="#4F6782" aria-hidden="true">
+        <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+        <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+        <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+        <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+      </svg>
+      <span id="watermark-text">MADE BY AVATARITY</span>
+    </div>
+  </div>
+
+  <script type="module">
+    await document.fonts.ready;
+
+    const AVATARITY_SVG = `
+      <svg width="19" height="19" viewBox="0 0 512 512" fill="#FCFCFC">
+        <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+        <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+        <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+        <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+      </svg>`;
+
+    const specUrl = new URLSearchParams(window.location.search).get('spec') || '/spec.json';
+    const cfg = await (await fetch(specUrl)).json();
+
+    const LEFT = 92;
+    const RIGHT = 1332;
+    const TOP = 138;
+    const BOTTOM = 1004;
+    const PLOT_W = RIGHT - LEFT;
+    const PLOT_H = BOTTOM - TOP;
+
+    const isLog = cfg.xScale !== 'linear';
+    const xToPx = (val) => {
+      if (isLog) {
+        const lMin = Math.log10(cfg.xMin);
+        const lMax = Math.log10(cfg.xMax);
+        return LEFT + ((Math.log10(val) - lMin) / (lMax - lMin)) * PLOT_W;
+      }
+      return LEFT + ((val - cfg.xMin) / (cfg.xMax - cfg.xMin)) * PLOT_W;
+    };
+    const yToPx = (val) => BOTTOM - val * PLOT_H;
+
+    document.getElementById('chart-title').textContent = cfg.title;
+    document.getElementById('chart-subtitle').textContent = cfg.subtitle;
+    document.getElementById('chart-date').textContent = cfg.date || 'November 2026';
+    document.getElementById('chart-footnote').textContent = cfg.footnote || '';
+    document.getElementById('x-axis-title').textContent = cfg.xTitle;
+    document.getElementById('y-axis-title').textContent = cfg.yTitle;
+    if (cfg.watermark) {
+      document.getElementById('watermark-text').textContent = cfg.watermark;
+    }
+
+    const svg = document.getElementById('plot-svg');
+    const NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}, parent = svg) {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      parent.appendChild(node);
+      return node;
+    }
+
+    cfg.bands.forEach((b, i) => {
+      if (i > 0) {
+        const yPx = yToPx(b.yTop);
+        el('line', {
+          x1: LEFT + 2, y1: yPx, x2: RIGHT, y2: yPx,
+          stroke: '#D4D4D8', 'stroke-width': '1.35', 'stroke-dasharray': '6 6',
+        });
+      }
+      const labelY = yToPx(b.yBot) - 15;
+      const t = el('text', {
+        x: LEFT + 14, y: labelY, fill: '#6C6C72',
+        'font-size': '13', 'font-weight': '500', 'font-family': 'Inter, sans-serif',
+      });
+      t.textContent = b.label;
+    });
+
+    el('line', { x1: LEFT, y1: BOTTOM, x2: LEFT, y2: TOP - 16, stroke: '#0A0A0B', 'stroke-width': '2' });
+    el('polygon', { points: `${LEFT},${TOP - 28} ${LEFT - 5.5},${TOP - 13} ${LEFT + 5.5},${TOP - 13}`, fill: '#0A0A0B' });
+
+    el('line', { x1: LEFT, y1: BOTTOM, x2: RIGHT + 12, y2: BOTTOM, stroke: '#0A0A0B', 'stroke-width': '2' });
+    el('polygon', { points: `${RIGHT + 24},${BOTTOM} ${RIGHT + 9},${BOTTOM - 5.5} ${RIGHT + 9},${BOTTOM + 5.5}`, fill: '#0A0A0B' });
+
+    for (const tk of cfg.xTicks) {
+      const xPx = xToPx(tk.v);
+      el('line', { x1: xPx, y1: BOTTOM, x2: xPx, y2: BOTTOM + 7, stroke: '#A1A1AA', 'stroke-width': '1.5' });
+      const t = el('text', {
+        x: xPx, y: BOTTOM + 26, 'text-anchor': 'middle', fill: '#6C6C72',
+        'font-size': '13', 'font-weight': '500', 'font-family': 'Inter, sans-serif',
+      });
+      t.textContent = tk.label;
+    }
+
+    const layer = document.getElementById('nodes-layer');
+    const renderedBoxes = [];
+
+    for (const p of cfg.points) {
+      const px = xToPx(p.x);
+      const py = yToPx(p.y);
+
+      const div = document.createElement('div');
+      const posCls = p.pos === 'left' ? 'label-left' : '';
+      const chipCls = p.chip || '';
+      const featCls = p.featured ? (p.secondary ? 'featured secondary' : 'featured') : '';
+      div.className = `point ${posCls} ${chipCls} ${featCls}`.trim();
+      div.style.left = `${px}px`;
+      div.style.top = `${py}px`;
+
+      const iconHtml = p.avatarity
+        ? `<div class="icon-box">${AVATARITY_SVG}</div>`
+        : `<div class="icon-box" style="${p.fs ? `font-size:${p.fs}px;` : ''}">${p.glyph || '•'}</div>`;
+      const badgeHtml = p.badge ? `<span class="featured-pill">${p.badge}</span>` : '';
+      div.innerHTML = `
+        ${iconHtml}
+        <div class="point-text">
+          <div class="point-name">${p.name}${badgeHtml}</div>
+          <div class="point-price">${p.price}</div>
+        </div>
+      `;
+      layer.appendChild(div);
+
+      const iconRect = div.querySelector('.icon-box').getBoundingClientRect();
+      div.style.left = `${px + (px - (iconRect.left + iconRect.width / 2))}px`;
+      div.style.top = `${py + (py - (iconRect.top + iconRect.height / 2))}px`;
+
+      renderedBoxes.push({ name: p.name, rect: div.getBoundingClientRect() });
+    }
+
+    let overlaps = 0;
+    const overlapPairs = [];
+    for (let i = 0; i < renderedBoxes.length; i++) {
+      for (let j = i + 1; j < renderedBoxes.length; j++) {
+        const a = renderedBoxes[i].rect;
+        const b = renderedBoxes[j].rect;
+        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ox > 2 && oy > 2) {
+          overlaps++;
+          overlapPairs.push(`${renderedBoxes[i].name} <-> ${renderedBoxes[j].name}`);
+        }
+      }
+    }
+
+    window.__OVERLAPS = overlaps;
+    window.__COVERS = 0;
+    window.__OVERLAP_PAIRS = overlapPairs;
+    window.__READY = true;
+  </script>
+</body>
+</html>

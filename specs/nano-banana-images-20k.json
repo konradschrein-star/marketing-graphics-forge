@@ -1,0 +1,42 @@
+{
+  "mode": "2d",
+  "title": "Nano Banana & 1K Image APIs — 20,000 / Mo",
+  "subtitle": "20,000 × 1K images per month · exact same-model rate cards across providers",
+  "date": "November 2026",
+  "footnote": "* Published per-image API rate × 20,000 or flat monthly plan · verified November 2026",
+  "xTitle": "1K images per $10 at 20,000/mo workload →  (further right = cheaper)",
+  "yTitle": "model family & billing structure ↑",
+  "xMin": 45,
+  "xMax": 4200,
+  "xTicks": [
+    { "v": 65, "label": "65" },
+    { "v": 125, "label": "125" },
+    { "v": 250, "label": "250" },
+    { "v": 500, "label": "500" },
+    { "v": 1000, "label": "1,000" },
+    { "v": 2500, "label": "2,500+" }
+  ],
+  "bands": [
+    { "yTop": 1.00, "yBot": 0.78, "label": "Nano Banana Pro & 2.1 · flat monthly (+8k videos)" },
+    { "yTop": 0.78, "yBot": 0.52, "label": "Nano Banana Pro (Gemini 3 Pro Image) · per-image" },
+    { "yTop": 0.52, "yBot": 0.26, "label": "Nano Banana 2.1 (Flash Image) · per-image" },
+    { "yTop": 0.26, "yBot": 0.00, "label": "other 1K image APIs · per-image" }
+  ],
+  "points": [
+    { "name": "Avatarity Pro (Nano Banana Pro / 2.1)", "price": "$70/mo · $0.0035/img", "x": 2857, "y": 0.90, "pos": "left", "avatarity": true, "featured": true, "badge": "20k cap" },
+    { "name": "fal.ai & Replicate (NB Pro)", "price": "$3,000/mo · $0.150/img", "x": 66.7, "y": 0.73, "pos": "right", "chip": "dark-chip", "glyph": "fal", "fs": 9.5 },
+    { "name": "OpenRouter (NB Pro)", "price": "$2,840/mo · $0.142/img", "x": 70.4, "y": 0.65, "pos": "right", "chip": "plain", "glyph": "OR", "fs": 9.5 },
+    { "name": "Google Gemini API (NB Pro)", "price": "$2,680/mo · $0.134/img", "x": 74.6, "y": 0.58, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "Vertex AI Batch (50% off)", "price": "$1,340/mo · $0.067/img", "x": 149.3, "y": 0.71, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "fal.ai (Nano Banana 2.1)", "price": "$900/mo · ~$0.045/img", "x": 222, "y": 0.45, "pos": "left", "chip": "plain", "glyph": "fal", "fs": 9.5 },
+    { "name": "OpenRouter (Nano Banana 2.1)", "price": "$700/mo · ~$0.035/img", "x": 286, "y": 0.46, "pos": "right", "chip": "plain", "glyph": "OR", "fs": 9.5 },
+    { "name": "Google Gemini API (Nano Banana 2.1)", "price": "$680/mo · $0.034/img", "x": 294, "y": 0.37, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "Kie.ai (Nano Banana 2.1)", "price": "$400/mo* · ~$0.020/img", "x": 500, "y": 0.42, "pos": "right", "chip": "plain", "glyph": "K" },
+    { "name": "Ideogram Default", "price": "$1,200/mo · $0.060/img", "x": 167, "y": 0.21, "pos": "left", "chip": "plain", "glyph": "Id", "fs": 10 },
+    { "name": "OpenAI GPT Image (High)", "price": "$1,060/mo · $0.053/img", "x": 189, "y": 0.13, "pos": "left", "chip": "dark-chip", "glyph": "◎", "fs": 13 },
+    { "name": "FLUX Pro (1K)", "price": "$960/mo · $0.048/img", "x": 208, "y": 0.20, "pos": "right", "chip": "plain", "glyph": "BF", "fs": 9.5 },
+    { "name": "Recraft V4 Standard", "price": "$800/mo · $0.040/img", "x": 250, "y": 0.12, "pos": "right", "chip": "plain", "glyph": "R" },
+    { "name": "OpenAI GPT Image (Med)", "price": "$260/mo · $0.013/img", "x": 769, "y": 0.20, "pos": "right", "chip": "dark-chip", "glyph": "◎", "fs": 13 },
+    { "name": "Runware (routed FLUX)", "price": "$240/mo* · $0.012/img", "x": 833, "y": 0.11, "pos": "right", "chip": "muted-chip", "glyph": "RW", "fs": 9.5 }
+  ]
+}

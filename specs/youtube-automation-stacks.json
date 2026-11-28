@@ -1,0 +1,41 @@
+{
+  "mode": "2d",
+  "title": "YouTube Automation Stacks (Video + Images)",
+  "subtitle": "2,000 × 8s videos (16,000s) + 5,000 × 1K images / month · exact combined public API bills",
+  "date": "November 2026",
+  "footnote": "* Exact combined video + image rate card totals · Avatarity Starter ($30) matches 2k vid + 5k img",
+  "xTitle": "full monthly pipelines per $1,000 →  (further right = cheaper)",
+  "yTitle": "stack integration & billing simplicity ↑",
+  "xMin": 0.11,
+  "xMax": 52,
+  "xTicks": [
+    { "v": 0.15, "label": "0.15×" },
+    { "v": 0.3, "label": "0.3×" },
+    { "v": 0.6, "label": "0.6×" },
+    { "v": 1.2, "label": "1.2×" },
+    { "v": 3, "label": "3×" },
+    { "v": 10, "label": "10×" },
+    { "v": 30, "label": "30×+" }
+  ],
+  "bands": [
+    { "yTop": 1.00, "yBot": 0.78, "label": "single flat plan · video + image + 1080p upscale" },
+    { "yTop": 0.78, "yBot": 0.52, "label": "single cloud vendor · metered per-unit" },
+    { "yTop": 0.52, "yBot": 0.26, "label": "2-vendor API stack · metered per-unit" },
+    { "yTop": 0.26, "yBot": 0.00, "label": "prepaid credit router stack" }
+  ],
+  "points": [
+    { "name": "Avatarity Starter", "price": "$30/mo · 2k vid + 5k img", "x": 33.3, "y": 0.92, "pos": "left", "avatarity": true, "featured": true, "badge": "exact match" },
+    { "name": "Avatarity Pro", "price": "$70/mo · 8k vid + 20k img", "x": 14.3, "y": 0.85, "pos": "left", "avatarity": true, "featured": true, "secondary": true, "badge": "4× headroom" },
+    { "name": "Avatarity Dedicated", "price": "$400/mo · private node", "x": 2.5, "y": 0.89, "pos": "left", "avatarity": true, "featured": true, "secondary": true },
+    { "name": "Vertex Veo 3.1 Std + NB Pro", "price": "$7,070/mo", "x": 0.141, "y": 0.72, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "fal.ai Veo Fast + NB Pro", "price": "$3,150/mo", "x": 0.317, "y": 0.65, "pos": "right", "chip": "dark-chip", "glyph": "fal", "fs": 9.5 },
+    { "name": "Vertex Veo 3.1 Fast + Flash Img", "price": "$1,770/mo", "x": 0.565, "y": 0.71, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "Vertex Veo 3.1 Lite (audio) + Img", "price": "$970/mo", "x": 1.03, "y": 0.63, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "Vertex Veo 3.1 Lite (no audio) + Img", "price": "$650/mo", "x": 1.54, "y": 0.57, "pos": "right", "chip": "dark-chip", "glyph": "G" },
+    { "name": "Runway Gen-4.5 + Ideogram", "price": "$2,220/mo", "x": 0.45, "y": 0.47, "pos": "right", "chip": "dark-chip", "glyph": "R" },
+    { "name": "Kling Std + FLUX Pro", "price": "$1,840/mo", "x": 0.543, "y": 0.39, "pos": "right", "chip": "plain", "glyph": "K" },
+    { "name": "WaveSpeed + Runware", "price": "$1,180/mo", "x": 0.847, "y": 0.43, "pos": "right", "chip": "plain", "glyph": "W" },
+    { "name": "Runway Turbo + GPT Img Med", "price": "$865/mo", "x": 1.156, "y": 0.32, "pos": "right", "chip": "plain", "glyph": "R" },
+    { "name": "Kie.ai (Veo Fast + NB 2.1)", "price": "$800/mo*", "x": 1.25, "y": 0.15, "pos": "right", "chip": "muted-chip", "glyph": "K" }
+  ]
+}
