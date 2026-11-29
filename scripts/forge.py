@@ -88,6 +88,9 @@ def render_chart(
     if mode == "2d":
         template = "editorial-2d-benchmark.html"
         viewport = {"width": 1400, "height": 1120}
+    elif mode == "receipt":
+        template = "use-case-receipt.html"
+        viewport = {"width": 1400, "height": 920}
     elif mode == "3d":
         template = "isometric-3d-cube.html"
         viewport = {"width": 1600, "height": 1000}
@@ -151,7 +154,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Marketing Graphics Forge Renderer")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    for mode in ("2d", "3d"):
+    for mode in ("2d", "3d", "receipt"):
         p_mode = sub.add_parser(mode, help=f"Render a {mode.upper()} graphic from a JSON spec")
         p_mode.add_argument("--spec", required=True, help="Path to JSON chart spec")
         p_mode.add_argument("--out", required=True, help="Output PNG path")
@@ -167,7 +170,7 @@ def main() -> None:
     args = parser.parse_args()
     three_dir = find_three_dir(getattr(args, "three_dir", None))
 
-    if args.cmd in ("2d", "3d"):
+    if args.cmd in ("2d", "3d", "receipt"):
         render_chart(
             mode=args.cmd,
             spec_path=Path(args.spec).resolve(),

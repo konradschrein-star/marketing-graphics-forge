@@ -12,7 +12,9 @@ Deterministic pipeline for turning verified market data or viral 2D charts into 
 Pick the chart engine by data shape:
 
 1. **2D Editorial Benchmark (`2d`)** — Log-scale X-axis (cost efficiency, further right = cheaper) vs. objective, verifiable Y-axis tier bands (billing model, bundled features, retry policy, model family). Use [`templates/editorial-2d-benchmark.html`](templates/editorial-2d-benchmark.html).
-2. **True Isometric 3D XYZ Graph (`3d`)** — Three.js `OrthographicCamera` 3-wall coordinate cube (`X × Z` floor + `Y` elevation with continuous Green → Yellow → Red colorbar, vertical drop-lines, and a zero-overlap label solver). Use [`templates/isometric-3d-cube.html`](templates/isometric-3d-cube.html).
+2. **Use-Case Cost Receipt (`receipt`)** — Plain-English 3-card real-output cost breakdown (zero infra jargon; shows actual generated outputs + exact dollar receipts vs. metered APIs). Read [`references/copywriting-rules.md`](references/copywriting-rules.md) and use [`templates/use-case-receipt.html`](templates/use-case-receipt.html).
+3. **True Isometric 3D XYZ Graph (`3d`)** — Three.js `OrthographicCamera` 3-wall coordinate cube (`X × Z` floor + `Y` elevation with continuous Green → Yellow → Red colorbar, vertical drop-lines, and a zero-overlap label solver). Use [`templates/isometric-3d-cube.html`](templates/isometric-3d-cube.html).
+4. **Animated Promo Video (`hyperframes`)** — Pair any static 2D/3D chart with `/hyperframes` where **Frame 0 (`0.00s`–`0.65s`)** IS the exact crisp static chart (maximizing X feed click-through), then dives into animated callouts, real 1080p product footage, plain-English cost receipts, and a clean Avatarity end card.
 
 ## Procedure
 

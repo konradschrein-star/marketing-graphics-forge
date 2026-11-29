@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Marketing Graphics Forge — Use-Case Cost Receipts</title>
+  <style>
+    :root {
+      --slate-main:    #7A94B0;
+      --slate-ink:     #4F6782;
+      --slate-darkest: #22303F;
+      --slate-pale:    #C3D0DE;
+      --slate-tint:    #EEF2F6;
+
+      --bg:            #FFFFFF;
+      --panel:         #F4F4F5;
+      --border:        #E4E4E7;
+      --border-strong: #D4D4D8;
+      --text:          #0A0A0B;
+      --text-secondary:#6C6C72;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1400px;
+      height: 920px;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--text);
+    }
+
+    #canvas {
+      position: relative;
+      width: 1400px;
+      height: 920px;
+      background: var(--bg);
+      padding: 44px 52px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--slate-darkest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .subtitle strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .header-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .offer-pill {
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: var(--slate-tint);
+      border: 1px solid var(--slate-pale);
+      color: var(--slate-darkest);
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .date-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      background: #18181B;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(10, 10, 11, 0.82);
+      color: #FCFCFC;
+      font-family: "Geist Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .card-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 16px;
+    }
+
+    .uc-kicker {
+      font-family: "Geist Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+
+    .uc-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.18;
+    }
+
+    .uc-desc {
+      margin-top: 6px;
+      font-size: 13.8px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .receipt {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .receipt-divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .price-compare {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 2px;
+    }
+
+    .av-price-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .av-price {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--slate-darkest);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin-top: 3px;
+    }
+
+    .other-price-box {
+      text-align: right;
+    }
+
+    .other-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .other-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: #6C6C72;
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .footer-left strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .watermark {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "Geist Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-darkest);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas">
+    <div class="header">
+      <div>
+        <div class="title-row">
+          <span class="logo-box">
+            <svg width="21" height="21" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+              <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+              <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+              <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+              <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+            </svg>
+          </span>
+          <div class="title" id="title"></div>
+        </div>
+        <div class="subtitle" id="subtitle"></div>
+      </div>
+
+      <div class="header-right">
+        <div class="offer-pill" id="offer-pill"></div>
+        <div class="date-note" id="date-note"></div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="footer">
+      <div class="footer-left" id="footer-note"></div>
+      <div class="watermark">
+        <svg width="14" height="14" viewBox="0 0 512 512" fill="#4F6782" aria-hidden="true">
+          <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+          <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+          <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+          <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+        </svg>
+        <span>AVATARITY.DEV</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    await document.fonts.ready;
+    const specUrl = new URLSearchParams(window.location.search).get('spec') || '/spec.json';
+    const spec = await (await fetch(specUrl)).json();
+
+    document.getElementById('title').textContent = spec.title;
+    document.getElementById('subtitle').innerHTML = spec.subtitleHtml;
+    document.getElementById('offer-pill').textContent = spec.offerPill;
+    document.getElementById('date-note').textContent = spec.dateNote;
+    document.getElementById('footer-note').innerHTML = spec.footerHtml;
+
+    const grid = document.getElementById('grid');
+    for (const card of spec.cards) {
+      const rowsHtml = card.rows.map((r) => `
+        <div class="receipt-row">
+          <span>${r.label}</span>
+          <strong>${r.value}</strong>
+        </div>
+      `).join('');
+
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = `
+        <div class="thumb-wrap">
+          <img src="${card.image}" alt="" />
+          <div class="thumb-badge">${card.badge}</div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="uc-kicker">${card.kicker}</div>
+            <div class="uc-title">${card.title}</div>
+            <div class="uc-desc">${card.desc}</div>
+          </div>
+          <div class="receipt">
+            ${rowsHtml}
+            <div class="receipt-divider"></div>
+            <div class="price-compare">
+              <div>
+                <div class="av-price-label">${card.priceLabel}</div>
+                <div class="av-price">${card.avatarityPrice}</div>
+              </div>
+              <div class="other-price-box">
+                <div class="other-label">${card.compareLabel}</div>
+                <div class="other-price">${card.comparePrice}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(el);
+    }
+
+    // Wait for all images to decode cleanly
+    await Promise.all(Array.from(document.images).map((img) => img.decode().catch(() => {})));
+    window.__OVERLAPS = 0;
+    window.__COVERS = 0;
+    window.__OVERLAP_PAIRS = [];
+    window.__READY = true;
+  </script>
+</body>
+</html>
