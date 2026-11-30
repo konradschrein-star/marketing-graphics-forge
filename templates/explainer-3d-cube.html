@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Faceless YouTube Niches — 3D Editorial Explainer</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --slate-main: #7A94B0;
+        --slate-ink: #4F6782;
+        --slate-light: #A3B6CB;
+        --slate-darkest: #22303F;
+        --slate-pale: #C3D0DE;
+        --slate-tint: #EEF2F6;
+
+        --bg: #FFFFFF;
+        --panel: #F4F4F5;
+        --border: #E4E4E7;
+        --text: #0A0A0B;
+        --text-secondary: #52525B;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #FFFFFF;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        color: var(--text);
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #FFFFFF;
+      }
+
+      #webgl {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+        z-index: 1;
+      }
+
+      /* Full-graph chrome (Frame 0 + Finale) */
+      #chrome-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+      }
+
+      #leaders {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      #labels-full {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 14;
+      }
+
+      #axis-labels {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 12;
+      }
+
+      /* Spotlight floating labels (only active 4-6 nodes during each chapter) */
+      #labels-spot {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 22;
+      }
+
+      .header {
+        position: absolute;
+        top: 26px;
+        left: 48px;
+        right: 48px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .title-block { display: flex; flex-direction: column; gap: 6px; }
+      .title-row { display: flex; align-items: center; gap: 14px; }
+      .brand-icon-pill {
+        width: 40px; height: 40px; border-radius: 10px; background: var(--slate-darkest);
+        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .title { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.05; }
+      .brand-tag {
+        display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 7px;
+        background: var(--slate-tint); border: 1px solid var(--slate-pale); color: var(--slate-ink);
+        font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      }
+      .subtitle { font-size: 15px; font-weight: 500; color: #6C6C72; letter-spacing: -0.01em; }
+      .subtitle strong { color: var(--text); font-weight: 600; }
+
+      .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 2px; }
+      .brand-url { font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700; color: var(--slate-ink); letter-spacing: 0.03em; }
+      .credit { font-size: 13px; font-weight: 500; color: #6C6C72; }
+      .credit strong { color: var(--text); font-weight: 600; }
+
+      .colorbar-card {
+        position: absolute; right: 44px; top: 126px;
+        display: flex; flex-direction: column; align-items: center; gap: 9px;
+        padding: 14px 15px; background: #FCFCFC; border: 1px solid var(--border); border-radius: 12px;
+      }
+      .cb-title {
+        font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--slate-darkest); text-align: center; line-height: 1.28;
+      }
+      .cb-body { display: flex; align-items: stretch; gap: 9px; }
+      .cb-bar {
+        width: 16px; height: 210px; border-radius: 8px;
+        background: linear-gradient(to bottom, #15803d 0%, #16a34a 18%, #65a30d 34%, #eab308 52%, #f97316 70%, #ef4444 86%, #b91c1c 100%);
+        border: 1px solid rgba(10, 10, 11, 0.08);
+      }
+      .cb-ticks { display: flex; flex-direction: column; justify-content: space-between; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+      .cb-tick-row { display: flex; flex-direction: column; gap: 2px; }
+      .cb-tick-sub { font-size: 9.5px; font-weight: 600; color: #6C6C72; }
+      .cb-note { font-size: 10px; font-weight: 500; color: #6C6C72; text-align: center; line-height: 1.32; max-width: 118px; border-top: 1px solid var(--border); padding-top: 8px; }
+
+      .watermark {
+        position: absolute; right: 48px; bottom: 104px; display: inline-flex; align-items: center; gap: 8px;
+        padding: 7px 13px; border-radius: 9px; background: var(--slate-tint); border: 1px solid var(--slate-pale);
+      }
+      .watermark-text { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--slate-ink); letter-spacing: 0.03em; }
+      .watermark-text strong { font-weight: 700; color: var(--slate-darkest); }
+
+      .insights {
+        position: absolute; left: 48px; right: 48px; bottom: 20px;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      }
+      .insight-card {
+        display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px;
+        border-radius: 10px; background: var(--panel); border: 1px solid var(--border);
+      }
+      .insight-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+      .insight-heading { font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+      .insight-text { font-size: 11.5px; font-weight: 500; color: #6C6C72; line-height: 1.32; font-variant-numeric: tabular-nums; }
+      .insight-text strong { color: var(--text); font-weight: 600; }
+
+      .axis-tick {
+        position: absolute; transform: translate(-50%, -50%); font-size: 13px; font-weight: 700;
+        color: #6C6C72; font-variant-numeric: tabular-nums; white-space: nowrap;
+        text-shadow: 0 0 5px #ffffff, 0 0 5px #ffffff;
+      }
+      .axis-name {
+        position: absolute; transform: translate(-50%, -50%); font-size: 14.5px; font-weight: 800;
+        letter-spacing: 0.02em; color: var(--text); white-space: nowrap;
+        background: rgba(255, 255, 255, 0.94); padding: 3px 8px; border-radius: 6px;
+      }
+      .axis-sub { font-weight: 600; color: #6C6C72; font-size: 13px; letter-spacing: 0; }
+
+      .niche-label {
+        position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 1.5px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.92);
+        white-space: nowrap; line-height: 1.06;
+      }
+      .niche-name { font-size: 11.2px; font-weight: 700; color: var(--text); letter-spacing: -0.015em; }
+      .niche-meta { display: flex; align-items: center; gap: 4px; margin-top: 1px; font-variant-numeric: tabular-nums; }
+      .niche-rpm { font-size: 10px; font-weight: 600; color: #6C6C72; }
+      .niche-risk { font-size: 9.8px; font-weight: 800; }
+
+      /* Larger crisp spotlight pill labels projected live onto active 3D nodes */
+      .spot-label {
+        position: absolute;
+        transform: translate(-50%, -100%);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 2px solid #E4E4E7;
+        box-shadow: 0 8px 24px rgba(10, 10, 11, 0.10);
+        white-space: nowrap;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      .spot-name {
+        font-size: 19px;
+        font-weight: 800;
+        color: #0A0A0B;
+        letter-spacing: -0.02em;
+      }
+      .spot-rpm {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        font-weight: 700;
+        color: #52525B;
+        font-variant-numeric: tabular-nums;
+      }
+      .spot-risk {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 15px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 6px;
+        color: #FFFFFF;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Left Editorial Commentary Column (Pure #FFFFFF air + crisp 3D-animated black type) */
+      #editorial-layer {
+        position: absolute;
+        left: 84px;
+        top: 0;
+        bottom: 0;
+        width: 610px;
+        display: flex;
+        align-items: center;
+        z-index: 30;
+        pointer-events: none;
+        perspective: 1100px;
+      }
+
+      .ed-chapter {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        opacity: 0;
+        transform-style: preserve-3d;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.90) 82%, rgba(255, 255, 255, 0) 100%);
+        padding: 28px 40px 28px 0;
+      }
+
+      .ed-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 18px;
+        border-radius: 10px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+
+      .ed-badge.red { background: #FEF2F2; color: #B91C1C; border: 1.5px solid #FECACA; }
+      .ed-badge.grey { background: #F4F4F5; color: #3F3F46; border: 1.5px solid #D4D4D8; }
+      .ed-badge.amber { background: #FFFBEB; color: #B45309; border: 1.5px solid #FDE68A; }
+      .ed-badge.green { background: #F0FDF4; color: #15803D; border: 1.5px solid #BBF7D0; }
+
+      .ed-headline {
+        font-size: 86px;
+        font-weight: 900;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+        color: #0A0A0B;
+        transform-origin: 0% 100%;
+      }
+
+      .ed-rule {
+        width: 88px;
+        height: 5px;
+        border-radius: 3px;
+        margin: 28px 0 24px 0;
+        transform-origin: 0% 50%;
+      }
+
+      .ed-body {
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 1.32;
+        letter-spacing: -0.015em;
+        color: #3F3F46;
+        max-width: 560px;
+      }
+
+      .ed-body strong {
+        color: #0A0A0B;
+        font-weight: 700;
+      }
+
+      /* Understated Value-First White End Card (Big black letters on pure white) */
+      #endcard-layer {
+        position: absolute;
+        inset: 0;
+        background: #FFFFFF;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        perspective: 1100px;
+      }
+
+      #end-mark {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        background: #22303F;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 34px;
+      }
+
+      #end-headline {
+        font-size: 80px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1.06;
+        color: #0A0A0B;
+        max-width: 1400px;
+      }
+
+      #end-headline span {
+        color: #4F6782;
+      }
+
+      #end-sub {
+        margin-top: 26px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 30px;
+        font-weight: 600;
+        color: #52525B;
+        letter-spacing: 0.01em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.6" data-width="1920" data-height="1080">
+      <!-- Live 1920x1080 Three.js WebGL canvas (ZERO pixelation at any zoom!) -->
+      <canvas id="webgl" data-layout-ignore="true"></canvas>
+
+      <!-- Axis labels (projected dynamically as the 3D camera moves) -->
+      <div id="axis-labels" data-layout-ignore="true"></div>
+
+      <!-- Full-graph chrome & 50 collision-free labels (Frame 0 + Finale) -->
+      <div id="chrome-layer" data-layout-ignore="true">
+        <svg id="leaders" viewBox="0 0 1920 1080"></svg>
+        <div id="labels-full"></div>
+
+        <div class="header">
+          <div class="title-block">
+            <div class="title-row">
+              <span class="brand-icon-pill">
+                <svg width="24" height="24" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+                  <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+                  <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+                  <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+                  <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+                </svg>
+              </span>
+              <div class="title" id="chart-title"></div>
+              <span class="brand-tag" id="brand-tag">AVATARITY RESEARCH</span>
+            </div>
+            <div class="subtitle" id="chart-subtitle"></div>
+          </div>
+
+          <div class="header-right">
+            <div class="brand-url" id="brand-url">AVATARITY.DEV</div>
+            <div class="credit" id="chart-credit"></div>
+          </div>
+        </div>
+
+        <div class="colorbar-card">
+          <div class="cb-title">3rd Axis<br />(Height)</div>
+          <div class="cb-body">
+            <div class="cb-bar"></div>
+            <div class="cb-ticks" id="cb-ticks"></div>
+          </div>
+          <div class="cb-note" id="cb-note"></div>
+        </div>
+
+        <div class="watermark">
+          <svg width="16" height="16" viewBox="0 0 512 512" fill="#22303F" aria-hidden="true">
+            <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+            <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+            <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+            <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+          </svg>
+          <span class="watermark-text">MADE BY <strong>AVATARITY</strong></span>
+        </div>
+
+        <div class="insights" id="insights"></div>
+      </div>
+
+      <!-- Large spotlight labels + crisp connector lines for currently highlighted 3D niches -->
+      <svg id="spot-leaders" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:21;" data-layout-ignore="true"></svg>
+      <div id="labels-spot" data-layout-ignore="true"></div>
+
+      <!-- Left Editorial Commentary Column (big black 3D-animated typography on #FFFFFF) -->
+      <div id="editorial-layer">
+        <div class="ed-chapter" id="ch-0">
+          <div class="ed-badge red">01 · HIGH RPM · HIGH RISK</div>
+          <div class="ed-headline">Risky AF.</div>
+          <div class="ed-rule" style="background: #DC2626;"></div>
+          <div class="ed-body"><strong>$7 RPM</strong> looks easy — until YouTube kills the channel fast.</div>
+        </div>
+
+        <div class="ed-chapter" id="ch-1">
+          <div class="ed-badge grey">02 · HARD WORK · LOW PAY</div>
+          <div class="ed-headline">All grind,<br />tiny payout.</div>
+          <div class="ed-rule" style="background: #71717A;"></div>
+          <div class="ed-body">Heavy editing for <strong>$2–$3 RPM</strong>. Big views, brutal payout.</div>
+        </div>
+
+        <div class="ed-chapter" id="ch-2">
+          <div class="ed-badge amber">03 · HIGH PAY · MEDIUM RISK</div>
+          <div class="ed-headline">Pays huge —<br />watch the rules.</div>
+          <div class="ed-rule" style="background: #CA8A04;"></div>
+          <div class="ed-body">Up to <strong>$8 RPM</strong> — just keep scripts original, not slop.</div>
+        </div>
+
+        <div class="ed-chapter" id="ch-3">
+          <div class="ed-badge green">04 · HIGH RPM · LOW RISK</div>
+          <div class="ed-headline">The actual<br />sweet spot.</div>
+          <div class="ed-rule" style="background: #16A34A;"></div>
+          <div class="ed-body">Brand-safe topics that <strong>keep ads</strong> and compound for years.</div>
+        </div>
+      </div>
+
+      <!-- Understated Value-First White End Card (Big black letters on pure white) -->
+      <div id="endcard-layer">
+        <div id="end-mark">
+          <svg width="42" height="42" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+            <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+            <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+            <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+            <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+          </svg>
+        </div>
+        <div id="end-headline">All of them are supplied by<br /><span>Avatarity.dev</span></div>
+        <div id="end-sub">Veo 3.1 + Nano Banana API · Plans from $30/mo</div>
+      </div>
+
+      <!-- Tasteful Tactile Editorial SFX (Zero EDM, Zero Loud Ads) -->
+      <audio id="sfx_reset" class="clip" src="assets/sfx/reset_cascade.wav" data-start="0.48" data-duration="0.95" data-volume="0.55" data-track-index="10"></audio>
+      <audio id="sfx_glide_1" class="clip" src="assets/sfx/glide.wav" data-start="1.35" data-duration="0.68" data-volume="0.48" data-track-index="11"></audio>
+      <audio id="sfx_pops_1" class="clip" src="assets/sfx/trap_pops.wav" data-start="1.85" data-duration="1.10" data-volume="0.62" data-track-index="12"></audio>
+
+      <audio id="sfx_glide_2" class="clip" src="assets/sfx/glide.wav" data-start="6.35" data-duration="0.68" data-volume="0.48" data-track-index="11"></audio>
+      <audio id="sfx_pops_2" class="clip" src="assets/sfx/cluster_pops.wav" data-start="6.85" data-duration="1.10" data-volume="0.58" data-track-index="12"></audio>
+
+      <audio id="sfx_glide_3" class="clip" src="assets/sfx/glide.wav" data-start="11.15" data-duration="0.68" data-volume="0.48" data-track-index="11"></audio>
+      <audio id="sfx_pops_3" class="clip" src="assets/sfx/cluster_pops.wav" data-start="11.65" data-duration="1.10" data-volume="0.60" data-track-index="12"></audio>
+
+      <audio id="sfx_glide_4" class="clip" src="assets/sfx/glide.wav" data-start="15.95" data-duration="0.68" data-volume="0.48" data-track-index="11"></audio>
+      <audio id="sfx_pops_4" class="clip" src="assets/sfx/winner_pops.wav" data-start="16.45" data-duration="1.25" data-volume="0.64" data-track-index="12"></audio>
+
+      <audio id="sfx_glide_5" class="clip" src="assets/sfx/glide.wav" data-start="21.15" data-duration="0.68" data-volume="0.48" data-track-index="11"></audio>
+      <audio id="sfx_build" class="clip" src="assets/sfx/build_cascade.wav" data-start="21.65" data-duration="1.35" data-volume="0.60" data-track-index="12"></audio>
+
+      <audio id="sfx_resolve" class="clip" src="assets/sfx/resolve.wav" data-start="24.45" data-duration="2.60" data-volume="0.65" data-track-index="13"></audio>
+    </div>
+
+    <script type="module">
+      import * as THREE from "./assets/vendor/three.module.js";
+
+      const WIDTH = 1920;
+      const HEIGHT = 1080;
+      const DURATION = 27.6;
+
+      // Smooth deterministic easing helpers
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+      const easeOutBack = (x) => {
+        const c1 = 1.55;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      };
+      const smoothRange = (t, t0, t1, ease = easeOutCubic) => {
+        if (t <= t0) return 0;
+        if (t >= t1) return 1;
+        return ease((t - t0) / (t1 - t0));
+      };
+
+      // Editorial story chapters — each selects real niches by exact name
+      const CHAPTERS = [
+        {
+          id: "ch-0",
+          start: 1.40,
+          end: 6.40,
+          popStart: 1.85,
+          niches: ["Reddit stories", "AI life stories", "Stoicism", "Police bodycam", "Rap news"],
+          camBasePos: new THREE.Vector3(-19.0, 14.5, 29.0),
+          camOrbitDeg: 9,
+          zoom: 1.58,
+          rightShiftPx: 330,
+        },
+        {
+          id: "ch-1",
+          start: 6.40,
+          end: 11.20,
+          popStart: 6.85,
+          niches: ["Kids content", "Minecraft", "Video games", "Roblox", "Movie recaps", "Soccer"],
+          camBasePos: new THREE.Vector3(-25.0, 17.0, 27.5),
+          camOrbitDeg: -8,
+          zoom: 1.48,
+          rightShiftPx: 320,
+        },
+        {
+          id: "ch-2",
+          start: 11.20,
+          end: 16.00,
+          popStart: 11.65,
+          niches: ["Prepping", "Nostalgia", "Paranormal", "Spirituality", "True crime"],
+          camBasePos: new THREE.Vector3(-17.5, 17.5, 30.0),
+          camOrbitDeg: 10,
+          zoom: 1.56,
+          rightShiftPx: 330,
+        },
+        {
+          id: "ch-3",
+          start: 16.00,
+          end: 21.20,
+          popStart: 16.45,
+          niches: ["Gardening", "Real estate", "Travel docs", "Space", "Personal finance", "History"],
+          camBasePos: new THREE.Vector3(-21.5, 22.8, 28.0),
+          camOrbitDeg: -9,
+          zoom: 1.52,
+          rightShiftPx: 320,
+        },
+      ];
+
+      const HERO_POS = new THREE.Vector3(-26.0, 18.6, 30.0);
+      const HERO_TARGET = new THREE.Vector3(0.75, 4.45, -0.35);
+      const FRUSTUM_H = 23.6;
+
+      // Register HyperFrames buildReady hold synchronously so Frame 0 waits for all 50 textures + layout
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      let renderAtFn = () => {};
+      let lastRenderedTime = -999;
+
+      // Synchronous GSAP timeline registration (required by HyperFrames GSAP/check pipeline)
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          const t = tl.time();
+          if (Math.abs(t - lastRenderedTime) > 1e-5) {
+            renderAtFn(t);
+          }
+        },
+      });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+      async function buildScene() {
+        await document.fonts.ready;
+        const spec = await (await fetch("./assets/data/spec.json")).json();
+
+        // Populate full-graph header & legend chrome
+        document.getElementById("chart-title").textContent = spec.title;
+        document.getElementById("chart-subtitle").innerHTML = spec.subtitleHtml || "";
+        document.getElementById("brand-tag").textContent = spec.brandTag || "AVATARITY RESEARCH";
+        document.getElementById("brand-url").textContent = spec.brandUrl || "AVATARITY.DEV";
+        document.getElementById("chart-credit").innerHTML = spec.creditHtml || "";
+        document.getElementById("cb-note").textContent = spec.colorbarNote || "";
+
+        const cbTicksEl = document.getElementById("cb-ticks");
+        for (const row of [
+          { color: "#15803d", main: "Low Risk", sub: "Safe (1–2)" },
+          { color: "#65a30d", main: "Risk 3.5" },
+          { color: "#ca8a04", main: "Medium", sub: "Risk 5.5" },
+          { color: "#ea580c", main: "Risk 7.5" },
+          { color: "#dc2626", main: "High Risk", sub: "Danger (9–10)" },
+        ]) {
+          const d = document.createElement("div");
+          d.className = "cb-tick-row";
+          d.style.color = row.color;
+          d.innerHTML = `<span>${row.main}</span>${row.sub ? `<span class="cb-tick-sub">${row.sub}</span>` : ""}`;
+          cbTicksEl.appendChild(d);
+        }
+
+        const insightsEl = document.getElementById("insights");
+        for (const card of spec.insights || []) {
+          const c = document.createElement("div");
+          c.className = "insight-card";
+          c.innerHTML = `
+            <div class="insight-dot" style="background:${card.color};"></div>
+            <div>
+              <div class="insight-heading">${card.heading}</div>
+              <div class="insight-text">${card.bodyHtml}</div>
+            </div>`;
+          insightsEl.appendChild(c);
+        }
+
+        const COLOR_STOPS = [
+          { r: 1.0, c: new THREE.Color("#15803d") },
+          { r: 2.5, c: new THREE.Color("#16a34a") },
+          { r: 4.0, c: new THREE.Color("#65a30d") },
+          { r: 5.5, c: new THREE.Color("#eab308") },
+          { r: 7.0, c: new THREE.Color("#f97316") },
+          { r: 8.3, c: new THREE.Color("#ef4444") },
+          { r: 10.0, c: new THREE.Color("#b91c1c") },
+        ];
+
+        function riskToColor(risk) {
+          const clamped = Math.max(1.0, Math.min(10.0, risk));
+          for (let i = 0; i < COLOR_STOPS.length - 1; i++) {
+            const a = COLOR_STOPS[i];
+            const b = COLOR_STOPS[i + 1];
+            if (clamped >= a.r && clamped <= b.r) {
+              return a.c.clone().lerp(b.c, (clamped - a.r) / (b.r - a.r));
+            }
+          }
+          return COLOR_STOPS[COLOR_STOPS.length - 1].c.clone();
+        }
+
+        const X_MIN = -9.1, X_MAX = 9.1;
+        const Z_MIN = -8.2, Z_MAX = 8.2;
+        const Y_MIN = 0.0, Y_MAX = 10.0;
+        const xMid = spec.xAxis?.mid ?? 5.0;
+        const xScale = spec.xAxis?.scale ?? 2.6;
+        const xToWorld = (v) => (v - xMid) * xScale;
+        const zToWorld = (v) => -v * 7.3;
+        const riskToY = (r) => Math.max(0.45, Math.min(9.6, 10.0 - r));
+
+        // WebGL renderer locked at exact 1920x1080 native resolution
+        const canvas = document.getElementById("webgl");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+        renderer.setSize(WIDTH, HEIGHT, false);
+        renderer.setPixelRatio(1);
+        renderer.setClearColor(0xffffff, 1);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.02;
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xffffff);
+
+        const aspect = WIDTH / HEIGHT;
+        const camera = new THREE.OrthographicCamera(
+          (-FRUSTUM_H * aspect) / 2,
+          (FRUSTUM_H * aspect) / 2,
+          FRUSTUM_H / 2,
+          -FRUSTUM_H / 2,
+          0.1,
+          200
+        );
+        camera.position.copy(HERO_POS);
+        camera.lookAt(HERO_TARGET);
+        camera.updateProjectionMatrix();
+        camera.updateMatrixWorld();
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xe4e4e7, 1.45));
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.05);
+        dirLight.position.set(-18, 30, 22);
+        scene.add(dirLight);
+
+        // Floor texture
+        function createFloorTexture() {
+          const w = 2400, h = 2160;
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#FCFCFC";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(22, 163, 74, 0.045)";
+          ctx.fillRect(w / 2, 0, w / 2, h / 2);
+          ctx.fillStyle = "rgba(239, 68, 68, 0.04)";
+          ctx.fillRect(w / 2, h / 2, w / 2, h / 2);
+          const q = spec.quadrants || {};
+          ctx.font = "700 48px Inter, Segoe UI, sans-serif";
+          ctx.fillStyle = "rgba(108, 108, 114, 0.50)";
+          ctx.textAlign = "left";
+          if (q.backLeft) ctx.fillText(q.backLeft, 74, 98);
+          if (q.frontLeft) ctx.fillText(q.frontLeft, 74, h - 62);
+          ctx.textAlign = "right";
+          if (q.backRight) ctx.fillText(q.backRight, w - 74, 98);
+          if (q.frontRight) ctx.fillText(q.frontRight, w - 74, h - 62);
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 8;
+          return tex;
+        }
+
+        const floorPane = new THREE.Mesh(
+          new THREE.PlaneGeometry(X_MAX - X_MIN, Z_MAX - Z_MIN),
+          new THREE.MeshBasicMaterial({ map: createFloorTexture(), side: THREE.DoubleSide })
+        );
+        floorPane.rotation.x = -Math.PI / 2;
+        floorPane.position.set(0, Y_MIN - 0.01, 0);
+        scene.add(floorPane);
+
+        function createRiskWallTex() {
+          const c = document.createElement("canvas");
+          c.width = 64; c.height = 512;
+          const ctx = c.getContext("2d");
+          const grad = ctx.createLinearGradient(0, 0, 0, 512);
+          grad.addColorStop(0.0, "rgba(22, 163, 74, 0.08)");
+          grad.addColorStop(0.45, "rgba(234, 179, 8, 0.03)");
+          grad.addColorStop(0.75, "rgba(249, 115, 22, 0.04)");
+          grad.addColorStop(1.0, "rgba(220, 38, 38, 0.075)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 64, 512);
+          const t = new THREE.CanvasTexture(c);
+          t.colorSpace = THREE.SRGBColorSpace;
+          return t;
+        }
+
+        const wallMat = new THREE.MeshBasicMaterial({ map: createRiskWallTex(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
+        const backWall = new THREE.Mesh(new THREE.PlaneGeometry(X_MAX - X_MIN, Y_MAX - Y_MIN), wallMat);
+        backWall.position.set(0, Y_MAX / 2, Z_MIN - 0.01);
+        scene.add(backWall);
+
+        const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(Z_MAX - Z_MIN, Y_MAX - Y_MIN), wallMat);
+        rightWall.rotation.y = -Math.PI / 2;
+        rightWall.position.set(X_MAX + 0.01, Y_MAX / 2, 0);
+        scene.add(rightWall);
+
+        function addLine(p1, p2, color, opacity = 1.0) {
+          const mat = new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity });
+          scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...p1), new THREE.Vector3(...p2)]), mat));
+        }
+
+        const xTicks = spec.xAxis?.ticks || [2, 3, 4, 5, 6, 7, 8].map((v) => ({ v, label: `$${v}` }));
+        for (const tk of xTicks) {
+          const x = xToWorld(tk.v);
+          const isMid = tk.v === xMid;
+          addLine([x, Y_MIN + 0.005, Z_MIN], [x, Y_MIN + 0.005, Z_MAX], isMid ? 0x6C6C72 : 0xE4E4E7, isMid ? 0.85 : 0.9);
+          addLine([x, Y_MIN, Z_MIN + 0.005], [x, Y_MAX, Z_MIN + 0.005], isMid ? 0xA1A1AA : 0xE4E4E7, 0.85);
+        }
+
+        for (const frac of [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75]) {
+          const z = zToWorld(frac);
+          const isMid = frac === 0;
+          addLine([X_MIN, Y_MIN + 0.005, z], [X_MAX, Y_MIN + 0.005, z], isMid ? 0x6C6C72 : 0xE4E4E7, isMid ? 0.85 : 0.9);
+          addLine([X_MAX - 0.005, Y_MIN, z], [X_MAX - 0.005, Y_MAX, z], isMid ? 0xA1A1AA : 0xE4E4E7, 0.85);
+        }
+
+        for (let y = 2; y <= 10; y += 2) {
+          const c = riskToColor(Math.max(1, 10 - y)).getHex();
+          addLine([X_MIN, y, Z_MIN + 0.006], [X_MAX, y, Z_MIN + 0.006], c, 0.30);
+          addLine([X_MAX - 0.006, y, Z_MIN], [X_MAX - 0.006, y, Z_MAX], c, 0.30);
+        }
+
+        const axisMat = new THREE.MeshStandardMaterial({ color: 0x0A0A0B, roughness: 0.4 });
+        function addAxisRod(start, end, radius = 0.05) {
+          const v1 = new THREE.Vector3(...start);
+          const v2 = new THREE.Vector3(...end);
+          const dir = v2.clone().sub(v1);
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, dir.length(), 14), axisMat);
+          rod.position.copy(v1.clone().add(v2).multiplyScalar(0.5));
+          rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+          scene.add(rod);
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(radius * 3.1, radius * 8.5, 18), axisMat);
+          cone.position.copy(v2);
+          cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+          scene.add(cone);
+        }
+
+        addAxisRod([X_MIN, 0, Z_MAX], [X_MAX + 0.45, 0, Z_MAX]);
+        addAxisRod([X_MIN, 0, Z_MIN], [X_MIN, 0, Z_MAX + 0.38]);
+
+        {
+          const h = Y_MAX + 0.38;
+          const yGeo = new THREE.CylinderGeometry(0.068, 0.068, h, 18, 32, false);
+          const pos = yGeo.attributes.position;
+          const cols = new Float32Array(pos.count * 3);
+          for (let i = 0; i < pos.count; i++) {
+            const yFrac = (pos.getY(i) + h / 2) / h;
+            const c = riskToColor(10.0 - yFrac * 9.0);
+            cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
+          }
+          yGeo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+          const yRod = new THREE.Mesh(yGeo, new THREE.MeshBasicMaterial({ vertexColors: true }));
+          yRod.position.set(X_MIN, h / 2, Z_MIN);
+          scene.add(yRod);
+          const yArrow = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.50, 18), new THREE.MeshBasicMaterial({ color: 0x15803d }));
+          yArrow.position.set(X_MIN, h + 0.16, Z_MIN);
+          scene.add(yArrow);
+        }
+
+        addLine([X_MIN, 0, Z_MIN], [X_MAX, 0, Z_MIN], 0xA1A1AA, 0.7);
+        addLine([X_MAX, 0, Z_MIN], [X_MAX, 0, Z_MAX], 0xA1A1AA, 0.7);
+        addLine([X_MAX, 0, Z_MIN], [X_MAX, Y_MAX, Z_MIN], 0xA1A1AA, 0.7);
+        addLine([X_MAX, 0, Z_MAX], [X_MAX, Y_MAX, Z_MAX], 0xD4D4D8, 0.75);
+        addLine([X_MIN, Y_MAX, Z_MIN], [X_MAX, Y_MAX, Z_MIN], 0xD4D4D8, 0.75);
+        addLine([X_MAX, Y_MAX, Z_MIN], [X_MAX, Y_MAX, Z_MAX], 0xD4D4D8, 0.75);
+
+        // Load all 50 circular icon textures before first frame
+        const texLoader = new THREE.TextureLoader();
+        const loadTex = (url) =>
+          new Promise((resolve, reject) => {
+            texLoader.load(
+              url,
+              (t) => {
+                t.colorSpace = THREE.SRGBColorSpace;
+                t.anisotropy = 8;
+                t.minFilter = THREE.LinearMipmapLinearFilter;
+                t.magFilter = THREE.LinearFilter;
+                resolve(t);
+              },
+              undefined,
+              reject
+            );
+          });
+
+        const medallionRadius = 0.34;
+        const nodeObjects = [];
+        const nodeByName = new Map();
+
+        // Map chapter membership for every niche
+        const chapterLookup = new Map();
+        CHAPTERS.forEach((ch, chIdx) => {
+          ch.niches.forEach((name, idxInCh) => {
+            chapterLookup.set(name, { chIdx, idxInCh });
+          });
+        });
+
+        // Build all 50 animatable 3D node assemblies
+        const spotRoot = document.getElementById("labels-spot");
+        for (const n of spec.points) {
+          const x = xToWorld(n.x ?? n.rpm);
+          const z = zToWorld(n.z ?? n.difficulty);
+          const riskVal = n.risk;
+          const y = riskToY(riskVal);
+          const col = riskToColor(riskVal);
+          const colHex = col.getHex();
+          const colCss = "#" + col.getHexString();
+
+          const floorDotMat = new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 1 });
+          const floorDot = new THREE.Mesh(new THREE.CircleGeometry(0.11, 24), floorDotMat);
+          floorDot.rotation.x = -Math.PI / 2;
+          floorDot.position.set(x, 0.015, z);
+          scene.add(floorDot);
+
+          const floorRingMat = new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 0.35 });
+          const floorRing = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.22, 28), floorRingMat);
+          floorRing.rotation.x = -Math.PI / 2;
+          floorRing.position.set(x, 0.014, z);
+          scene.add(floorRing);
+
+          let stem = null;
+          let stemMat = null;
+          const stemH = Math.max(0.05, y - medallionRadius);
+          if (y > medallionRadius + 0.12) {
+            const stemGeo = new THREE.CylinderGeometry(0.036, 0.036, stemH, 12, 6, false);
+            // Shift origin to bottom so scaling Y grows cleanly up from the floor!
+            stemGeo.translate(0, stemH / 2, 0);
+            const pos = stemGeo.attributes.position;
+            const vCols = new Float32Array(pos.count * 3);
+            const cBase = new THREE.Color(0xE4E4E7);
+            const tmp = new THREE.Color();
+            for (let i = 0; i < pos.count; i++) {
+              const frac = pos.getY(i) / stemH;
+              tmp.copy(cBase).lerp(col, 0.30 + 0.70 * frac);
+              vCols[i * 3] = tmp.r; vCols[i * 3 + 1] = tmp.g; vCols[i * 3 + 2] = tmp.b;
+            }
+            stemGeo.setAttribute("color", new THREE.BufferAttribute(vCols, 3));
+            stemMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.86 });
+            stem = new THREE.Mesh(stemGeo, stemMat);
+            stem.position.set(x, 0, z);
+            scene.add(stem);
+          }
+
+          const group = new THREE.Group();
+          group.position.set(x, y, z);
+          group.quaternion.copy(camera.quaternion);
+
+          const backMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1 });
+          const backDisc = new THREE.Mesh(new THREE.CircleGeometry(medallionRadius + 0.088, 48), backMat);
+          backDisc.position.z = -0.01;
+          group.add(backDisc);
+
+          const ringMat = new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 1 });
+          const ringBezel = new THREE.Mesh(new THREE.RingGeometry(medallionRadius + 0.016, medallionRadius + 0.09, 48), ringMat);
+          ringBezel.position.z = 0.005;
+          group.add(ringBezel);
+
+          let iconMat;
+          if (n.iconDataUrl) {
+            const iconTex = await loadTex(n.iconDataUrl);
+            iconMat = new THREE.MeshBasicMaterial({ map: iconTex, transparent: true, opacity: 1 });
+          } else {
+            iconMat = new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 1 });
+          }
+          const iconDisc = new THREE.Mesh(new THREE.CircleGeometry(medallionRadius, 48), iconMat);
+          iconDisc.position.z = 0.01;
+          group.add(iconDisc);
+
+          scene.add(group);
+
+          // Precompute hero projection for Frame 0 collision-free layout
+          const worldPos = new THREE.Vector3(x, y, z);
+          const ndc = worldPos.clone().project(camera);
+          const sx = (ndc.x * 0.5 + 0.5) * WIDTH;
+          const sy = (-ndc.y * 0.5 + 0.5) * HEIGHT;
+          const rightVec = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(medallionRadius + 0.09);
+          const edgeNdc = worldPos.clone().add(rightVec).project(camera);
+          const sr = Math.abs((edgeNdc.x * 0.5 + 0.5) * WIDTH - sx);
+
+          // Spotlight floating pill for chapters
+          const membership = chapterLookup.get(n.name) || null;
+          let spotEl = null;
+          if (membership) {
+            spotEl = document.createElement("div");
+            spotEl.className = "spot-label";
+            spotEl.style.borderColor = colCss;
+            spotEl.innerHTML = `
+              <span class="spot-name">${n.name}</span>
+              <span class="spot-rpm">$${n.rpm.toFixed(2)}</span>
+              <span class="spot-risk" style="background:${colCss};">R${n.risk.toFixed(1)}</span>`;
+            spotRoot.appendChild(spotEl);
+          }
+
+          const obj = {
+            ...n,
+            x, y, z, colCss, colHex,
+            sx, sy, sr,
+            floorDot, floorDotMat,
+            floorRing, floorRingMat,
+            stem, stemMat, stemH,
+            group, backMat, ringMat, iconMat,
+            membership,
+            spotEl,
+          };
+          nodeObjects.push(obj);
+          nodeByName.set(n.name, obj);
+        }
+
+        // Dynamic axis ticks that stay crisp and anchored to 3D axes during camera orbits
+        const axisRoot = document.getElementById("axis-labels");
+        const axisTags = [];
+        const fixedObstacles = [];
+
+        const projectWithCam = (wx, wy, wz) => {
+          const v = new THREE.Vector3(wx, wy, wz).project(camera);
+          return { x: (v.x * 0.5 + 0.5) * WIDTH, y: (-v.y * 0.5 + 0.5) * HEIGHT };
+        };
+
+        function addAxisTag(textHtml, wx, wy, wz, cls = "axis-tick", dx = 0, dy = 0, color = null) {
+          const pt = projectWithCam(wx, wy, wz);
+          const el = document.createElement("div");
+          el.className = cls;
+          el.innerHTML = textHtml;
+          el.style.left = `${pt.x + dx}px`;
+          el.style.top = `${pt.y + dy}px`;
+          if (color) el.style.color = color;
+          axisRoot.appendChild(el);
+          const r = el.getBoundingClientRect();
+          fixedObstacles.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width + 6, h: r.height + 6 });
+          axisTags.push({ el, wx, wy, wz, dx, dy });
+        }
+
+        for (const tk of xTicks) addAxisTag(tk.label, xToWorld(tk.v), 0, Z_MAX, "axis-tick", 8, 18);
+        addAxisTag(spec.xAxis?.titleHtml || 'RPM <span class="axis-sub">(Low → High)</span>', 0.2, 0, Z_MAX, "axis-name", 30, 48);
+
+        const zLabels = spec.zAxis || { high: "Hard to make", mid: "Medium", low: "Easy to make", title: "DIFFICULTY" };
+        addAxisTag(zLabels.high, X_MIN, 0, zToWorld(0.85), "axis-tick", -56, 6);
+        addAxisTag(zLabels.mid, X_MIN, 0, 0, "axis-tick", -40, 8);
+        addAxisTag(zLabels.low, X_MIN, 0, zToWorld(-0.85), "axis-tick", -54, 12);
+        addAxisTag(zLabels.title, X_MIN, 0, zToWorld(-0.05), "axis-name", -112, 42);
+
+        for (const t of [
+          { y: 10, label: "Low Risk (Safe)", color: "#15803d", dx: -68 },
+          { y: 8, label: "Risk 2", color: "#16a34a", dx: -34 },
+          { y: 6, label: "Risk 4", color: "#65a30d", dx: -34 },
+          { y: 4, label: "Risk 6", color: "#ca8a04", dx: -34 },
+          { y: 2, label: "Risk 8", color: "#ea580c", dx: -34 },
+          { y: 0, label: "High Risk (10)", color: "#dc2626", dx: -62 },
+        ]) {
+          addAxisTag(t.label, X_MIN, t.y, Z_MIN, "axis-tick", t.dx, 0, t.color);
+        }
+        addAxisTag(spec.yAxis?.title || "▲ SAFER (Low Risk)", X_MIN, Y_MAX + 0.9, Z_MIN, "axis-name", -10, -10, "#15803d");
+
+        // Compute zero-overlap full-graph 50-niche label layout once for Frame 0 + Finale
+        const labelsFullRoot = document.getElementById("labels-full");
+        const svgRoot = document.getElementById("leaders");
+        const SAFE_TOP = 112, SAFE_BOTTOM = HEIGHT - 104, SAFE_LEFT = 32, SAFE_RIGHT = WIDTH - 208;
+
+        const labelItems = nodeObjects.map((node) => {
+          const el = document.createElement("div");
+          el.className = "niche-label";
+          el.innerHTML = `
+            <div class="niche-name">${node.name}</div>
+            <div class="niche-meta">
+              <span class="niche-rpm">$${node.rpm.toFixed(2)}</span>
+              <span class="niche-risk" style="color:${node.colCss};">R${node.risk.toFixed(1)}</span>
+            </div>`;
+          labelsFullRoot.appendChild(el);
+          const rect = el.getBoundingClientRect();
+          return { node, el, w: rect.width, h: rect.height, x: node.sx, y: node.sy + node.sr + rect.height / 2 + 3 };
+        });
+
+        function placementCost(idx, cx, cy, w, h, placed) {
+          let cost = 0;
+          const node = labelItems[idx].node;
+          if (cx - w / 2 < SAFE_LEFT || cx + w / 2 > SAFE_RIGHT || cy - h / 2 < SAFE_TOP || cy + h / 2 > SAFE_BOTTOM) cost += 50000;
+          const dist = Math.hypot(cx - node.sx, cy - node.sy);
+          cost += dist * 4.5 + Math.max(0, dist - 54) * 20 + Math.abs(cx - node.sx) * 0.4;
+          for (const m of nodeObjects) {
+            const nx = Math.max(cx - w / 2 - 2.5, Math.min(m.sx, cx + w / 2 + 2.5));
+            const ny = Math.max(cy - h / 2 - 2.5, Math.min(m.sy, cy + h / 2 + 2.5));
+            const d = Math.hypot(nx - m.sx, ny - m.sy);
+            if (d < m.sr + 2.5) cost += 12000 + (m.sr + 2.5 - d) * 600;
+          }
+          for (const f of fixedObstacles) {
+            const ox = (w + f.w) / 2 - Math.abs(cx - f.x);
+            const oy = (h + f.h) / 2 - Math.abs(cy - f.y);
+            if (ox > 0 && oy > 0) cost += 15000 + ox * oy * 25;
+          }
+          for (const p of placed) {
+            const ox = (w + p.w) / 2 + 5.0 - Math.abs(cx - p.x);
+            const oy = (h + p.h) / 2 + 4.0 - Math.abs(cy - p.y);
+            if (ox > 0 && oy > 0) cost += 14000 + ox * oy * 30;
+          }
+          return cost;
+        }
+
+        const order = labelItems
+          .map((item, idx) => {
+            let crowding = 0;
+            for (const other of nodeObjects) {
+              const d = Math.hypot(item.node.sx - other.sx, item.node.sy - other.sy);
+              if (d > 0 && d < 105) crowding += 105 - d;
+            }
+            return { idx, crowding };
+          })
+          .sort((a, b) => b.crowding - a.crowding)
+          .map((o) => o.idx);
+
+        const placed = [];
+        const angles = [
+          Math.PI / 2, -Math.PI / 2, 0, Math.PI, Math.PI / 4, (3 * Math.PI) / 4, -Math.PI / 4, (-3 * Math.PI) / 4,
+          Math.PI / 6, (5 * Math.PI) / 6, -Math.PI / 6, (-5 * Math.PI) / 6, Math.PI / 3, (2 * Math.PI) / 3, -Math.PI / 3, (-2 * Math.PI) / 3,
+        ];
+        const radialExtras = [4, 14, 24, 36, 52, 68, 86, 106];
+
+        for (const idx of order) {
+          const item = labelItems[idx];
+          const n = item.node;
+          let bestCost = Infinity, bestX = n.sx, bestY = n.sy + n.sr + item.h / 2 + 4;
+          for (const extra of radialExtras) {
+            for (const ang of angles) {
+              const cx = n.sx + Math.cos(ang) * (n.sr + item.w / 2 + extra);
+              const cy = n.sy + Math.sin(ang) * (n.sr + item.h / 2 + extra);
+              const c = placementCost(idx, cx, cy, item.w, item.h, placed);
+              if (c < bestCost) { bestCost = c; bestX = cx; bestY = cy; }
+            }
+            if (bestCost < 450) break;
+          }
+          item.x = bestX; item.y = bestY;
+          placed.push(item);
+        }
+
+        for (let iter = 0; iter < 320; iter++) {
+          let moved = false;
+          for (let i = 0; i < labelItems.length; i++) {
+            for (let j = i + 1; j < labelItems.length; j++) {
+              const a = labelItems[i], b = labelItems[j];
+              const ox = (a.w + b.w) / 2 + 4.5 - Math.abs(a.x - b.x);
+              const oy = (a.h + b.h) / 2 + 3.5 - Math.abs(a.y - b.y);
+              if (ox > 0 && oy > 0) {
+                moved = true;
+                if (oy <= ox) {
+                  const dir = a.y < b.y || (a.y === b.y && i < j) ? -1 : 1;
+                  a.y += dir * (oy * 0.52 + 0.3); b.y -= dir * (oy * 0.52 + 0.3);
+                } else {
+                  const dir = a.x < b.x || (a.x === b.x && i < j) ? -1 : 1;
+                  a.x += dir * (ox * 0.52 + 0.3); b.x -= dir * (ox * 0.52 + 0.3);
+                }
+              }
+            }
+          }
+          for (const item of labelItems) {
+            for (const m of nodeObjects) {
+              const nx = Math.max(item.x - item.w / 2 - 2, Math.min(m.sx, item.x + item.w / 2 + 2));
+              const ny = Math.max(item.y - item.h / 2 - 2, Math.min(m.sy, item.y + item.h / 2 + 2));
+              const dx = nx - m.sx, dy = ny - m.sy, dist = Math.hypot(dx, dy);
+              if (dist < m.sr + 2.4) {
+                moved = true;
+                const push = (m.sr + 2.4 - dist) * 0.78 + 0.4;
+                if (dist < 0.01) item.y += push;
+                else { item.x += (dx / dist) * push; item.y += (dy / dist) * push; }
+              }
+            }
+            item.x = Math.max(SAFE_LEFT + item.w / 2, Math.min(SAFE_RIGHT - item.w / 2, item.x));
+            item.y = Math.max(SAFE_TOP + item.h / 2, Math.min(SAFE_BOTTOM - item.h / 2, item.y));
+          }
+          if (!moved) break;
+        }
+
+        for (const item of labelItems) {
+          item.el.style.left = `${item.x - item.w / 2}px`;
+          item.el.style.top = `${item.y - item.h / 2}px`;
+          const nx = item.node.sx, ny = item.node.sy, nr = item.node.sr;
+          const lx = Math.max(item.x - item.w / 2, Math.min(nx, item.x + item.w / 2));
+          const ly = Math.max(item.y - item.h / 2, Math.min(ny, item.y + item.h / 2));
+          if (Math.hypot(lx - nx, ly - ny) - nr > 6.0) {
+            const ang = Math.atan2(ly - ny, lx - nx);
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", (nx + Math.cos(ang) * (nr + 1.5)).toFixed(1));
+            line.setAttribute("y1", (ny + Math.sin(ang) * (nr + 1.5)).toFixed(1));
+            line.setAttribute("x2", lx.toFixed(1));
+            line.setAttribute("y2", ly.toFixed(1));
+            line.setAttribute("stroke", item.node.colCss);
+            line.setAttribute("stroke-opacity", "0.55");
+            line.setAttribute("stroke-width", "1.2");
+            line.setAttribute("stroke-linecap", "round");
+            svgRoot.appendChild(line);
+          }
+        }
+
+        // Precompute each chapter's exact 3D centroid + shifted lookAt target so active cluster lands cleanly in RIGHT 2/3
+        const chapterCameras = CHAPTERS.map((ch) => {
+          const pts = ch.niches.map((name) => nodeByName.get(name)).filter(Boolean);
+          const centroid = new THREE.Vector3();
+          pts.forEach((p) => centroid.add(new THREE.Vector3(p.x, p.y, p.z)));
+          centroid.divideScalar(Math.max(1, pts.length));
+
+          // Compute camera's local right vector at base pose to shift cluster neatly right of the editorial text column
+          const tmpCam = camera.clone();
+          tmpCam.position.copy(ch.camBasePos);
+          tmpCam.lookAt(centroid);
+          tmpCam.updateMatrixWorld();
+          const rightDir = new THREE.Vector3(1, 0, 0).applyQuaternion(tmpCam.quaternion).normalize();
+          const worldWidthAtZoom = (FRUSTUM_H * aspect) / ch.zoom;
+          const worldShift = (ch.rightShiftPx / WIDTH) * worldWidthAtZoom;
+          const lookTarget = centroid.clone().addScaledVector(rightDir, -worldShift);
+          return { centroid, lookTarget, basePos: ch.camBasePos.clone(), orbitDeg: ch.camOrbitDeg, zoom: ch.zoom };
+        });
+
+        // Precompute stable zero-overlap spotlight label offsets (dx, dy) ONCE per chapter so labels glide smoothly with zero jitter during 3D orbit!
+        const spotOffsetsByChapter = CHAPTERS.map((ch, chIdx) => {
+          const cc = chapterCameras[chIdx];
+          const tmpCam = camera.clone();
+          tmpCam.position.copy(cc.basePos);
+          tmpCam.zoom = cc.zoom;
+          tmpCam.lookAt(cc.lookTarget);
+          tmpCam.updateProjectionMatrix();
+          tmpCam.updateMatrixWorld();
+
+          const proj = (wx, wy, wz) => {
+            const v = new THREE.Vector3(wx, wy, wz).project(tmpCam);
+            return { x: (v.x * 0.5 + 0.5) * WIDTH, y: (-v.y * 0.5 + 0.5) * HEIGHT };
+          };
+          const rightVec = new THREE.Vector3(1, 0, 0).applyQuaternion(tmpCam.quaternion).multiplyScalar((medallionRadius + 0.09) * 1.16);
+
+          const items = ch.niches
+            .map((name) => nodeByName.get(name))
+            .filter(Boolean)
+            .map((node) => {
+              const pt = proj(node.x, node.y, node.z);
+              const edgePt = proj(node.x + rightVec.x, node.y + rightVec.y, node.z + rightVec.z);
+              const sr = Math.max(30, Math.abs(edgePt.x - pt.x));
+              const el = node.spotEl;
+              const w = el ? Math.max(210, el.offsetWidth || 260) : 260;
+              const h = el ? Math.max(42, el.offsetHeight || 44) : 44;
+              return { node, nx: pt.x, ny: pt.y, sr, w, h, cx: pt.x, cy: pt.y - sr - h / 2 - 14 };
+            });
+
+          const spotAngles = [-Math.PI / 2, -Math.PI / 4, (-3 * Math.PI) / 4, 0, Math.PI, Math.PI / 2, Math.PI / 4, (3 * Math.PI) / 4];
+          const placedSpot = [];
+          const spotOrder = [...items].sort((a, b) => a.ny - b.ny);
+          for (const p of spotOrder) {
+            let bestScore = Infinity, bestCx = p.cx, bestCy = p.cy;
+            for (const extra of [14, 38, 68, 104, 140]) {
+              for (const ang of spotAngles) {
+                const cx = p.nx + Math.cos(ang) * (p.sr + p.w / 2 + extra);
+                const cy = p.ny + Math.sin(ang) * (p.sr + p.h / 2 + extra);
+                let score = Math.hypot(cx - p.nx, cy - p.ny) * 2.0 + (Math.sin(ang) > 0.2 ? 35 : 0);
+                if (cx - p.w / 2 < 735 || cx + p.w / 2 > WIDTH - 44 || cy - p.h / 2 < 44 || cy + p.h / 2 > HEIGHT - 44) score += 50000;
+                for (const m of items) {
+                  const clx = Math.max(cx - p.w / 2 - 10, Math.min(m.nx, cx + p.w / 2 + 10));
+                  const cly = Math.max(cy - p.h / 2 - 10, Math.min(m.ny, cy + p.h / 2 + 10));
+                  const d = Math.hypot(clx - m.nx, cly - m.ny);
+                  if (d < m.sr + 10) score += 20000 + (m.sr + 10 - d) * 800;
+                }
+                for (const q of placedSpot) {
+                  const ox = (p.w + q.w) / 2 + 14 - Math.abs(cx - q.cx);
+                  const oy = (p.h + q.h) / 2 + 12 - Math.abs(cy - q.cy);
+                  if (ox > 0 && oy > 0) score += 20000 + ox * oy * 40;
+                }
+                if (score < bestScore) { bestScore = score; bestCx = cx; bestCy = cy; }
+              }
+            }
+            p.cx = bestCx;
+            p.cy = bestCy;
+            placedSpot.push(p);
+          }
+
+          const map = new Map();
+          for (const p of items) {
+            map.set(p.node.name, { dx: p.cx - p.nx, dy: p.cy - p.ny, w: p.w, h: p.h, sr: p.sr });
+          }
+          return map;
+        });
+
+        // Order remaining non-chapter nodes left-to-right for the Finale ripple build wave
+        const fillerNodes = nodeObjects
+          .filter((n) => !n.membership)
+          .sort((a, b) => a.x - b.x || a.z - b.z);
+        fillerNodes.forEach((n, i) => {
+          n.finaleDelay = (i / Math.max(1, fillerNodes.length - 1)) * 1.15;
+        });
+
+        // Precompute radial reset delay for Frame 0 -> bare cube cascade
+        nodeObjects.forEach((n) => {
+          const normDist = clamp01((n.x - X_MIN) / (X_MAX - X_MIN));
+          n.resetDelay = normDist * 0.45;
+        });
+
+        const chromeEl = document.getElementById("chrome-layer");
+        const axisEl = document.getElementById("axis-labels");
+        const spotLeadersSvg = document.getElementById("spot-leaders");
+        const endCardEl = document.getElementById("endcard-layer");
+        const endMarkEl = document.getElementById("end-mark");
+        const endHeadEl = document.getElementById("end-headline");
+        const endSubEl = document.getElementById("end-sub");
+        const chapterEls = CHAPTERS.map((ch) => {
+          const root = document.getElementById(ch.id);
+          return {
+            root,
+            badge: root.querySelector(".ed-badge"),
+            headline: root.querySelector(".ed-headline"),
+            rule: root.querySelector(".ed-rule"),
+            body: root.querySelector(".ed-body"),
+          };
+        });
+
+        function applyOrbit(pos, target, deg) {
+          const rad = (deg * Math.PI) / 180;
+          const offset = pos.clone().sub(target);
+          offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), rad);
+          return target.clone().add(offset);
+        }
+
+        function computeCameraState(t) {
+          // 0.00 -> 1.40: Hero static view (holds still 0-0.45, then stays clean during reset)
+          if (t < 1.40) {
+            return { pos: HERO_POS.clone(), target: HERO_TARGET.clone(), zoom: 1.0 };
+          }
+
+          // Smooth camera transitions across the 4 editorial chapters + subtle live 3D orbital drift inside each chapter
+          const transDur = 0.78;
+          for (let i = 0; i < CHAPTERS.length; i++) {
+            const ch = CHAPTERS[i];
+            const cc = chapterCameras[i];
+            if (t >= ch.start && t < ch.end) {
+              const localT = t - ch.start;
+              const holdFrac = clamp01((localT - transDur * 0.6) / Math.max(0.1, ch.end - ch.start - transDur * 0.6));
+              const driftedPos = applyOrbit(cc.basePos, cc.lookTarget, cc.orbitDeg * (holdFrac - 0.35));
+
+              if (localT < transDur) {
+                const u = easeInOutCubic(localT / transDur);
+                let prevPos, prevTarget, prevZoom;
+                if (i === 0) {
+                  prevPos = HERO_POS.clone();
+                  prevTarget = HERO_TARGET.clone();
+                  prevZoom = 1.0;
+                } else {
+                  const pc = chapterCameras[i - 1];
+                  prevPos = applyOrbit(pc.basePos, pc.lookTarget, pc.orbitDeg * 0.65);
+                  prevTarget = pc.lookTarget.clone();
+                  prevZoom = pc.zoom;
+                }
+                return {
+                  pos: prevPos.lerp(driftedPos, u),
+                  target: prevTarget.lerp(cc.lookTarget, u),
+                  zoom: prevZoom + (cc.zoom - prevZoom) * u,
+                };
+              }
+              return { pos: driftedPos, target: cc.lookTarget.clone(), zoom: cc.zoom };
+            }
+          }
+
+          // 21.20 -> 24.40: Smooth pullback to iconic hero view (with gentle slow 3D settle)
+          const lastC = chapterCameras[CHAPTERS.length - 1];
+          const lastPos = applyOrbit(lastC.basePos, lastC.lookTarget, lastC.orbitDeg * 0.65);
+          const backU = smoothRange(t, 21.20, 22.15, easeInOutCubic);
+          return {
+            pos: lastPos.clone().lerp(HERO_POS, backU),
+            target: lastC.lookTarget.clone().lerp(HERO_TARGET, backU),
+            zoom: lastC.zoom + (1.0 - lastC.zoom) * backU,
+          };
+        }
+
+        function setNodeVisual(node, growth, opacity, boostScale = 1.0) {
+          const g = clamp01(growth);
+          const op = clamp01(opacity);
+          const vis = g > 0.005 && op > 0.01;
+
+          node.floorDot.visible = vis;
+          node.floorRing.visible = vis;
+          node.group.visible = vis;
+          if (node.stem) node.stem.visible = vis;
+          if (!vis) return;
+
+          const sPop = easeOutBack(g);
+          const sLin = easeOutCubic(g);
+
+          node.floorDot.scale.setScalar(Math.max(0.001, sLin));
+          node.floorRing.scale.setScalar(Math.max(0.001, sLin));
+          node.floorDotMat.opacity = op;
+          node.floorRingMat.opacity = 0.35 * op;
+
+          if (node.stem) {
+            node.stem.scale.set(1, Math.max(0.001, sLin), 1);
+            node.stemMat.opacity = 0.86 * op;
+          }
+
+          const curY = 0.12 + (node.y - 0.12) * sLin;
+          node.group.position.set(node.x, curY, node.z);
+          node.group.quaternion.copy(camera.quaternion);
+          const mScale = Math.max(0.001, sPop * boostScale);
+          node.group.scale.setScalar(mScale);
+          node.backMat.opacity = op;
+          node.ringMat.opacity = op;
+          node.iconMat.opacity = op;
+        }
+
+        // Core deterministic render function called on EVERY HyperFrames seek timestamp
+        function renderAt(t) {
+          lastRenderedTime = t;
+
+          // 1. Update real Three.js camera
+          const cam = computeCameraState(t);
+          camera.position.copy(cam.pos);
+          camera.zoom = cam.zoom;
+          camera.lookAt(cam.target);
+          camera.updateProjectionMatrix();
+          camera.updateMatrixWorld();
+
+          // 2. Full-graph chrome (visible at Frame 0, fades out 0.45->0.88, returns cleanly at Finale 22.3->23.0)
+          let chromeOp = 1.0;
+          if (t >= 0.45 && t < 22.25) {
+            chromeOp = 1.0 - smoothRange(t, 0.45, 0.88, easeOutCubic);
+          } else if (t >= 22.25) {
+            chromeOp = smoothRange(t, 22.25, 22.95, easeOutCubic);
+          }
+          chromeEl.style.opacity = chromeOp.toFixed(3);
+
+          // Axis labels fade cleanly with full-graph chrome so close-up chapters have zero clipped margin ticks
+          const axisOp = chromeOp;
+          axisEl.style.opacity = axisOp.toFixed(3);
+          for (const at of axisTags) {
+            const pt = projectWithCam(at.wx, at.wy, at.wz);
+            at.el.style.left = `${(pt.x + at.dx * cam.zoom).toFixed(1)}px`;
+            at.el.style.top = `${(pt.y + at.dy * cam.zoom).toFixed(1)}px`;
+          }
+
+          // 3. Determine active chapter index (-1 when outside spotlight chapters)
+          let activeChIdx = -1;
+          for (let i = 0; i < CHAPTERS.length; i++) {
+            if (t >= CHAPTERS[i].start && t < CHAPTERS[i].end) {
+              activeChIdx = i;
+              break;
+            }
+          }
+
+          // 4. Update all 50 real Three.js nodes (Frame 0 -> Reset -> Progressive Chapter Build -> Finale Ripple)
+          const activeSpotNodes = [];
+          for (const node of nodeObjects) {
+            if (t < 0.45) {
+              // Frame 0: Exact crisp complete 50-niche 3D graph
+              setNodeVisual(node, 1.0, 1.0, 1.0);
+            } else if (t < 1.40) {
+              // Graceful cascade reset into clean empty 3D stage
+              const u = smoothRange(t, 0.48 + node.resetDelay, 0.88 + node.resetDelay, easeInOutCubic);
+              setNodeVisual(node, 1.0 - u, 1.0 - u * 0.95, 1.0);
+            } else if (t < 21.20) {
+              // Progressive chapter-by-chapter 3D graph building
+              if (!node.membership) {
+                setNodeVisual(node, 0, 0, 1.0);
+              } else {
+                const { chIdx, idxInCh } = node.membership;
+                const ch = CHAPTERS[chIdx];
+                const nodeOnset = ch.popStart + idxInCh * 0.13;
+                if (t < nodeOnset) {
+                  setNodeVisual(node, 0, 0, 1.0);
+                } else {
+                  const grow = smoothRange(t, nodeOnset, nodeOnset + 0.46, easeOutCubic);
+                  if (chIdx === activeChIdx) {
+                    setNodeVisual(node, grow, 1.0, 1.16);
+                    activeSpotNodes.push({ node, grow });
+                  } else {
+                    // Previously explained clusters stay built softly on the 3D stage!
+                    const dimU = smoothRange(t, ch.end, ch.end + 0.45, easeOutCubic);
+                    setNodeVisual(node, 1.0, 1.0 - 0.72 * dimU, 1.16 - 0.22 * dimU);
+                  }
+                }
+              }
+            } else {
+              // Finale (21.20 -> 24.40): Full 50-niche 3D graph builds to 100% completion!
+              if (node.membership) {
+                const restoreU = smoothRange(t, 21.25, 22.00, easeOutCubic);
+                const prevOp = node.membership.chIdx === CHAPTERS.length - 1 ? 1.0 : 0.28;
+                const prevBoost = node.membership.chIdx === CHAPTERS.length - 1 ? 1.16 : 0.94;
+                setNodeVisual(
+                  node,
+                  1.0,
+                  prevOp + (1.0 - prevOp) * restoreU,
+                  prevBoost + (1.0 - prevBoost) * restoreU
+                );
+              } else {
+                const onset = 21.55 + node.finaleDelay;
+                const grow = smoothRange(t, onset, onset + 0.48, easeOutCubic);
+                setNodeVisual(node, grow, grow, 1.0);
+              }
+            }
+
+            if (node.spotEl) node.spotEl.style.opacity = "0";
+          }
+
+          // 5. Render Three.js scene natively at 1920x1080
+          renderer.render(scene, camera);
+
+          // 6. Project crisp spotlight pill labels smoothly using precomputed chapter offsets + crisp SVG connector lines
+          spotLeadersSvg.innerHTML = "";
+          if (activeSpotNodes.length > 0 && activeChIdx >= 0) {
+            const ch = CHAPTERS[activeChIdx];
+            const fadeOut = 1.0 - smoothRange(t, ch.end - 0.28, ch.end, easeOutCubic);
+            const offsetMap = spotOffsetsByChapter[activeChIdx];
+
+            for (const { node, grow } of activeSpotNodes) {
+              const op = smoothRange(grow, 0.25, 0.95, easeOutCubic) * fadeOut;
+              const el = node.spotEl;
+              if (!el || op <= 0.01) continue;
+
+              const curY = 0.12 + (node.y - 0.12) * easeOutCubic(grow);
+              const pt = projectWithCam(node.x, curY, node.z);
+              const off = offsetMap.get(node.name) || { dx: 0, dy: -60, w: 240, h: 44, sr: 32 };
+              const cx = Math.max(735 + off.w / 2, Math.min(WIDTH - 44 - off.w / 2, pt.x + off.dx));
+              const cy = Math.max(44 + off.h / 2, Math.min(HEIGHT - 44 - off.h / 2, pt.y + off.dy));
+
+              el.style.left = `${cx.toFixed(1)}px`;
+              el.style.top = `${(cy + off.h / 2).toFixed(1)}px`;
+              el.style.opacity = op.toFixed(3);
+              el.style.transform = `translate(-50%, -100%) scale(${(0.92 + 0.08 * op).toFixed(3)})`;
+
+              // Crisp thin SVG connector line from medallion rim to spotlight pill edge
+              const lx = Math.max(cx - off.w / 2, Math.min(pt.x, cx + off.w / 2));
+              const ly = Math.max(cy - off.h / 2, Math.min(pt.y, cy + off.h / 2));
+              const dist = Math.hypot(lx - pt.x, ly - pt.y);
+              if (dist > off.sr + 4) {
+                const ang = Math.atan2(ly - pt.y, lx - pt.x);
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", (pt.x + Math.cos(ang) * (off.sr + 3)).toFixed(1));
+                line.setAttribute("y1", (pt.y + Math.sin(ang) * (off.sr + 3)).toFixed(1));
+                line.setAttribute("x2", lx.toFixed(1));
+                line.setAttribute("y2", ly.toFixed(1));
+                line.setAttribute("stroke", node.colCss);
+                line.setAttribute("stroke-opacity", (0.65 * op).toFixed(3));
+                line.setAttribute("stroke-width", "2.2");
+                line.setAttribute("stroke-linecap", "round");
+                spotLeadersSvg.appendChild(line);
+              }
+            }
+          }
+
+          // 7. Animate Left Editorial 3D Typography for each chapter
+          CHAPTERS.forEach((ch, idx) => {
+            const els = chapterEls[idx];
+            if (t < ch.start + 0.22 || t >= ch.end) {
+              els.root.style.opacity = "0";
+              return;
+            }
+            const enterU = smoothRange(t, ch.start + 0.24, ch.start + 0.78, easeOutCubic);
+            const bodyU = smoothRange(t, ch.start + 0.46, ch.start + 0.96, easeOutCubic);
+            const exitU = smoothRange(t, ch.end - 0.34, ch.end, easeInOutCubic);
+            const alpha = enterU * (1.0 - exitU);
+
+            els.root.style.opacity = alpha.toFixed(3);
+            const rx = (1.0 - enterU) * 32 - exitU * 14;
+            const ty = (1.0 - enterU) * 36 - exitU * 24;
+            els.headline.style.transform = `rotateX(${rx.toFixed(2)}deg) translateY(${ty.toFixed(1)}px)`;
+            els.badge.style.transform = `translateY(${((1.0 - enterU) * 18).toFixed(1)}px)`;
+            els.rule.style.transform = `scaleX(${easeOutCubic(enterU).toFixed(3)})`;
+            els.body.style.opacity = (bodyU * (1.0 - exitU)).toFixed(3);
+            els.body.style.transform = `translateY(${((1.0 - bodyU) * 20).toFixed(1)}px)`;
+          });
+
+          // 8. Understated Value-First White End Card (24.40 -> 27.60)
+          if (t < 24.35) {
+            endCardEl.style.opacity = "0";
+          } else {
+            const bgU = smoothRange(t, 24.35, 24.85, easeInOutCubic);
+            const txtU = smoothRange(t, 24.60, 25.18, easeOutCubic);
+            const subU = smoothRange(t, 24.90, 25.42, easeOutCubic);
+            endCardEl.style.opacity = bgU.toFixed(3);
+            endMarkEl.style.opacity = txtU.toFixed(3);
+            endMarkEl.style.transform = `scale(${(0.86 + 0.14 * txtU).toFixed(3)})`;
+            endHeadEl.style.opacity = txtU.toFixed(3);
+            endHeadEl.style.transform = `rotateX(${((1.0 - txtU) * 22).toFixed(2)}deg) translateY(${((1.0 - txtU) * 26).toFixed(1)}px)`;
+            endSubEl.style.opacity = subU.toFixed(3);
+            endSubEl.style.transform = `translateY(${((1.0 - subU) * 14).toFixed(1)}px)`;
+          }
+        }
+
+        renderAtFn = renderAt;
+        window.addEventListener("hf-seek", (event) => {
+          renderAt(event.detail.time);
+        });
+
+        renderAt(window.__hfThreeTime || 0);
+      }
+
+      window.__hf.buildReady["three-graph"] = buildScene();
+    </script>
+  </body>
+</html>
