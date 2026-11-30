@@ -1,0 +1,9 @@
+{
+  "name": "marketing-graphics-forge",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Fact-checked 2D editorial benchmarks, 4K Three.js isometric 3D graphs, and live Three.js animated explainers.",
+  "dependencies": {
+    "three": "^0.181.2"
+  }
+}

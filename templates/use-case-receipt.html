@@ -298,10 +298,25 @@
       color: var(--slate-darkest);
       letter-spacing: 0.04em;
     }
+
+    .corner-ref {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-family: "Geist Mono", monospace;
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      opacity: 0.14;
+      pointer-events: none;
+      user-select: none;
+    }
   </style>
 </head>
 <body>
   <div id="canvas">
+    <span class="corner-ref" aria-hidden="true">TubeAPI.io</span>
     <div class="header">
       <div>
         <div class="title-row">

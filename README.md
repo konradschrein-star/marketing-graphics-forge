@@ -1,46 +1,99 @@
 # Marketing Graphics Forge
 
-Fact-checked, viral **2D editorial benchmark charts** and **Three.js true-isometric 3D XYZ graphs** rendered natively to crisp 2K/4K PNGs via headless Chrome (Playwright) with deterministic zero-overlap verification.
+[![License: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/License-Apache--2.0%20%2B%20CC%20BY%204.0-4F6782.svg)](LICENSE)
+[![Sponsor / Donate](https://img.shields.io/badge/Donate-Buy%20Me%20GPU%20Credits-22303F.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/konradschrein-star)
+[![Built by Avatarity](https://img.shields.io/badge/Built%20by-Avatarity.dev-EEF2F6.svg?labelColor=22303F)](https://avatarity.dev)
+[![TubeAPI.io](https://img.shields.io/badge/Also-TubeAPI.io-F4F4F5.svg?labelColor=4F6782)](https://tubeapi.io)
 
-Built for Avatarity & Titan Media marketing — and packaged as a drop-in AI agent skill (`SKILL.md`).
+> **Wait — why do random 2D scatter plots go mega-viral on X for literally no reason?**
+> Because people love arguing about charts in the replies. So we weaponized it, added a **3rd axis in real Three.js**, wrote a **zero-overlap label solver**, and turned the static graphs into **live Three.js animated editorial explainer videos** where Frame 0 is the full chart so people click it and get hit with an actual 3D breakdown instead of a pixelated PNG zoom.
 
-## What's Inside
+Built by Konrad ([Avatarity.dev](https://avatarity.dev) · [TubeAPI.io](https://tubeapi.io)) — and packaged as a drop-in AI agent skill (`SKILL.md`) so your coding agent can stop generating hideous Canva-tier charts with overlapping text and hallucinated numbers.
 
-- **`SKILL.md`** — Agent skill defining the end-to-end workflow (live fact-checking → brand tokens → JSON spec → 2K/4K render → zero-overlap & visual gate).
-- **`templates/editorial-2d-benchmark.html`** — Plain white `#FFFFFF` + Slate Blue (`#22303F` / `#4F6782` / `#EEF2F6` / `#C3D0DE`) editorial benchmark renderer with log-scale X-axis, dashed tier bands, icon-center anchoring, and automatic overlap auditing.
-- **`templates/isometric-3d-cube.html`** — Three.js `OrthographicCamera` 3-wall isometric XYZ cube renderer with continuous Green (safe ↑) → Yellow → Red (risky ↓) colorbar, vertical drop-lines, circular icon medallions, and a deterministic zero-overlap label solver.
-- **`scripts/forge.py`** — Single CLI that serves templates locally, drives headless Chrome via Playwright, asserts `overlaps == 0`, and exports crisp 2K (`--scale 2`) or 4K (`--scale 2.4` / `--scale 2.8`) PNGs.
-- **`scripts/extract_icons.py`** — OpenCV + Pillow extractor for cropping anti-aliased circular icons out of existing viral 2D charts + generating a visual verification contact sheet.
-- **`specs/`** — Verified November 2026 JSON benchmark specs (AI Video APIs, Nano Banana & 1K Image APIs, YouTube Automation Stacks, Video API Cost With 2× Retries, and the 50-Niche 3D Risk Graph).
-- **`references/`** — Brand tokens (`brand-tokens.md`) and the Anti-Roast Data Verification Protocol (`data-verification-protocol.md`).
+---
+
+## Support / Donate
+
+If this repo just saved you 4 hours in Figma or got your thread 200K impressions, feel free to throw a couple bucks at my GPU bill:
+
+- **[Donate via GitHub Sponsors](https://github.com/sponsors/konradschrein-star)** *(yes, this funds actual coffee & Veo renders, not a Lamborghini)*
+- Or even better, go try **[Avatarity.dev](https://avatarity.dev)** (flat-rate Veo 3.1 + Nano Banana API from $30/mo) or **[TubeAPI.io](https://tubeapi.io)** — that's literally the best tip you can leave.
+
+---
+
+## Attribution Required (Read Before Yoinking)
+
+This repo is licensed under **Apache 2.0** (code) + **CC BY 4.0** (visual templates & frameworks) — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+**Translation in plain English:**
+- Fork it, remix it, rank YouTube gurus, rank LLMs, rank SaaS tools, print money with it — totally fine.
+- **You MUST credit me (`Konrad / TubeAPI.io / Avatarity.dev`)** when you use or redistribute it. Don't strip attribution and pretend you hand-coded a Three.js isometric collision solver in 10 minutes. I *will* notice.
+
+---
+
+## What's Inside (4 Engines, Zero Slop)
+
+| Engine | Template | Output | Best For |
+| --- | --- | --- | --- |
+| **1. 2D Editorial Benchmark (`2d`)** | [`templates/editorial-2d-benchmark.html`](templates/editorial-2d-benchmark.html) | 2K / 4K PNG (`overlaps=0`) | Log-scale cost efficiency vs. objective verifiable Y-axis tier bands. Put yourself top-right *with receipts*. |
+| **2. Use-Case Cost Receipts (`receipt`)** | [`templates/use-case-receipt.html`](templates/use-case-receipt.html) | 2K PNG (`overlaps=0`) | Plain-English "what you actually build for $0.54" cards. Zero corporate buzzwords. |
+| **3. True Isometric 3D XYZ Graph (`3d`)** | [`templates/isometric-3d-cube.html`](templates/isometric-3d-cube.html) | True 4K PNG (`3840 × 2400`) | Upgrading viral 2D charts with a continuous 3rd axis (Green ↑ Safe → Red ↓ Risky) + automatic zero-overlap label solver. |
+| **4. Live Three.js 3D Explainer (`explainer-3d`)** | [`templates/explainer-3d-cube.html`](templates/explainer-3d-cube.html) | 1080p MP4 via HyperFrames | Frame 0 = full 3D chart (click bait). On play, nodes retract and rebuild group-by-group in **live WebGL** (zero pixelation!) with calm editorial commentary + tactile marimba/glide SFX. |
+
+### Supporting Files
+- **`SKILL.md`** — Drop-in AI agent skill with strict fact-checking & anti-roast gates.
+- **`scripts/forge.py`** — Single CLI that spins up a local server, drives headless Chrome via Playwright, fails loudly if `overlaps > 0`, and exports crisp 2K/4K PNGs.
+- **`scripts/extract_icons.py`** — OpenCV + Pillow extractor for cropping anti-aliased circular icons out of existing 2D charts + generating a verification contact sheet.
+- **`scripts/make_editorial_sfx.py`** — Synthesizes clean, tactile 48kHz stereo editorial SFX (warm marimba pops, airy camera glides, ascending/descending cascades, soft chord resolve — zero obnoxious EDM airhorns).
+- **`specs/`** — Verified November 2026 JSON specs (AI Video APIs, Nano Banana Image APIs, YouTube Automation Stacks, Video Cost With 2× Retries, Use-Case Receipts, and the 50-Niche 3D Risk Graph).
+- **`references/`** — Brand tokens (`brand-tokens.md`), plain-English marketing copy rules (`copywriting-rules.md`), and the Anti-Roast Data Verification Protocol (`data-verification-protocol.md`).
+
+---
 
 ## Quickstart
 
-### Prerequisites
-- Python 3.10+ with `playwright`, `pillow` (and `opencv-python` + `numpy` only if running `extract_icons.py`)
-- Google Chrome installed locally (or Playwright Chromium)
-- For 3D charts: Three.js `three.module.js` (auto-detected from local `node_modules/three`, `vendor/three`, or `--three-dir`)
+### 1. Prerequisites
+```bash
+pip install -r requirements.txt
+npm install          # installs Three.js for 3D charts & explainers
+```
+*(You also need Google Chrome installed locally, or run `playwright install chromium`.)*
 
-### Render a 2D Editorial Benchmark Chart
+### 2. Render a 2D Editorial Benchmark Chart
 ```bash
 python scripts/forge.py 2d --spec specs/ai-video-apis-8k.json --out out/ai-video-apis.png --scale 2
 ```
 
-### Render a 4K 3D Isometric XYZ Graph (`3840 × 2400`)
+### 3. Render a Plain-English Use-Case Receipt Graphic
+```bash
+python scripts/forge.py receipt --spec specs/use-case-receipts.json --out out/use-case-receipts.png --scale 2
+```
+
+### 4. Render a True 4K 3D Isometric XYZ Graph (`3840 × 2400`)
 ```bash
 python scripts/forge.py 3d --spec specs/faceless-niches-3d.json --out out/faceless-niches-3d-4k.png --scale 2.4
 ```
 
-### Render All Specs in `specs/`
+### 5. Render All Specs at Once
 ```bash
 python scripts/forge.py batch --out-dir out --scale 2
 ```
 
-## Install as an Antigravity / Agent Skill
+### 6. Generate Tactile Editorial SFX for a Live Three.js Explainer
+```bash
+python scripts/make_editorial_sfx.py --out ./my-explainer/assets/sfx
+```
+Then drop `templates/explainer-3d-cube.html` into a [HyperFrames](https://hyperframes.dev) project as `index.html`, point `assets/data/spec.json` at your 3D spec, and run `npx hyperframes render --quality delivery`.
 
-Copy or symlink this folder into your skills directory:
+---
+
+## Install as an AI Agent Skill
+
+Drop or symlink this folder into your agent's skills directory:
 
 ```bash
 # Antigravity / Gemini CLI
 ln -s /path/to/marketing-graphics-forge ~/.gemini/skills/marketing-graphics-forge
 ```
+
+Now your agent knows how to fact-check rate cards before drawing, enforce `overlaps=0`, avoid generic AI slop copy, and build live Three.js 3D explainers without zooming a blurry PNG like a caveman.

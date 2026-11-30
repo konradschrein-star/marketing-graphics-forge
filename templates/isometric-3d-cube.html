@@ -126,10 +126,17 @@
     .insight-heading { font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 1.5px; }
     .insight-text { font-size: 10.2px; font-weight: 500; color: var(--text-secondary); line-height: 1.32; font-variant-numeric: tabular-nums; }
     .insight-text strong { color: var(--text); font-weight: 600; }
+    .corner-ref {
+      position: absolute; top: 7px; right: 12px; z-index: 30;
+      font-family: "Geist Mono", monospace; font-size: 8.5px; font-weight: 500;
+      letter-spacing: 0.04em; color: var(--text-secondary); opacity: 0.14;
+      pointer-events: none; user-select: none;
+    }
   </style>
 </head>
 <body>
   <div id="stage">
+    <span class="corner-ref" aria-hidden="true">TubeAPI.io</span>
     <canvas id="webgl"></canvas>
     <svg id="leaders" viewBox="0 0 1600 1000"></svg>
     <div id="labels"></div>

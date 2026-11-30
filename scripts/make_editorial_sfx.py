@@ -154,6 +154,10 @@ def build_sfx_kit(out_dir: str) -> None:
 
 
 if __name__ == "__main__":
-    target = r"C:\Projekte\20261011 avatarity\Launch videos\explainer-3d-niches\assets\sfx"
-    build_sfx_kit(target)
-    print("Generated clean editorial SFX kit in", target)
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Generate tactile 48kHz editorial SFX WAV kit.")
+    parser.add_argument("--out", default="./sfx", help="Output directory for generated WAV files")
+    args = parser.parse_args()
+    build_sfx_kit(args.out)
+    print("Generated clean editorial SFX kit in", os.path.abspath(args.out))

@@ -344,10 +344,26 @@
         color: #52525B;
         letter-spacing: 0.01em;
       }
+
+      .corner-ref {
+        position: absolute;
+        top: 8px;
+        right: 14px;
+        z-index: 60;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: #6C6C72;
+        opacity: 0.14;
+        pointer-events: none;
+        user-select: none;
+      }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="27.6" data-width="1920" data-height="1080">
+      <span class="corner-ref" data-layout-ignore="true" aria-hidden="true">TubeAPI.io</span>
       <!-- Live 1920x1080 Three.js WebGL canvas (ZERO pixelation at any zoom!) -->
       <canvas id="webgl" data-layout-ignore="true"></canvas>
 

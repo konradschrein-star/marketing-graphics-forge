@@ -47,11 +47,12 @@ def find_chrome() -> Optional[str]:
 
 
 def find_three_dir(explicit: Optional[str]) -> Optional[Path]:
+    env_dir = os.environ.get("THREE_DIR")
     candidates = [
         Path(explicit) if explicit else None,
+        Path(env_dir) if env_dir else None,
         REPO_ROOT / "vendor" / "three",
         REPO_ROOT / "node_modules" / "three",
-        Path(r"C:\Projekte\20261011 avatarity\frontend\node_modules\three"),
     ]
     for c in candidates:
         if c and (c / "build" / "three.module.js").exists():
