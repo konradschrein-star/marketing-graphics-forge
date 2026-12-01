@@ -31,22 +31,26 @@ This repo is licensed under **Apache 2.0** (code) + **CC BY 4.0** (visual templa
 
 ---
 
-## What's Inside (4 Engines, Zero Slop)
+## What's Inside (7 Engines, Zero Scientific Slop)
 
 | Engine | Template | Output | Best For |
 | --- | --- | --- | --- |
-| **1. 2D Editorial Benchmark (`2d`)** | [`templates/editorial-2d-benchmark.html`](templates/editorial-2d-benchmark.html) | 2K / 4K PNG (`overlaps=0`) | Log-scale cost efficiency vs. objective verifiable Y-axis tier bands. Put yourself top-right *with receipts*. |
-| **2. Use-Case Cost Receipts (`receipt`)** | [`templates/use-case-receipt.html`](templates/use-case-receipt.html) | 2K PNG (`overlaps=0`) | Plain-English "what you actually build for $0.54" cards. Zero corporate buzzwords. |
-| **3. True Isometric 3D XYZ Graph (`3d`)** | [`templates/isometric-3d-cube.html`](templates/isometric-3d-cube.html) | True 4K PNG (`3840 × 2400`) | Upgrading viral 2D charts with a continuous 3rd axis (Green ↑ Safe → Red ↓ Risky) + automatic zero-overlap label solver. |
-| **4. Live Three.js 3D Explainer (`explainer-3d`)** | [`templates/explainer-3d-cube.html`](templates/explainer-3d-cube.html) | 1080p MP4 via HyperFrames | Frame 0 = full 3D chart (click bait). On play, nodes retract and rebuild group-by-group in **live WebGL** (zero pixelation!) with calm editorial commentary + tactile marimba/glide SFX. |
+| **1. What $X Buys You (`budget`)** | [`templates/what-budget-buys.html`](templates/what-budget-buys.html) | 2K PNG (`overlaps=0`) | Proportional bar scale with plain-English translations (`"33 full YouTube videos"` vs `"One-third of a video"`). Zero log-axis confusion. |
+| **2. Editorial Tier Board (`tier`)** | [`templates/tier-board.html`](templates/tier-board.html) | 2K PNG (`overlaps=0`) | Clean `S / A / B / RIP` ranking board with spicy 4-word verdicts. Built to farm replies without looking like a neon TierMaker meme. |
+| **3. 3D Architectural Towers (`towers`)** | [`templates/3d-towers.html`](templates/3d-towers.html) | True 4K PNG (`3840 × 2400`) | Real Three.js 3D extruded pillars with studio lighting & shadows. Instant visual scale shock for normies. |
+| **4. Use-Case Cost Receipts (`receipt`)** | [`templates/use-case-receipt.html`](templates/use-case-receipt.html) | 2K PNG (`overlaps=0`) | Plain-English "what you actually build for $0.54" cards with real outputs. Zero corporate buzzwords. |
+| **5. 2D Editorial Benchmark (`2d`)** | [`templates/editorial-2d-benchmark.html`](templates/editorial-2d-benchmark.html) | 2K / 4K PNG (`overlaps=0`) | Log-scale cost efficiency vs. objective verifiable Y-axis tier bands for 10+ competitors. |
+| **6. True Isometric 3D XYZ Graph (`3d`)** | [`templates/isometric-3d-cube.html`](templates/isometric-3d-cube.html) | True 4K PNG (`3840 × 2400`) | Upgrading viral 2D charts with a continuous 3rd axis (Green ↑ Safe → Red ↓ Risky) + automatic zero-overlap label solver. |
+| **7. Live Three.js 3D Explainer (`explainer-3d`)** | [`templates/explainer-3d-cube.html`](templates/explainer-3d-cube.html) | 1080p MP4 via HyperFrames | Frame 0 = full 3D chart (click bait). On play, nodes retract and rebuild group-by-group in **live WebGL** (zero pixelation!) with calm editorial commentary + tactile marimba/glide SFX. |
 
-### Supporting Files
-- **`SKILL.md`** — Drop-in AI agent skill with strict fact-checking & anti-roast gates.
-- **`scripts/forge.py`** — Single CLI that spins up a local server, drives headless Chrome via Playwright, fails loudly if `overlaps > 0`, and exports crisp 2K/4K PNGs.
+### Supporting Tools
+- **`SKILL.md`** — Drop-in AI agent skill with strict fact-checking & normie copy gates.
+- **`scripts/collect_data.py`** — Data collection & translation CLI: fetches public pricing/JSON with provenance timestamps (`fetch`), derives normie metrics like *"videos per $30"* (`derive`), and **lints specs for overly scientific / corporate jargon** (`lint --strict`).
+- **`scripts/forge.py`** — Single CLI that serves templates locally, drives headless Chrome via Playwright, fails loudly if `overlaps > 0`, and exports crisp 2K/4K PNGs across all 6 static engines.
 - **`scripts/extract_icons.py`** — OpenCV + Pillow extractor for cropping anti-aliased circular icons out of existing 2D charts + generating a verification contact sheet.
 - **`scripts/make_editorial_sfx.py`** — Synthesizes clean, tactile 48kHz stereo editorial SFX (warm marimba pops, airy camera glides, ascending/descending cascades, soft chord resolve — zero obnoxious EDM airhorns).
-- **`specs/`** — Verified November 2026 JSON specs (AI Video APIs, Nano Banana Image APIs, YouTube Automation Stacks, Video Cost With 2× Retries, Use-Case Receipts, and the 50-Niche 3D Risk Graph).
-- **`references/`** — Brand tokens (`brand-tokens.md`), plain-English marketing copy rules (`copywriting-rules.md`), and the Anti-Roast Data Verification Protocol (`data-verification-protocol.md`).
+- **`specs/`** — Verified JSON specs (What $30 Buys You, AI Video Tier Board, 3D Sculptural Towers, Use-Case Receipts, AI Video/Image API Benchmarks, and the 50-Niche 3D Risk Graph).
+- **`references/`** — Data collection playbook (`data-collection-playbook.md`), plain-English marketing copy rules (`copywriting-rules.md`), brand tokens (`brand-tokens.md`), and the Anti-Roast Data Verification Protocol (`data-verification-protocol.md`).
 
 ---
 

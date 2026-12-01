@@ -1,0 +1,51 @@
+{
+  "mode": "towers",
+  "title": "How Many AI Video Clips $30 Buys You",
+  "subtitle": "Real 3D scale — no log axis tricks. Every tower is exact published pricing.",
+  "calloutPill": "87× taller than Runway Pro",
+  "date": "Verified December 2026",
+  "footnote": "8–10s clips per ~$30–$35 monthly spend. Avatarity Starter ($30/mo) includes 2,000 Veo 3.1 Lite clips + 5,000 images with free retries.",
+  "watermark": "AVATARITY.DEV",
+  "items": [
+    {
+      "name": "Runway Pro",
+      "planNote": "$35/mo · Gen-4.5",
+      "value": 23,
+      "valueLabel": "23",
+      "subTag": "0.4 videos",
+      "featured": false
+    },
+    {
+      "name": "Luma Plus",
+      "planNote": "$30/mo · Ray 3.2",
+      "value": 33,
+      "valueLabel": "33",
+      "subTag": "0.5 videos",
+      "featured": false
+    },
+    {
+      "name": "Vertex AI",
+      "planNote": "$30 · Veo Lite",
+      "value": 75,
+      "valueLabel": "75",
+      "subTag": "1.2 videos",
+      "featured": false
+    },
+    {
+      "name": "Kling Pro",
+      "planNote": "~$35/mo · 3k cr",
+      "value": 100,
+      "valueLabel": "100",
+      "subTag": "1.7 videos",
+      "featured": false
+    },
+    {
+      "name": "Avatarity",
+      "planNote": "$30/mo · Veo Lite",
+      "value": 2000,
+      "valueLabel": "2,000",
+      "subTag": "33 full videos + 5K imgs",
+      "featured": true
+    }
+  ]
+}

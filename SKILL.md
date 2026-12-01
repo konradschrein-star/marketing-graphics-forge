@@ -1,54 +1,57 @@
 ---
 name: marketing-graphics-forge
-description: Build fact-checked, viral 2D editorial benchmark charts and Three.js true-isometric 3D XYZ graphs for X/Twitter and articles, exported to 2K/4K PNG via Playwright Chrome with zero label overlaps. Use when turning a 2D graphic into a 3D chart, building cost/feature competitor comparison graphics, creating data-backed Twitter visuals, or producing branded Avatarity research charts.
+description: Build fact-checked, normie-friendly viral graphics and live Three.js 3D animated explainers for X/Twitter and articles — including "What $X Buys You" proportional bars, editorial Tier Boards, 4K Three.js sculptural 3D towers, 4K isometric 3D XYZ cubes, 2D editorial benchmarks, and plain-English use-case receipts with zero overlaps and automated jargon linting.
 ---
 
 # Marketing Graphics Forge
 
-Deterministic pipeline for turning verified market data or viral 2D charts into crisp, un-roastable 2K/4K PNGs ready for X/Twitter, articles, and landing pages.
+Deterministic data-collection and visualization pipeline for turning verified public pricing, leaderboards, and creator metrics into crisp, normie-readable 2K/4K PNGs and live Three.js animated explainer videos.
 
-## Branches
+## Branches (Pick by Story, Not Habit)
 
-Pick the chart engine by data shape:
+Don't force every dataset into a scientific scatter plot! Pick the format normal readers grasp in **0.5 seconds**:
 
-1. **2D Editorial Benchmark (`2d`)** — Log-scale X-axis (cost efficiency, further right = cheaper) vs. objective, verifiable Y-axis tier bands (billing model, bundled features, retry policy, model family). Use [`templates/editorial-2d-benchmark.html`](templates/editorial-2d-benchmark.html).
-2. **Use-Case Cost Receipt (`receipt`)** — Plain-English 3-card real-output cost breakdown (zero infra jargon; shows actual generated outputs + exact dollar receipts vs. metered APIs). Read [`references/copywriting-rules.md`](references/copywriting-rules.md) and use [`templates/use-case-receipt.html`](templates/use-case-receipt.html).
-3. **True Isometric 3D XYZ Graph (`3d`)** — Three.js `OrthographicCamera` 3-wall coordinate cube (`X × Z` floor + `Y` elevation with continuous Green → Yellow → Red colorbar, vertical drop-lines, and a zero-overlap label solver). Use [`templates/isometric-3d-cube.html`](templates/isometric-3d-cube.html).
-4. **Live Three.js Animated 3D Editorial Explainer (`explainer-3d`)** — Use [`templates/explainer-3d-cube.html`](templates/explainer-3d-cube.html) + [`scripts/make_editorial_sfx.py`](scripts/make_editorial_sfx.py) with `/hyperframes`. **NEVER zoom a flat raster PNG (causes pixelation) and NEVER add loud EDM / ad flashes.** Instead:
-   - **Frame `0.00s`:** Render the full complete 3D graph natively in live Three.js (`THREE.WebGLRenderer`, 1920×1080, zero pixelation at any zoom) so the X feed thumbnail looks identical to the viral static infographic.
-   - **Reset (`0.45s`–`1.40s`):** Nodes retract gracefully into the floor grid (soft tactile wooden cascade SFX).
-   - **Editorial Chapters (`4.5s`–`5.2s` each):** Live Three.js camera smoothly orbits & zooms into each cluster while nodes grow up on their 3D stems with precomputed zero-overlap spotlight pills + SVG connector lines on the right two-thirds, and calm, informal, witty **big black 3D-animated editorial interpretation** on the pure `#FFFFFF` left column (`"Risky AF."`, `"All grind, tiny payout."`, `"The actual sweet spot."`).
-   - **Full Build Finale:** Camera pulls back to the hero isometric angle while all remaining nodes ripple up to finish building the entire 3D chart.
-   - **Value-First End Plug:** Plain `#FFFFFF` background, understated big black typography (`"All of them are supplied by Avatarity.dev"`), subtle warm chord resolve. Works for ANY Twitter ranking genre (faceless niches, YouTube gurus, LLMs, AI tools, SaaS benchmarks).
+1. **What $X Buys You (`budget`)** — Proportional horizontal scale with plain-English real-world translations (`"33 full YouTube videos"` vs. `"One-third of a video"`). Best for 10×–100× price gaps with zero log-axis confusion. Use [`templates/what-budget-buys.html`](templates/what-budget-buys.html).
+2. **Editorial Tier Board (`tier`)** — Clean anti-slop `S / A / B / RIP` ranking board with short 3–6 word spicy verdicts. Maximum X reply-bait without ugly rainbow TierMaker styling. Use [`templates/tier-board.html`](templates/tier-board.html).
+3. **3D Architectural Towers (`towers`)** — True isometric Three.js 3D extruded pillars rising from a crisp `#FFFFFF` studio floor with shadows and floating numbers. Instant visual shock in 4K (`3840 × 2400`). Use [`templates/3d-towers.html`](templates/3d-towers.html).
+4. **Use-Case Cost Receipts (`receipt`)** — 3 real generated outputs + exact plain-English receipts vs. metered APIs. Use [`templates/use-case-receipt.html`](templates/use-case-receipt.html).
+5. **2D Editorial Benchmark (`2d`)** — Log-scale X-axis vs. plain-English Y-axis bands when comparing 10+ tools on one canvas. Use [`templates/editorial-2d-benchmark.html`](templates/editorial-2d-benchmark.html).
+6. **True Isometric 3D XYZ Graph (`3d`)** — Three.js 3-wall cube (`X × Z` floor + `Y` height with Green ↑ Safe → Red ↓ Risky colorbar + zero-overlap label solver) for 30–60 items with 3 competing variables. Use [`templates/isometric-3d-cube.html`](templates/isometric-3d-cube.html).
+7. **Live Three.js Animated 3D Editorial Explainer (`explainer-3d`)** — [`templates/explainer-3d-cube.html`](templates/explainer-3d-cube.html) + [`scripts/make_editorial_sfx.py`](scripts/make_editorial_sfx.py) via `/hyperframes`. **NEVER zoom a flat raster PNG (pixelated) and NEVER add loud EDM.** Frame `0.00s` = complete 3D chart in native WebGL; retracts cleanly; builds chapter-by-chapter (`4.5s–5.2s` each) with live 3D camera orbits, big black 3D editorial interpretation, soft tactile marimba/glide SFX, and an understated white value-first end plug.
 
 ## Procedure
 
-### 1. Fact-Check Before Drawing
-Read [`references/data-verification-protocol.md`](references/data-verification-protocol.md) and complete every verification gate before writing a JSON spec:
-- Fetch current published rate cards via web search for every external provider; read local pricing files (`plans.ts`, etc.) for internal products.
-- Lock every point on a chart to the **exact same workload** (e.g., `8,000 × 8s clips` or `20,000 × 1K images`); never plot a plan on a workload above its cap or at a different utilization than the subtitle states.
-- Label exact model & resolution on every point (`Veo 3.1 Lite 720p`, `Nano Banana Pro 1K`).
-- Use an **objective, publicly verifiable Y-axis** (billing structure, bundled pipeline capabilities, retry rules, model count). Only plot uptime/latency percentages when backed by a real logged benchmark run.
-- **Completion criterion:** Every X coordinate equals `workload / monthly_cost * scale` to the penny, and every Y tier is verifiable from public docs.
+### 1. Collect & Fact-Check Real Data
+Read [`references/data-collection-playbook.md`](references/data-collection-playbook.md) and [`references/data-verification-protocol.md`](references/data-verification-protocol.md):
+- Fetch published pricing or public benchmarks via web search or `python scripts/collect_data.py fetch --url ... --out data/raw.json`.
+- Translate raw nerdy rates (`$/sec`, credits) into everyday units (`clips for $30`, `full YouTube videos`, `cost for 40 thumbnails`) using `python scripts/collect_data.py derive`.
+- Lock every item to the exact same budget or workload and label exact model names.
 
-### 2. Apply Brand System
-Read [`references/brand-tokens.md`](references/brand-tokens.md). Default to **Light Look (B)** (`#FFFFFF` / `#FCFCFC` plain white canvas, plain neutral grey base `#F4F4F5` / `#0A0A0B` / `#6C6C72`, **Slate Blue** `#22303F` / `#4F6782` / `#7A94B0` / `#EEF2F6` / `#C3D0DE` reserved exclusively for Avatarity and key accents, `Inter` + `Geist Mono`, zero neon/glow/purple). On 3D multi-risk graphs, keep continuous Green (safe, higher) → Yellow → Red (risky, lower) strictly on the 3rd-axis data channel while framing all UI chrome in Light Look (B) + Slate Blue.
-
-### 3. Extract Original Icons (3D Upgrade Branch Only)
-When upgrading an existing 2D chart image to 3D, run `scripts/extract_icons.py` to crop anti-aliased circular RGBA icons and generate a verification contact sheet. Visually inspect the contact sheet before rendering the 3D graph.
-
-### 4. Author JSON Spec & Render via CLI
-Write a spec under `specs/` (see existing examples in `specs/`) and render via `scripts/forge.py`:
+### 2. Pass the Normie Copy & Jargon Linter
+Read [`references/copywriting-rules.md`](references/copywriting-rules.md), then run:
 
 ```bash
-# 2D editorial benchmark (2800x2240 @ 2x, or --scale 2.8 for 4K)
-python scripts/forge.py 2d --spec specs/ai-video-apis-8k.json --out out.png --scale 2
-
-# 3D isometric XYZ graph (3840x2400 true 4K @ 2.4x)
-python scripts/forge.py 3d --spec specs/faceless-niches-3d.json --out out-4k.png --scale 2.4
+python scripts/collect_data.py lint --specs specs/your-spec.json --strict
 ```
 
-### 5. Visual & Overlap Verification Gate
-- Confirm CLI prints `overlaps=0` (and `covers=0` for 3D). If non-zero, adjust label placement (`pos: "left" | "right"` or minor Y-offset inside the same band) and re-render.
-- **Inspect the rendered PNG visually** before delivering: check header clearance above the Y-axis arrow, zero clipped text, crisp contrast, and watermark placement.
-- **Completion criterion:** `overlaps=0`, `covers=0`, visually verified PNG saved to target path (e.g., `Downloads/`).
+Kill overly scientific or corporate words (`workload`, `pipeline`, `infrastructure`, `telemetry`, `orchestration`, `serverless`, `credit router`, `capabilities`, `throughput`, `amortized`). Keep subtitles under 16 words.
+
+### 3. Apply Brand System
+Read [`references/brand-tokens.md`](references/brand-tokens.md). Use **Light Look (B)** (`#FFFFFF` canvas, plain neutral grey base `#F4F4F5` / `#0A0A0B` / `#6C6C72`, **Slate Blue** `#22303F` / `#4F6782` / `#7A94B0` / `#EEF2F6` / `#C3D0DE` for featured brand accents, `Inter` + `Geist Mono`, zero neon/glow/purple).
+
+### 4. Render via CLI & Visually Inspect
+```bash
+# Proportional "What $30 Buys You" bars (2800x1720)
+python scripts/forge.py budget --spec specs/what-30-buys-ai-video.json --out out/what-30-buys.png --scale 2
+
+# Editorial Tier Board (2800x1880)
+python scripts/forge.py tier --spec specs/ai-video-tier-board.json --out out/tier-board.png --scale 2
+
+# True 4K Three.js 3D Sculptural Towers (3840x2400)
+python scripts/forge.py towers --spec specs/what-30-buys-3d-towers.json --out out/towers-4k.png --scale 2.4
+
+# True 4K Three.js 3D Isometric Cube (3840x2400)
+python scripts/forge.py 3d --spec specs/faceless-niches-3d.json --out out/niches-3d-4k.png --scale 2.4
+```
+
+Confirm `overlaps=0` and `covers=0`, then visually inspect every rendered PNG before delivering.
