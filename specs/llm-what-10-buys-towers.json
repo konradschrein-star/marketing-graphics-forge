@@ -1,0 +1,93 @@
+{
+  "mode": "towers",
+  "title": "What $10 Actually Buys You in AI Models",
+  "subtitle": "Same $10 API credit. Counted in full 300-page books written from live OpenRouter rates.",
+  "calloutPill": "Up to 200× price gap",
+  "date": "December 2026",
+  "footnote": "Live OpenRouter output token prices (Dec 1, 2026) · 1 book = 100,000 output tokens (~75,000 words)",
+  "watermark": "AVATARITY.DEV",
+  "items": [
+    {
+      "name": "Claude Fable 5.2",
+      "planNote": "$40 / 1M out",
+      "value": 2.5,
+      "valueLabel": "2.5 books",
+      "subTag": "Flagship price",
+      "featured": false
+    },
+    {
+      "name": "Claude Opus 5.5",
+      "planNote": "$20 / 1M out",
+      "value": 5,
+      "valueLabel": "5 books",
+      "subTag": "Heavy thinker",
+      "featured": false
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "planNote": "$10 / 1M out",
+      "value": 10,
+      "valueLabel": "10 books",
+      "subTag": "Smart & fair",
+      "featured": false
+    },
+    {
+      "name": "Claude Haiku 5.5",
+      "planNote": "$0.50 / 1M out",
+      "value": 200,
+      "valueLabel": "200 books",
+      "subTag": "Fast & cheap",
+      "featured": false
+    },
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "planNote": "$0.20 / 1M out",
+      "value": 500,
+      "valueLabel": "500 books",
+      "subTag": "200× more output",
+      "featured": true
+    }
+  ],
+  "explainer": {
+    "counterSuffix": " books",
+    "chapters": [
+      {
+        "badge": "01 · FLAGSHIP TAX",
+        "tone": "red",
+        "ruleColor": "#DC2626",
+        "headline": "2.5 books<br />for $10.",
+        "bodyHtml": "<strong>Claude Fable 5.2</strong> &amp; <strong>GPT-6.2 Astra</strong> cost $40/1M out. Incredible brains, brutal bill.",
+        "towerIndices": [0]
+      },
+      {
+        "badge": "02 · MID-TIER SWEET SPOT",
+        "tone": "grey",
+        "ruleColor": "#71717A",
+        "headline": "2× to 4×<br />further.",
+        "bodyHtml": "<strong>Opus 5.5</strong> gets 5 books. <strong>Gemini 4 Carbon</strong> gets <strong>10 books</strong> at near-flagship IQ.",
+        "towerIndices": [1, 2]
+      },
+      {
+        "badge": "03 · FAST WORKHORSE",
+        "tone": "amber",
+        "ruleColor": "#CA8A04",
+        "headline": "Now watch<br />the jump.",
+        "bodyHtml": "<strong>Claude Haiku 5.5</strong> drops to $0.50/1M — turning $10 into <strong>200 full books</strong>.",
+        "towerIndices": [3]
+      },
+      {
+        "badge": "04 · 200× CHEAPER",
+        "tone": "brand",
+        "ruleColor": "#4F6782",
+        "headline": "500 books.<br />Ten bucks.",
+        "bodyHtml": "<strong>DeepSeek V4.1 Flash</strong> costs $0.20/1M. Use big models to think — cheap models to scale.",
+        "towerIndices": [4],
+        "isHero": true
+      }
+    ],
+    "endCard": {
+      "headlineHtml": "Stop overpaying for AI.<br /><span>Avatarity.dev</span>",
+      "subline": "Same mindset for AI video · 2,000 clips for $30/mo"
+    }
+  }
+}

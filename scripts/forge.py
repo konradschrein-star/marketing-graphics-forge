@@ -98,6 +98,15 @@ def render_chart(
     elif mode == "tier":
         template = "tier-board.html"
         viewport = {"width": 1400, "height": 940}
+    elif mode == "matrix":
+        template = "unit-matrix.html"
+        viewport = {"width": 1400, "height": 900}
+    elif mode == "quadrant":
+        template = "quadrant-2x2.html"
+        viewport = {"width": 1400, "height": 1040}
+    elif mode == "snowball":
+        template = "snowball-curve.html"
+        viewport = {"width": 1400, "height": 920}
     elif mode in ("3d", "towers"):
         template = "isometric-3d-cube.html" if mode == "3d" else "3d-towers.html"
         viewport = {"width": 1600, "height": 1000}
@@ -161,7 +170,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Marketing Graphics Forge Renderer")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    for mode in ("2d", "3d", "receipt", "budget", "tier", "towers"):
+    for mode in ("2d", "3d", "receipt", "budget", "tier", "towers", "matrix", "quadrant", "snowball"):
         p_mode = sub.add_parser(mode, help=f"Render a {mode.upper()} graphic from a JSON spec")
         p_mode.add_argument("--spec", required=True, help="Path to JSON chart spec")
         p_mode.add_argument("--out", required=True, help="Output PNG path")
@@ -177,7 +186,7 @@ def main() -> None:
     args = parser.parse_args()
     three_dir = find_three_dir(getattr(args, "three_dir", None))
 
-    if args.cmd in ("2d", "3d", "receipt", "budget", "tier", "towers"):
+    if args.cmd in ("2d", "3d", "receipt", "budget", "tier", "towers", "matrix", "quadrant", "snowball"):
         render_chart(
             mode=args.cmd,
             spec_path=Path(args.spec).resolve(),

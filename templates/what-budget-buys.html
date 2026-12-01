@@ -359,7 +359,7 @@
       row.className = "row" + (item.featured ? " featured" : "");
       row.innerHTML = `
         <div class="provider">
-          <div class="chip">${item.featured ? STAR_SVG : (item.badge || "")}</div>
+          <div class="chip">${(item.useBrandLogo || (item.featured && (!item.badge || item.badge === "AV"))) ? STAR_SVG : (item.badge || "")}</div>
           <div>
             <div class="p-name">${item.name}</div>
             <div class="p-plan">${item.planNote || ""}</div>

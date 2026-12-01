@@ -1,0 +1,59 @@
+{
+  "mode": "quadrant",
+  "title": "Which AI Models Are Actually Worth Your Money?",
+  "subtitle": "Real smarts vs. live API price per million output tokens. Top-left wins.",
+  "pill": "Live OpenRouter + AA Index v5",
+  "date": "December 2026",
+  "footnote": "Prices fetched live from OpenRouter API (Dec 1, 2026) · Intelligence scores from Artificial Analysis Index v5.0",
+  "watermark": "AVATARITY.DEV",
+  "xAxis": {
+    "title": "Live API Price per 1M Output Tokens (Log Scale — Cheaper on Left)",
+    "min": 0.15,
+    "max": 60,
+    "split": 10,
+    "scale": "log",
+    "ticks": [
+      { "v": 0.2, "label": "$0.20" },
+      { "v": 0.5, "label": "$0.50" },
+      { "v": 1, "label": "$1" },
+      { "v": 5, "label": "$5" },
+      { "v": 10, "label": "$10" },
+      { "v": 20, "label": "$20" },
+      { "v": 40, "label": "$40" }
+    ]
+  },
+  "yAxis": {
+    "title": "Real-World Smarts (Artificial Analysis Intelligence Index)",
+    "min": 25,
+    "max": 70,
+    "split": 50,
+    "ticks": [
+      { "v": 30, "label": "30" },
+      { "v": 40, "label": "40" },
+      { "v": 50, "label": "50" },
+      { "v": 60, "label": "60" },
+      { "v": 68, "label": "68" }
+    ]
+  },
+  "quadrants": {
+    "topLeft": { "label": "Smart & Great Value", "tone": "good" },
+    "topRight": { "label": "Smart & Pricey", "tone": "brand" },
+    "bottomLeft": { "label": "Dirt Cheap Workhorses", "tone": "neutral" },
+    "bottomRight": { "label": "Paying Too Much", "tone": "warn" }
+  },
+  "items": [
+    { "name": "Claude Fable 5.2", "badge": "CL", "x": 40, "y": 65, "meta": "Score 65 · $40/1M", "color": "#22303F", "dx": -212, "dy": -36 },
+    { "name": "GPT-6.2 Astra", "badge": "OA", "x": 40, "y": 62, "meta": "Score 62 · $40/1M", "color": "#18181B", "dx": -198, "dy": 14 },
+    { "name": "Gemini 4 Neon", "badge": "GG", "x": 15, "y": 61, "meta": "Score 61 · $15/1M", "color": "#4F6782", "dx": -190, "dy": -52 },
+    { "name": "Gemini 4 Carbon", "badge": "GG", "x": 10, "y": 60, "meta": "Score 60 · $10/1M", "color": "#15803D", "featured": true, "dx": -224, "dy": -24 },
+    { "name": "Claude Opus 5.5", "badge": "CL", "x": 20, "y": 59, "meta": "Score 59 · $20/1M", "color": "#52525B", "dx": 16, "dy": 14 },
+    { "name": "GPT-6.2 Sol", "badge": "OA", "x": 10, "y": 57, "meta": "Score 57 · $10/1M", "color": "#27272A", "dx": -205, "dy": 4 },
+    { "name": "Claude Sonnet 5.5", "badge": "CL", "x": 10, "y": 56, "meta": "Score 56 · $10/1M", "color": "#3F3F46", "dx": 18, "dy": 22 },
+    { "name": "Gemini 4 Hydrogen", "badge": "GG", "x": 7.5, "y": 54, "meta": "Score 54 · $7.50/1M", "color": "#4F6782", "dx": -222, "dy": 14 },
+    { "name": "Grok 4.7", "badge": "xA", "x": 6.0, "y": 46, "meta": "Score 46 · $6/1M", "color": "#52525B", "dx": 16, "dy": -14 },
+    { "name": "Qwen4 Max", "badge": "QW", "x": 4.28, "y": 43, "meta": "Score 43 · $4.28/1M", "color": "#52525B", "dx": -196, "dy": 8 },
+    { "name": "Claude Haiku 5.5", "badge": "CL", "x": 0.5, "y": 40, "meta": "Score 40 · $0.50/1M", "color": "#15803D", "featured": true, "dx": 16, "dy": -30 },
+    { "name": "GPT-6 Luna", "badge": "OA", "x": 0.5, "y": 34, "meta": "Score 34 · $0.50/1M", "color": "#52525B", "dx": 18, "dy": -8 },
+    { "name": "DeepSeek V4.1 Flash", "badge": "DS", "x": 0.2, "y": 33, "meta": "Score 33 · $0.20/1M", "color": "#4F6782", "featured": true, "dx": 16, "dy": -62 }
+  ]
+}

@@ -260,8 +260,41 @@
     const items = spec.items || [];
     const maxVal = Math.max(...items.map((x) => x.value || 1), 1);
     const maxTowerH = 7.1;
-    const minTowerH = 0.26;
+    const minTowerH = 0.28;
     const spacing = items.length > 1 ? 15.6 / (items.length - 1) : 0;
+
+    // Chamfered architectural pillar builder using rounded ExtrudeGeometry (catches directional studio rim light!)
+    function createArchitecturalPillar(w, h, d, radius = 0.14) {
+      const bevel = Math.min(0.055, h * 0.18);
+      const hw = w / 2 - bevel;
+      const hd = d / 2 - bevel;
+      const r = Math.min(radius, hw * 0.45, hd * 0.45);
+      const shape = new THREE.Shape();
+      shape.moveTo(-hw + r, -hd);
+      shape.lineTo(hw - r, -hd);
+      shape.quadraticCurveTo(hw, -hd, hw, -hd + r);
+      shape.lineTo(hw, hd - r);
+      shape.quadraticCurveTo(hw, hd, hw - r, hd);
+      shape.lineTo(-hw + r, hd);
+      shape.quadraticCurveTo(-hw, hd, -hw, hd - r);
+      shape.lineTo(-hw, -hd + r);
+      shape.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
+
+      const depth = Math.max(0.04, h - bevel * 2);
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 4,
+        curveSegments: 10,
+      });
+      // Rotate extrusion from +Z to +Y so pillar stands cleanly on y = 0
+      geo.rotateX(-Math.PI / 2);
+      geo.translate(0, bevel, 0);
+      geo.computeVertexNormals();
+      return geo;
+    }
 
     const project = (wx, wy, wz) => {
       const v = new THREE.Vector3(wx, wy, wz).project(camera);
@@ -274,33 +307,47 @@
       const z = 0;
       const h = Math.max(minTowerH, (item.value / maxVal) * maxTowerH);
       const isFeat = !!item.featured;
-      const w = isFeat ? 1.85 : 1.55;
-      const d = isFeat ? 1.85 : 1.55;
+      const w = isFeat ? 1.92 : 1.58;
+      const d = isFeat ? 1.92 : 1.58;
 
-      // Crisp architectural 3D tower with subtle top cap edge (Slate Blue monolith for featured)
+      // Subtle architectural recessed plinth pad on studio floor
+      const plinth = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.24, 0.03, d + 0.24),
+        new THREE.MeshStandardMaterial({
+          color: isFeat ? 0xc3d0de : 0xe4e4e7,
+          roughness: 0.85,
+          metalness: 0.0,
+        })
+      );
+      plinth.position.set(x, 0.015, z);
+      plinth.receiveShadow = true;
+      scene.add(plinth);
+
+      // Chamfered architectural 3D monolith
       const colorHex = item.color ? new THREE.Color(item.color).getHex() : (isFeat ? 0x4f6782 : 0xd4d4d8);
       const mat = new THREE.MeshStandardMaterial({
         color: colorHex,
-        roughness: isFeat ? 0.36 : 0.52,
-        metalness: isFeat ? 0.08 : 0.04,
+        roughness: isFeat ? 0.34 : 0.48,
+        metalness: isFeat ? 0.10 : 0.04,
       });
-      const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-      box.position.set(x, h / 2, z);
-      box.castShadow = true;
-      box.receiveShadow = true;
-      scene.add(box);
+      const pillar = new THREE.Mesh(createArchitecturalPillar(w, h, d, isFeat ? 0.18 : 0.14), mat);
+      pillar.position.set(x, 0.03, z);
+      pillar.castShadow = true;
+      pillar.receiveShadow = true;
+      scene.add(pillar);
 
-      // Subtle crisp edge highlight on top face
+      // Subtle brushed architectural top inlay cap
       const capMat = new THREE.MeshStandardMaterial({
-        color: isFeat ? 0x7a94b0 : 0xe4e4e7,
-        roughness: 0.32,
+        color: isFeat ? 0x7a94b0 : 0xededf0,
+        roughness: 0.28,
+        metalness: isFeat ? 0.12 : 0.04,
       });
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.06, d + 0.02), capMat);
+      const cap = new THREE.Mesh(createArchitecturalPillar(w - 0.16, 0.07, d - 0.16, 0.10), capMat);
       cap.position.set(x, h + 0.02, z);
       scene.add(cap);
 
       // Floating value tag above tower
-      const topPt = project(x, h + 0.36, z);
+      const topPt = project(x, h + 0.42, z);
       const topDiv = document.createElement("div");
       topDiv.className = "tower-top" + (isFeat ? " featured" : "");
       topDiv.style.left = `${topPt.x.toFixed(1)}px`;

@@ -1,0 +1,53 @@
+{
+  "mode": "snowball",
+  "title": "Posting 1 AI Video a Day for a Full Year",
+  "subtitle": "Cumulative 12-month bill for making one 8-minute video every day (1,800 clips/month).",
+  "pill": "Save up to $25,560 / yr",
+  "date": "December 2026",
+  "yMax": 28000,
+  "yTicks": [0, 5000, 10000, 15000, 20000, 25000],
+  "footnote": "Math: 60 clips/video × 30 days = 1,800 clips/mo · Published Dec 2026 rates (Vertex Veo Fast $0.15/s, Runway API $0.12/s, Vertex Veo Lite $0.05/s, Kling Pro $0.33/clip)",
+  "watermark": "AVATARITY.DEV",
+  "gapCallout": {
+    "kicker": "MONEY YOU KEEP IN YEAR 1",
+    "value": "$25,560",
+    "sub": "Avatarity Starter vs. Vertex Veo Fast",
+    "monthIndex": 7,
+    "yFrac": 0.36
+  },
+  "series": [
+    {
+      "name": "Vertex Veo 3.1 Fast",
+      "note": "$2,160/mo ($0.15/s)",
+      "monthlyRate": 2160,
+      "color": "#DC2626",
+      "gapTop": true
+    },
+    {
+      "name": "Runway Gen-4.5 API",
+      "note": "$1,728/mo ($0.12/s)",
+      "monthlyRate": 1728,
+      "color": "#EA580C"
+    },
+    {
+      "name": "Vertex Veo 3.1 Lite",
+      "note": "$720/mo ($0.05/s)",
+      "monthlyRate": 720,
+      "color": "#71717A"
+    },
+    {
+      "name": "Kling Pro",
+      "note": "$594/mo ($0.33/clip)",
+      "monthlyRate": 594,
+      "color": "#A1A1AA",
+      "dashed": true
+    },
+    {
+      "name": "Avatarity Starter",
+      "note": "$30/mo flat (2,000 clips)",
+      "monthlyRate": 30,
+      "color": "#4F6782",
+      "featured": true
+    }
+  ]
+}

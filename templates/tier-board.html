@@ -259,23 +259,27 @@
     for (const tier of spec.tiers || []) {
       const row = document.createElement("div");
       row.className = "tier-row";
+      const letter = tier.letter ?? tier.grade ?? "";
+      const label = tier.label ?? tier.sub ?? "";
       row.innerHTML = `
         <div class="tier-label" style="background:${tier.bg || "#F4F4F5"}; color:${tier.color || "#0A0A0B"};">
-          <div class="tier-letter">${tier.letter}</div>
-          <div class="tier-desc">${tier.label}</div>
+          <div class="tier-letter">${letter}</div>
+          <div class="tier-desc">${label}</div>
         </div>
         <div class="tier-items">
           ${(tier.items || [])
-            .map(
-              (item) => `
+            .map((item) => {
+              const useStar = item.useBrandLogo || (item.featured && (!item.badge || item.badge === "AV"));
+              const badgeHtml = useStar ? STAR_SVG : (item.badge || item.name.slice(0, 2).toUpperCase());
+              return `
             <div class="card${item.featured ? " featured" : ""}">
-              <div class="chip" style="${item.chipBg ? `background:${item.chipBg};` : ""}">${item.featured ? STAR_SVG : item.badge || ""}</div>
+              <div class="chip" style="${item.chipBg ? `background:${item.chipBg};` : ""}">${badgeHtml}</div>
               <div>
                 <div class="c-name">${item.name}</div>
-                <div class="c-verdict">${item.verdict}</div>
+                <div class="c-verdict">${item.verdict ?? item.meta ?? ""}</div>
               </div>
-            </div>`
-            )
+            </div>`;
+            })
             .join("")}
         </div>
       `;

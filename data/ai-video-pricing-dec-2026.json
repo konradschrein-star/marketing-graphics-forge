@@ -1,0 +1,80 @@
+{
+  "dataset": "Verified AI Video Pricing (December 2026)",
+  "collectedAtUtc": "2026-12-01T02:00:00+00:00",
+  "assumptions": {
+    "clipLengthSeconds": 8,
+    "clipsPerFullYouTubeVideo": 60,
+    "dailyVideosPerMonth": 30,
+    "dailyClipsPerMonth": 1800
+  },
+  "providers": [
+    {
+      "name": "Avatarity Starter",
+      "badge": "AV",
+      "planNote": "$30/mo plan",
+      "monthlyPriceUsd": 30,
+      "flatClips": 2000,
+      "costPerClipUsd": 0.015,
+      "extras": "+ 5,000 bonus images",
+      "featured": true,
+      "sourceUrl": "https://avatarity.dev"
+    },
+    {
+      "name": "Avatarity Pro",
+      "badge": "AV",
+      "planNote": "$70/mo plan",
+      "monthlyPriceUsd": 70,
+      "flatClips": 8000,
+      "costPerClipUsd": 0.00875,
+      "extras": "+ 20,000 bonus images",
+      "featured": true,
+      "sourceUrl": "https://avatarity.dev"
+    },
+    {
+      "name": "Kling Pro",
+      "badge": "KL",
+      "planNote": "$33/mo plan",
+      "monthlyPriceUsd": 33,
+      "flatClips": 100,
+      "costPerClipUsd": 0.33,
+      "costPerSecond": 0.094,
+      "sourceUrl": "https://klingai.com"
+    },
+    {
+      "name": "Google Vertex Veo 3.1 Lite",
+      "badge": "GG",
+      "planNote": "$0.05/sec API w/ audio",
+      "costPerSecond": 0.05,
+      "costPerClipUsd": 0.40,
+      "flatClips": 75,
+      "sourceUrl": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+    },
+    {
+      "name": "Luma Dream Machine Plus",
+      "badge": "LM",
+      "planNote": "$30/mo plan",
+      "monthlyPriceUsd": 30,
+      "flatClips": 33,
+      "costPerClipUsd": 0.91,
+      "sourceUrl": "https://lumalabs.ai/dream-machine"
+    },
+    {
+      "name": "Runway Pro",
+      "badge": "RW",
+      "planNote": "$35/mo plan",
+      "monthlyPriceUsd": 35,
+      "flatClips": 23,
+      "costPerClipUsd": 1.52,
+      "costPerSecond": 0.12,
+      "sourceUrl": "https://runwayml.com/pricing"
+    },
+    {
+      "name": "Google Vertex Veo 3.1 Fast",
+      "badge": "GG",
+      "planNote": "$0.15/sec API w/ audio",
+      "costPerSecond": 0.15,
+      "costPerClipUsd": 1.20,
+      "sourceUrl": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+    }
+  ]
+}

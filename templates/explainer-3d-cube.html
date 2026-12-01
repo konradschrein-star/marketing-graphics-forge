@@ -596,6 +596,34 @@
         document.getElementById("chart-credit").innerHTML = spec.creditHtml || "";
         document.getElementById("cb-note").textContent = spec.colorbarNote || "";
 
+        // Allow spec.explainer to override chapters & endCard dynamically
+        if (spec.explainer?.chapters && Array.isArray(spec.explainer.chapters)) {
+          spec.explainer.chapters.slice(0, CHAPTERS.length).forEach((ov, idx) => {
+            const target = CHAPTERS[idx];
+            if (Array.isArray(ov.niches) && ov.niches.length) target.niches = ov.niches;
+            if (Array.isArray(ov.camBasePos) && ov.camBasePos.length === 3) {
+              target.camBasePos = new THREE.Vector3(...ov.camBasePos);
+            }
+            if (typeof ov.zoom === "number") target.zoom = ov.zoom;
+            const chEl = document.getElementById(target.id);
+            if (chEl) {
+              if (ov.badge) chEl.querySelector(".ed-badge").textContent = ov.badge;
+              if (ov.tone) chEl.querySelector(".ed-badge").className = `ed-badge ${ov.tone}`;
+              if (ov.headline) chEl.querySelector(".ed-headline").innerHTML = ov.headline;
+              if (ov.ruleColor) chEl.querySelector(".ed-rule").style.background = ov.ruleColor;
+              if (ov.bodyHtml) chEl.querySelector(".ed-body").innerHTML = ov.bodyHtml;
+            }
+          });
+        }
+        if (spec.explainer?.endCard) {
+          if (spec.explainer.endCard.headlineHtml) {
+            document.getElementById("end-headline").innerHTML = spec.explainer.endCard.headlineHtml;
+          }
+          if (spec.explainer.endCard.subline) {
+            document.getElementById("end-sub").textContent = spec.explainer.endCard.subline;
+          }
+        }
+
         const cbTicksEl = document.getElementById("cb-ticks");
         for (const row of [
           { color: "#15803d", main: "Low Risk", sub: "Safe (1–2)" },

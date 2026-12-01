@@ -1,0 +1,610 @@
+{
+  "fetchedAtUtc": "2026-12-01T01:59:38.982208+00:00",
+  "sourceUrl": "https://openrouter.ai/api/v1/models",
+  "totalModelsOnOpenRouter": 472,
+  "filteredCount": 268,
+  "budgetUsd": 10.0,
+  "tokensPerBook": 100000,
+  "newest60": [
+    {
+      "id": "mistralai/pixtral-large-2502",
+      "name": "Mistral: Pixtral Large 2502",
+      "created": 1795135865,
+      "contextLength": 128000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 6.0,
+      "blendedPer1M": 3.0,
+      "booksForBudget": 16.67
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "name": "Google: Gemini 4 Neon",
+      "created": 1795006977,
+      "contextLength": 1048576,
+      "inputPer1M": 3.0,
+      "outputPer1M": 15.0,
+      "blendedPer1M": 6.0,
+      "booksForBudget": 6.67
+    },
+    {
+      "id": "google/gemini-4-neon:batch",
+      "name": "Google: Gemini 4 Neon (batch)",
+      "created": 1795006977,
+      "contextLength": 1048576,
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "blendedPer1M": 3.0,
+      "booksForBudget": 13.33
+    },
+    {
+      "id": "openai/gpt-6.2-astra-pro",
+      "name": "OpenAI: GPT-6.2 Astra Pro",
+      "created": 1794938432,
+      "contextLength": 1050000,
+      "inputPer1M": 8.0,
+      "outputPer1M": 40.0,
+      "blendedPer1M": 16.0,
+      "booksForBudget": 2.5
+    },
+    {
+      "id": "openai/gpt-6.2-astra-pro:batch",
+      "name": "OpenAI: GPT-6.2 Astra Pro (batch)",
+      "created": 1794938432,
+      "contextLength": 1050000,
+      "inputPer1M": 4.0,
+      "outputPer1M": 20.0,
+      "blendedPer1M": 8.0,
+      "booksForBudget": 5.0
+    },
+    {
+      "id": "openai/gpt-6.2-astra",
+      "name": "OpenAI: GPT-6.2 Astra",
+      "created": 1794938423,
+      "contextLength": 1050000,
+      "inputPer1M": 8.0,
+      "outputPer1M": 40.0,
+      "blendedPer1M": 16.0,
+      "booksForBudget": 2.5
+    },
+    {
+      "id": "openai/gpt-6.2-astra:batch",
+      "name": "OpenAI: GPT-6.2 Astra (batch)",
+      "created": 1794938423,
+      "contextLength": 1050000,
+      "inputPer1M": 4.0,
+      "outputPer1M": 20.0,
+      "blendedPer1M": 8.0,
+      "booksForBudget": 5.0
+    },
+    {
+      "id": "openai/gpt-6.2-sol-pro",
+      "name": "OpenAI: GPT-6.2 Sol Pro",
+      "created": 1794938409,
+      "contextLength": 1050000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "openai/gpt-6.2-sol-pro:batch",
+      "name": "OpenAI: GPT-6.2 Sol Pro (batch)",
+      "created": 1794938409,
+      "contextLength": 1050000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "name": "OpenAI: GPT-6.2 Sol",
+      "created": 1794938371,
+      "contextLength": 1050000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "openai/gpt-6.2-sol:batch",
+      "name": "OpenAI: GPT-6.2 Sol (batch)",
+      "created": 1794938371,
+      "contextLength": 1050000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "name": "Qwen: Qwen4 Max",
+      "created": 1794795526,
+      "contextLength": 1000000,
+      "inputPer1M": 1.425,
+      "outputPer1M": 4.275,
+      "blendedPer1M": 2.1375,
+      "booksForBudget": 23.39
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "name": "Google: Gemini 4 Hydrogen",
+      "created": 1794506460,
+      "contextLength": 1048576,
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "blendedPer1M": 3.0,
+      "booksForBudget": 13.33
+    },
+    {
+      "id": "google/gemini-4-hydrogen:batch",
+      "name": "Google: Gemini 4 Hydrogen (batch)",
+      "created": 1794506460,
+      "contextLength": 1048576,
+      "inputPer1M": 0.75,
+      "outputPer1M": 3.75,
+      "blendedPer1M": 1.5,
+      "booksForBudget": 26.67
+    },
+    {
+      "id": "google/gemini-4-carbon",
+      "name": "Google: Gemini 4 Carbon",
+      "created": 1794326871,
+      "contextLength": 1048576,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "google/gemini-4-carbon:batch",
+      "name": "Google: Gemini 4 Carbon (batch)",
+      "created": 1794326871,
+      "contextLength": 1048576,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "name": "Anthropic: Claude Fable 5.2",
+      "created": 1794253781,
+      "contextLength": 1000000,
+      "inputPer1M": 8.0,
+      "outputPer1M": 40.0,
+      "blendedPer1M": 16.0,
+      "booksForBudget": 2.5
+    },
+    {
+      "id": "anthropic/claude-fable-5.2:batch",
+      "name": "Anthropic: Claude Fable 5.2 (batch)",
+      "created": 1794253781,
+      "contextLength": 1000000,
+      "inputPer1M": 4.0,
+      "outputPer1M": 20.0,
+      "blendedPer1M": 8.0,
+      "booksForBudget": 5.0
+    },
+    {
+      "id": "google/gemini-omni-1.2-flash",
+      "name": "Google: Gemini Omni 1.2 Flash",
+      "created": 1793898961,
+      "contextLength": 131072,
+      "inputPer1M": 1.5,
+      "outputPer1M": 9.0,
+      "blendedPer1M": 3.375,
+      "booksForBudget": 11.11
+    },
+    {
+      "id": "google/gemini-omni-1.1-flash",
+      "name": "Google: Gemini Omni 1.1 Flash",
+      "created": 1793825668,
+      "contextLength": 131072,
+      "inputPer1M": 1.5,
+      "outputPer1M": 9.0,
+      "blendedPer1M": 3.375,
+      "booksForBudget": 11.11
+    },
+    {
+      "id": "openai/gpt-6.1-terra-pro",
+      "name": "OpenAI: GPT-6.1 Terra Pro",
+      "created": 1793038556,
+      "contextLength": 1050000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "openai/gpt-6.1-terra-pro:batch",
+      "name": "OpenAI: GPT-6.1 Terra Pro (batch)",
+      "created": 1793038556,
+      "contextLength": 1050000,
+      "inputPer1M": 0.5,
+      "outputPer1M": 2.5,
+      "blendedPer1M": 1.0,
+      "booksForBudget": 40.0
+    },
+    {
+      "id": "openai/gpt-6.1-terra",
+      "name": "OpenAI: GPT-6.1 Terra",
+      "created": 1793038409,
+      "contextLength": 1050000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "openai/gpt-6.1-terra:batch",
+      "name": "OpenAI: GPT-6.1 Terra (batch)",
+      "created": 1793038409,
+      "contextLength": 1050000,
+      "inputPer1M": 0.5,
+      "outputPer1M": 2.5,
+      "blendedPer1M": 1.0,
+      "booksForBudget": 40.0
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "created": 1792225624,
+      "contextLength": 1048576,
+      "inputPer1M": 0.02,
+      "outputPer1M": 0.2,
+      "blendedPer1M": 0.065,
+      "booksForBudget": 500.0
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:batch",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
+      "created": 1792225624,
+      "contextLength": 1048576,
+      "inputPer1M": 0.035,
+      "outputPer1M": 0.149,
+      "blendedPer1M": 0.0635,
+      "booksForBudget": 671.14
+    },
+    {
+      "id": "google/gemini-4-argon",
+      "name": "Google: Gemini 4 Argon",
+      "created": 1791907477,
+      "contextLength": 1048576,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "google/gemini-4-argon:batch",
+      "name": "Google: Gemini 4 Argon (batch)",
+      "created": 1791907477,
+      "contextLength": 1048576,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "name": "Anthropic: Claude Haiku 5.5",
+      "created": 1791397883,
+      "contextLength": 1000000,
+      "inputPer1M": 0.1,
+      "outputPer1M": 0.5,
+      "blendedPer1M": 0.2,
+      "booksForBudget": 200.0
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5:batch",
+      "name": "Anthropic: Claude Haiku 5.5 (batch)",
+      "created": 1791397883,
+      "contextLength": 1000000,
+      "inputPer1M": 0.05,
+      "outputPer1M": 0.25,
+      "blendedPer1M": 0.1,
+      "booksForBudget": 400.0
+    },
+    {
+      "id": "google/gemini-nano-banana-2.1",
+      "name": "Google: Nano Banana 2.1",
+      "created": 1791300825,
+      "contextLength": 65536,
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "blendedPer1M": 3.0,
+      "booksForBudget": 13.33
+    },
+    {
+      "id": "mistralai/mistral-large-4-0",
+      "name": "Mistral: Mistral Large 4",
+      "created": 1791294122,
+      "contextLength": 1048576,
+      "inputPer1M": 0.7,
+      "outputPer1M": 2.1,
+      "blendedPer1M": 1.05,
+      "booksForBudget": 47.62
+    },
+    {
+      "id": "openai/gpt-6.1-sol-pro",
+      "name": "OpenAI: GPT-6.1 Sol Pro",
+      "created": 1790702886,
+      "contextLength": 1050000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "openai/gpt-6.1-sol-pro:batch",
+      "name": "OpenAI: GPT-6.1 Sol Pro (batch)",
+      "created": 1790702886,
+      "contextLength": 1050000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "openai/gpt-6.1-sol",
+      "name": "OpenAI: GPT-6.1 Sol",
+      "created": 1790702882,
+      "contextLength": 1050000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "openai/gpt-6.1-sol:batch",
+      "name": "OpenAI: GPT-6.1 Sol (batch)",
+      "created": 1790702882,
+      "contextLength": 1050000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "name": "Anthropic: Claude Sonnet 5.5",
+      "created": 1790618686,
+      "contextLength": 1000000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5:batch",
+      "name": "Anthropic: Claude Sonnet 5.5 (batch)",
+      "created": 1790618686,
+      "contextLength": 1000000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "qwen/qwen3.8-max-prime",
+      "name": "Qwen: Qwen3.8 Max Prime",
+      "created": 1790191228,
+      "contextLength": 1000000,
+      "inputPer1M": 4.0,
+      "outputPer1M": 12.0,
+      "blendedPer1M": 6.0,
+      "booksForBudget": 8.33
+    },
+    {
+      "id": "openai/gpt-6-luna-pro",
+      "name": "OpenAI: GPT-6 Luna Pro",
+      "created": 1790100791,
+      "contextLength": 1050000,
+      "inputPer1M": 0.1,
+      "outputPer1M": 0.5,
+      "blendedPer1M": 0.2,
+      "booksForBudget": 200.0
+    },
+    {
+      "id": "openai/gpt-6-luna-pro:batch",
+      "name": "OpenAI: GPT-6 Luna Pro (batch)",
+      "created": 1790100791,
+      "contextLength": 1050000,
+      "inputPer1M": 0.05,
+      "outputPer1M": 0.25,
+      "blendedPer1M": 0.1,
+      "booksForBudget": 400.0
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "name": "OpenAI: GPT-6 Luna",
+      "created": 1790100786,
+      "contextLength": 1050000,
+      "inputPer1M": 0.1,
+      "outputPer1M": 0.5,
+      "blendedPer1M": 0.2,
+      "booksForBudget": 200.0
+    },
+    {
+      "id": "openai/gpt-6-luna:batch",
+      "name": "OpenAI: GPT-6 Luna (batch)",
+      "created": 1790100786,
+      "contextLength": 1050000,
+      "inputPer1M": 0.05,
+      "outputPer1M": 0.25,
+      "blendedPer1M": 0.1,
+      "booksForBudget": 400.0
+    },
+    {
+      "id": "openai/gpt-6-sol-pro",
+      "name": "OpenAI: GPT-6 Sol Pro",
+      "created": 1790100781,
+      "contextLength": 1050000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "openai/gpt-6-sol-pro:batch",
+      "name": "OpenAI: GPT-6 Sol Pro (batch)",
+      "created": 1790100781,
+      "contextLength": 1050000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "openai/gpt-6-sol",
+      "name": "OpenAI: GPT-6 Sol",
+      "created": 1790100775,
+      "contextLength": 1050000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "openai/gpt-6-sol:batch",
+      "name": "OpenAI: GPT-6 Sol (batch)",
+      "created": 1790100775,
+      "contextLength": 1050000,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "blendedPer1M": 2.0,
+      "booksForBudget": 20.0
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "name": "Anthropic: Claude Opus 5.5",
+      "created": 1790094732,
+      "contextLength": 1000000,
+      "inputPer1M": 4.0,
+      "outputPer1M": 20.0,
+      "blendedPer1M": 8.0,
+      "booksForBudget": 5.0
+    },
+    {
+      "id": "anthropic/claude-opus-5.5:batch",
+      "name": "Anthropic: Claude Opus 5.5 (batch)",
+      "created": 1790094732,
+      "contextLength": 1000000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "blendedPer1M": 4.0,
+      "booksForBudget": 10.0
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "name": "SpaceXSI: Grok 4.7",
+      "created": 1790007541,
+      "contextLength": 500000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 6.0,
+      "blendedPer1M": 3.0,
+      "booksForBudget": 16.67
+    },
+    {
+      "id": "x-ai/grok-4.7:batch",
+      "name": "SpaceXSI: Grok 4.7 (batch)",
+      "created": 1790007541,
+      "contextLength": 500000,
+      "inputPer1M": 1.6,
+      "outputPer1M": 4.8,
+      "blendedPer1M": 2.4,
+      "booksForBudget": 20.83
+    },
+    {
+      "id": "qwen/qwen3.8-omni-flash",
+      "name": "Qwen: Qwen3.8 Omni Flash",
+      "created": 1789959954,
+      "contextLength": 1000000,
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.47,
+      "blendedPer1M": 0.23,
+      "booksForBudget": 212.77
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "created": 1789021285,
+      "contextLength": 1048576,
+      "inputPer1M": 0.051,
+      "outputPer1M": 0.567,
+      "blendedPer1M": 0.18,
+      "booksForBudget": 176.37
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash:batch",
+      "name": "DeepSeek: DeepSeek V4.1 Flash (batch)",
+      "created": 1789021285,
+      "contextLength": 1048576,
+      "inputPer1M": 0.05,
+      "outputPer1M": 0.15,
+      "blendedPer1M": 0.075,
+      "booksForBudget": 666.67
+    },
+    {
+      "id": "openai/gpt-6-astra",
+      "name": "OpenAI: GPT-6 Astra",
+      "created": 1788552838,
+      "contextLength": 1050000,
+      "inputPer1M": 10.0,
+      "outputPer1M": 50.0,
+      "blendedPer1M": 20.0,
+      "booksForBudget": 2.0
+    },
+    {
+      "id": "openai/gpt-6-astra:batch",
+      "name": "OpenAI: GPT-6 Astra (batch)",
+      "created": 1788552838,
+      "contextLength": 1050000,
+      "inputPer1M": 5.0,
+      "outputPer1M": 25.0,
+      "blendedPer1M": 10.0,
+      "booksForBudget": 4.0
+    },
+    {
+      "id": "openai/gpt-6-astra-pro",
+      "name": "OpenAI: GPT-6 Astra Pro",
+      "created": 1788552835,
+      "contextLength": 1050000,
+      "inputPer1M": 10.0,
+      "outputPer1M": 50.0,
+      "blendedPer1M": 20.0,
+      "booksForBudget": 2.0
+    },
+    {
+      "id": "openai/gpt-6-astra-pro:batch",
+      "name": "OpenAI: GPT-6 Astra Pro (batch)",
+      "created": 1788552835,
+      "contextLength": 1050000,
+      "inputPer1M": 5.0,
+      "outputPer1M": 25.0,
+      "blendedPer1M": 10.0,
+      "booksForBudget": 4.0
+    },
+    {
+      "id": "qwen/qwen3.8-max-0902",
+      "name": "Qwen: Qwen3.8 Max (0902)",
+      "created": 1788469704,
+      "contextLength": 1000000,
+      "inputPer1M": 2.0,
+      "outputPer1M": 6.0,
+      "blendedPer1M": 3.0,
+      "booksForBudget": 16.67
+    },
+    {
+      "id": "qwen/qwen3.8-max-0902:batch",
+      "name": "Qwen: Qwen3.8 Max (0902) (batch)",
+      "created": 1788469704,
+      "contextLength": 262144,
+      "inputPer1M": 1.15,
+      "outputPer1M": 3.45,
+      "blendedPer1M": 1.725,
+      "booksForBudget": 28.99
+    }
+  ]
+}
