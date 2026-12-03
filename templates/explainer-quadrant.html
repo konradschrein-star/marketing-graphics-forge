@@ -260,7 +260,7 @@
 
         const exp = spec.explainer || {};
         const endCard = exp.endCard || {
-          headlineHtml: "Pick the smart value tier.<br /><span>Avatarity.dev</span>",
+          headlineHtml: "Pick the smart value tier<br /><span>Avatarity.dev</span>",
           subline: "Live OpenRouter benchmarks · AI Video from $30/mo",
         };
         document.getElementById("end-headline").innerHTML = endCard.headlineHtml;
@@ -433,9 +433,9 @@
           { start: 11.15, end: 16.40 },
         ];
         const defaultQBeats = [
-          { kicker: "01 · LUXURY TIER", title: "Smartest — and priciest.", bodyHtml: "Top IQ, top price tag." },
-          { kicker: "02 · SWEET SPOT", title: "Flagship smarts, fair price.", bodyHtml: "<strong>90%+ of top IQ</strong> for way less." },
-          { kicker: "03 · BUDGET SCALE", title: "Pennies per million.", bodyHtml: "Built for <strong>high-volume drafts</strong> and batch jobs." },
+          { kicker: "01 · LUXURY TIER", title: "Smartest & priciest", bodyHtml: "Top IQ, top price tag." },
+          { kicker: "02 · SWEET SPOT", title: "Flagship smarts, fair price", bodyHtml: "<strong>90%+ of top IQ</strong> for way less." },
+          { kicker: "03 · BUDGET SCALE", title: "Pennies per million", bodyHtml: "Built for <strong>high-volume drafts</strong> and batch jobs." },
         ];
         const qBeats = (Array.isArray(exp.beats) && exp.beats.length ? exp.beats : defaultQBeats)
           .slice(0, 3)

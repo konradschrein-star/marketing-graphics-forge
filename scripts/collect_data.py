@@ -330,6 +330,38 @@ def lint_spec_file(spec_path: Path) -> List[Dict[str, str]]:
                 }
             )
 
+    # Check headings & headlines for weird trailing periods (nobody puts a dot at the end of a heading)
+    heading_candidates: List[Tuple[str, str]] = []
+    if isinstance(data.get("title"), str):
+        heading_candidates.append(("title", data["title"]))
+    exp_block = data.get("explainer")
+    if isinstance(exp_block, dict):
+        for i, ch in enumerate(exp_block.get("chapters") or []):
+            if isinstance(ch, dict) and isinstance(ch.get("headline"), str):
+                heading_candidates.append((f"explainer.chapters[{i}].headline", ch["headline"]))
+        for i, bt in enumerate(exp_block.get("beats") or []):
+            if isinstance(bt, dict) and isinstance(bt.get("title"), str):
+                heading_candidates.append((f"explainer.beats[{i}].title", bt["title"]))
+        ec = exp_block.get("endCard")
+        if isinstance(ec, dict) and isinstance(ec.get("headlineHtml"), str):
+            heading_candidates.append(("explainer.endCard.headlineHtml", ec["headlineHtml"]))
+
+    for h_field, raw_val in heading_candidates:
+        for line in re.split(r"(?i)<br\s*/?>", raw_val):
+            clean_line = re.sub(r"<[^>]+>", "", line).strip()
+            if clean_line.endswith(".") and not clean_line.endswith("..."):
+                issues.append(
+                    {
+                        "file": spec_path.name,
+                        "field": h_field,
+                        "rule": "heading_trailing_period",
+                        "found": clean_line,
+                        "suggestion": "Remove the trailing period from headings — headings should never end with a dot.",
+                        "text": clean_line[:110],
+                    }
+                )
+                break
+
     if is_modern:
         word_count = count_visible_words(data)
         budget = MODE_WORD_BUDGETS[mode]

@@ -19,8 +19,8 @@ This is **marketing**, not an academic paper. If a normal person scrolling X/Twi
 3. **Leave Out Fake Precision & Tiny Disclaimers:**
    - When you don't have hard verified sub-numbers (like exact RPM decimals per YouTube niche), **leave them out** — show bold tier names only.
    - Never cram 11px methodology footnotes onto the bottom of an image. Keep `footnote: ""` on marketing graphics and store source URLs, dates, and exact math in `spec.provenance` (invisible JSON metadata) or put citations in the X post reply.
-4. **Animated Explainer Captions Stay Ultra-Punchy:**
-   - Chapter / beat headlines: **2–4 words** (`"Half a video."`, `"Not even close."`).
+4. **Animated Explainer Captions Stay Ultra-Punchy (And Never End Headings With a Period):**
+   - Chapter / beat headlines: **2–4 words**, **no trailing period** (`"Half a video"`, `"Not even close"`, NOT `"Half a video."`). Enforced automatically by `heading_trailing_period` in `collect_data.py lint`.
    - Chapter / beat body text: **<= 12–16 words** max (`"23 clips. Runs out mid-edit."`).
 
 ## 2. Before vs. After Examples
@@ -39,4 +39,4 @@ Never use enterprise/infra/academic words on public marketing graphics:
 For X/Twitter, Shorts, Reels, and TikTok explainers:
 1. **Frame 0 (`0.00s`–`0.55s`):** Crisp, full-frame minimalist graphic — zero clutter, instantly readable thumbnail in the feed.
 2. **`0.55s` onward:** Smooth camera/line reveals with 2–4 word headlines and short punchy captions.
-3. **End card:** Clean canvas, brand emblem, one bold punchline (`"Same $30. 20× more video."`), and URL (`avatarity.dev`).
+3. **End card:** Clean canvas, brand emblem, one bold punchline (`"Same $30 — 20× more video"`), and URL (`avatarity.dev`).

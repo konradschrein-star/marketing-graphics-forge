@@ -371,7 +371,7 @@
 
         const exp = spec.explainer || {};
         const endCard = exp.endCard || {
-          headlineHtml: "Keep $25,000+ in your pocket.<br /><span>Avatarity.dev</span>",
+          headlineHtml: "Keep $25,000+ in your pocket<br /><span>Avatarity.dev</span>",
           subline: "Flat monthly plans from $30/mo · Zero per-second traps",
         };
         document.getElementById("end-headline").innerHTML = endCard.headlineHtml;
@@ -546,9 +546,9 @@
           { start: 10.85, end: 16.40 },
         ];
         const defaultBeats = [
-          { kicker: "01 · FLAT PLAN", title: `${heroS?.name || "Flat plan"} stays flat.`, bodyHtml: `<strong>${heroS?.annualLabel || "$" + Math.round((heroS?.monthlyRate || 30) * 12).toLocaleString()}</strong> for the whole year.` },
-          { kicker: "02 · PAY PER CLIP", title: "Small bills add up.", bodyHtml: `Daily posting quietly hits <strong>$7K+ a year</strong>.` },
-          { kicker: "03 · YEAR 1 GAP", title: `${spec.gapCallout?.value || "$" + maxSavings.toLocaleString() + " saved"}.`, bodyHtml: `Top APIs cross <strong>${topS?.annualLabel || "$" + Math.round((topS?.monthlyRate || 2160) * 12).toLocaleString()}</strong> for the same videos.` },
+          { kicker: "01 · FLAT PLAN", title: `${heroS?.name || "Flat plan"} stays flat`, bodyHtml: `<strong>${heroS?.annualLabel || "$" + Math.round((heroS?.monthlyRate || 30) * 12).toLocaleString()}</strong> for the whole year.` },
+          { kicker: "02 · PAY PER CLIP", title: "Small bills add up", bodyHtml: `Daily posting quietly hits <strong>$7K+ a year</strong>.` },
+          { kicker: "03 · YEAR 1 GAP", title: `${spec.gapCallout?.value || "$" + maxSavings.toLocaleString() + " saved"}`, bodyHtml: `Top APIs cross <strong>${topS?.annualLabel || "$" + Math.round((topS?.monthlyRate || 2160) * 12).toLocaleString()}</strong> for the same videos.` },
         ];
         const beatConfigs = (Array.isArray(exp.beats) && exp.beats.length ? exp.beats : defaultBeats)
           .slice(0, 3)

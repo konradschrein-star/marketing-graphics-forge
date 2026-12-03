@@ -698,8 +698,8 @@
           rawChapters = [
             { badge: "01 · SMALLEST PLAN", tone: "red", ruleColor: "#DC2626", headline: nonFeat[0]?.item.name || "Entry tier", bodyHtml: `Only <strong>${nonFeat[0]?.item.valueLabel || ""}</strong> for the same budget.`, towerIndices: nonFeat[0] ? [nonFeat[0].idx] : [0] },
             { badge: "02 · STILL TINY", tone: "grey", ruleColor: "#71717A", headline: nonFeat[1]?.item.name || "Next up", bodyHtml: `Gives you <strong>${nonFeat[1]?.item.valueLabel || ""}</strong> — still barely moves the needle.`, towerIndices: nonFeat[1] ? [nonFeat[1].idx] : [1] },
-            { badge: "03 · MID-TIER APIS", tone: "amber", ruleColor: "#CA8A04", headline: "Better, still<br />way short.", bodyHtml: "Even the best pay-as-you-go rates cap out way below real scale.", towerIndices: nonFeat.slice(2).map((t) => t.idx) },
-            { badge: "04 · SAME BUDGET", tone: "brand", ruleColor: "#4F6782", headline: "Not even<br />close.", bodyHtml: `<strong>${feat[0]?.item.name || "Winner"}</strong> delivers <strong>${feat[0]?.item.valueLabel || ""}</strong> on the exact same budget.`, towerIndices: feat.map((t) => t.idx), isHero: true },
+            { badge: "03 · MID-TIER APIS", tone: "amber", ruleColor: "#CA8A04", headline: "Better, still<br />way short", bodyHtml: "Even the best pay-as-you-go rates cap out way below real scale.", towerIndices: nonFeat.slice(2).map((t) => t.idx) },
+            { badge: "04 · SAME BUDGET", tone: "brand", ruleColor: "#4F6782", headline: "Not even<br />close", bodyHtml: `<strong>${feat[0]?.item.name || "Winner"}</strong> delivers <strong>${feat[0]?.item.valueLabel || ""}</strong> on the exact same budget.`, towerIndices: feat.map((t) => t.idx), isHero: true },
           ];
         }
 

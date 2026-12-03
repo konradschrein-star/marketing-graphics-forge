@@ -56,7 +56,7 @@
         "badge": "01 · $35 / MO",
         "tone": "red",
         "ruleColor": "#DC2626",
-        "headline": "Half a video.",
+        "headline": "Half a video",
         "bodyHtml": "<strong>Runway</strong> stops at 23 clips.",
         "towerIndices": [0]
       },
@@ -64,7 +64,7 @@
         "badge": "02 · $30 / MO",
         "tone": "grey",
         "ruleColor": "#71717A",
-        "headline": "Still tiny.",
+        "headline": "Still tiny",
         "bodyHtml": "<strong>Luma</strong> stops at 33 clips.",
         "towerIndices": [1]
       },
@@ -72,7 +72,7 @@
         "badge": "03 · BEST OTHERS",
         "tone": "amber",
         "ruleColor": "#CA8A04",
-        "headline": "Under 2 videos.",
+        "headline": "Under 2 videos",
         "bodyHtml": "<strong>Vertex</strong> &amp; <strong>Kling</strong> cap out at 100 clips.",
         "towerIndices": [2, 3]
       },
@@ -80,14 +80,14 @@
         "badge": "04 · SAME $30",
         "tone": "brand",
         "ruleColor": "#4F6782",
-        "headline": "Not even<br />close.",
+        "headline": "Not even<br />close",
         "bodyHtml": "<strong>Avatarity</strong> gives you <strong>2,000 clips</strong>.",
         "towerIndices": [4],
         "isHero": true
       }
     ],
     "endCard": {
-      "headlineHtml": "Same $30. 20× more video.<br /><span>Avatarity.dev</span>",
+      "headlineHtml": "Same $30 — 20× more video<br /><span>Avatarity.dev</span>",
       "subline": "2,000 clips + 5,000 images · $30/mo"
     }
   }

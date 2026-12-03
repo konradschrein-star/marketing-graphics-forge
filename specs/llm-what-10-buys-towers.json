@@ -51,7 +51,7 @@
         "badge": "01 · FLAGSHIP",
         "tone": "red",
         "ruleColor": "#DC2626",
-        "headline": "2.5 books.",
+        "headline": "2.5 books",
         "bodyHtml": "<strong>Claude Fable</strong> costs $40 per million tokens.",
         "towerIndices": [0]
       },
@@ -59,7 +59,7 @@
         "badge": "02 · MID TIER",
         "tone": "grey",
         "ruleColor": "#71717A",
-        "headline": "4× further.",
+        "headline": "4× further",
         "bodyHtml": "<strong>Opus</strong> gets 5. <strong>Gemini Carbon</strong> gets 10.",
         "towerIndices": [1, 2]
       },
@@ -67,7 +67,7 @@
         "badge": "03 · FAST TIER",
         "tone": "amber",
         "ruleColor": "#CA8A04",
-        "headline": "Huge jump.",
+        "headline": "Huge jump",
         "bodyHtml": "<strong>Haiku 5.5</strong> writes <strong>200 books</strong> for $10.",
         "towerIndices": [3]
       },
@@ -75,14 +75,14 @@
         "badge": "04 · 200× GAP",
         "tone": "brand",
         "ruleColor": "#4F6782",
-        "headline": "500 books.",
+        "headline": "500 books",
         "bodyHtml": "<strong>DeepSeek Flash</strong> writes 500 books for $10.",
         "towerIndices": [4],
         "isHero": true
       }
     ],
     "endCard": {
-      "headlineHtml": "Stop overpaying for AI.<br /><span>Avatarity.dev</span>",
+      "headlineHtml": "Stop overpaying for AI<br /><span>Avatarity.dev</span>",
       "subline": "Same mindset for AI video · $30/mo"
     }
   }

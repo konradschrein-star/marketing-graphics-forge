@@ -52,22 +52,22 @@
     "beats": [
       {
         "kicker": "01 · LUXURY",
-        "title": "Smartest. Priciest.",
+        "title": "Smartest & priciest",
         "bodyHtml": "Top models cost up to <strong>$40 / 1M</strong>."
       },
       {
         "kicker": "02 · SWEET SPOT",
-        "title": "Flagship IQ, fair price.",
+        "title": "Flagship IQ, fair price",
         "bodyHtml": "<strong>Gemini 4 Carbon</strong> costs 4× less."
       },
       {
         "kicker": "03 · BUDGET",
-        "title": "200× cheaper.",
+        "title": "200× cheaper",
         "bodyHtml": "<strong>Haiku</strong> &amp; <strong>DeepSeek</strong> cost pennies."
       }
     ],
     "endCard": {
-      "headlineHtml": "Stop overpaying for AI.<br /><span>Avatarity.dev</span>",
+      "headlineHtml": "Stop overpaying for AI<br /><span>Avatarity.dev</span>",
       "subline": "Same rule for AI video · $30/mo"
     }
   }

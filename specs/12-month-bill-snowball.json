@@ -58,22 +58,22 @@
     "beats": [
       {
         "kicker": "01 · FLAT PLAN",
-        "title": "Avatarity stays flat.",
+        "title": "Avatarity stays flat",
         "bodyHtml": "<strong>$360</strong> for the entire year."
       },
       {
         "kicker": "02 · PAY PER CLIP",
-        "title": "Small bills snowball.",
+        "title": "Small bills snowball",
         "bodyHtml": "<strong>Kling</strong> hits <strong>$7K</strong> in Year 1."
       },
       {
         "kicker": "03 · YEAR 1 GAP",
-        "title": "$25K saved.",
+        "title": "$25K saved",
         "bodyHtml": "Top APIs hit <strong>$26K</strong> for the same videos."
       }
     ],
     "endCard": {
-      "headlineHtml": "Keep $25K in your pocket.<br /><span>Avatarity.dev</span>",
+      "headlineHtml": "Keep $25K in your pocket<br /><span>Avatarity.dev</span>",
       "subline": "$30/mo flat · 2,000 clips + 5,000 images"
     }
   }
