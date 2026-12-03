@@ -24,92 +24,51 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 1400px;
-      height: 1040px;
-      overflow: hidden;
-      background: var(--bg);
+      width: 1400px; height: 1040px; overflow: hidden; background: var(--bg);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      color: var(--text);
+      -webkit-font-smoothing: antialiased; color: var(--text);
     }
 
     #canvas {
-      position: relative;
-      width: 1400px;
-      height: 1040px;
-      padding: 38px 54px 30px 54px;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
+      position: relative; width: 1400px; height: 1040px; padding: 42px 56px 32px 56px;
+      display: flex; flex-direction: column; background: var(--bg);
     }
 
     .corner-ref {
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      font-family: "Geist Mono", monospace;
-      font-size: 8.5px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      opacity: 0.14;
-      pointer-events: none;
-      user-select: none;
+      position: absolute; top: 8px; right: 12px;
+      font-family: "Geist Mono", monospace; font-size: 8.5px; font-weight: 500;
+      letter-spacing: 0.04em; color: var(--text-secondary); opacity: 0.14;
+      pointer-events: none; user-select: none;
     }
 
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
-    .title-row { display: flex; align-items: center; gap: 14px; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 24px; }
+    .title-row { display: flex; align-items: center; gap: 15px; }
     .logo-box {
-      width: 40px; height: 40px; border-radius: 10px; background: var(--slate-darkest);
+      width: 44px; height: 44px; border-radius: 11px; background: var(--slate-darkest);
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .title { font-size: 38px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; color: var(--text); }
-    .subtitle { margin-top: 7px; font-size: 16.5px; font-weight: 500; color: var(--text-secondary); }
+    .title { font-size: 46px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.03; color: var(--text); }
+    .subtitle { margin-top: 7px; font-size: 18px; font-weight: 500; color: var(--text-secondary); }
+    .subtitle:empty { display: none; }
 
     .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
     .pill {
-      padding: 7px 14px; border-radius: 9px; background: var(--slate-tint);
+      padding: 8px 16px; border-radius: 9px; background: var(--slate-tint);
       border: 1.5px solid var(--slate-pale); color: var(--slate-darkest);
-      font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 700;
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
     }
-    .date-note { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+    .pill:empty { display: none; }
+    .date-note { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .date-note:empty { display: none; }
 
-    .plot-shell {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-    }
-
-    #plot-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    #cards-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
+    .plot-shell { position: relative; flex: 1; min-height: 0; }
+    #plot-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #cards-layer { position: absolute; inset: 0; pointer-events: none; }
 
     .quad-stamp {
-      position: absolute;
-      padding: 7px 13px;
-      border-radius: 9px;
-      font-family: "Geist Mono", monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 1.5px solid transparent;
-      pointer-events: none;
+      position: absolute; padding: 9px 16px; border-radius: 10px;
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; border: 1.5px solid transparent; pointer-events: none;
     }
     .quad-stamp.good { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
     .quad-stamp.brand { background: var(--slate-tint); color: var(--slate-darkest); border-color: var(--slate-pale); }
@@ -117,54 +76,37 @@
     .quad-stamp.warn { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
 
     .pt-card {
-      position: absolute;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 12px 7px 9px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid #D4D4D8;
-      box-shadow: 0 3px 10px rgba(10, 10, 11, 0.06);
-      white-space: nowrap;
+      position: absolute; display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 15px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.96); border: 1.5px solid #D4D4D8;
+      box-shadow: 0 4px 12px rgba(10, 10, 11, 0.06); white-space: nowrap;
     }
     .pt-card.featured {
-      background: var(--slate-tint);
-      border-color: var(--slate-ink);
-      border-width: 2px;
-      box-shadow: 0 6px 18px rgba(34, 48, 63, 0.12);
+      background: var(--slate-tint); border-color: var(--slate-ink); border-width: 2px;
+      box-shadow: 0 7px 20px rgba(34, 48, 63, 0.13);
     }
     .pt-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Geist Mono", monospace;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #FFFFFF;
-      flex-shrink: 0;
+      width: 24px; height: 24px; border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: "Geist Mono", monospace; font-size: 10.5px; font-weight: 800; color: #FFFFFF; flex-shrink: 0;
     }
     .pt-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .pt-name { font-size: 14px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
-    .pt-meta { font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; margin-top: 2px; }
-    .pt-card.featured .pt-name { color: var(--slate-darkest); }
+    .pt-name { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.025em; }
+    .pt-meta { font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .pt-meta:empty { display: none; }
+    .pt-card.featured .pt-name { color: var(--slate-darkest); font-size: 19px; }
     .pt-card.featured .pt-meta { color: var(--slate-ink); }
 
     .footer {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
     }
+    .footer.minimal { border-top: none; padding-top: 0; justify-content: flex-end; }
     .footnote { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
+    .footnote:empty { display: none; }
     .watermark {
       display: inline-flex; align-items: center; gap: 7px;
-      font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 700;
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
       color: var(--slate-darkest); letter-spacing: 0.04em;
     }
   </style>
@@ -176,7 +118,7 @@
       <div>
         <div class="title-row">
           <span class="logo-box">
-            <svg width="22" height="22" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
               <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
               <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
               <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
@@ -195,11 +137,11 @@
     </div>
 
     <div class="plot-shell" id="plot-shell">
-      <svg id="plot-svg" viewBox="0 0 1292 812"></svg>
+      <svg id="plot-svg" viewBox="0 0 1288 812"></svg>
       <div id="cards-layer"></div>
     </div>
 
-    <div class="footer">
+    <div class="footer" id="footer">
       <div class="footnote" id="footnote"></div>
       <div class="watermark">
         <svg width="14" height="14" viewBox="0 0 512 512" fill="#4F6782" aria-hidden="true">
@@ -219,11 +161,12 @@
       const specUrl = new URLSearchParams(window.location.search).get("spec") || "/spec.json";
       const spec = await (await fetch(specUrl)).json();
 
-      document.getElementById("title").textContent = spec.title;
+      document.getElementById("title").textContent = spec.title || "";
       document.getElementById("subtitle").textContent = spec.subtitle || "";
       document.getElementById("pill").textContent = spec.pill || "";
       document.getElementById("date-note").textContent = spec.date || "";
       document.getElementById("footnote").textContent = spec.footnote || "";
+      if (!spec.footnote) document.getElementById("footer").classList.add("minimal");
       document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
 
       const shell = document.getElementById("plot-shell");
@@ -232,29 +175,19 @@
       const svg = document.getElementById("plot-svg");
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-      const PAD = { left: 78, right: 26, top: 22, bottom: 64 };
+      const hideTicks = !!spec.hideTicks;
+      const PAD = { left: hideTicks ? 56 : 78, right: 20, top: 18, bottom: hideTicks ? 48 : 64 };
       const plotW = W - PAD.left - PAD.right;
       const plotH = H - PAD.top - PAD.bottom;
 
-      const xMin = spec.xAxis.min;
-      const xMax = spec.xAxis.max;
-      const xLog = spec.xAxis.scale === "log";
-      const xInvert = !!spec.xAxis.invert;
-      const yMin = spec.yAxis.min;
-      const yMax = spec.yAxis.max;
-
+      const xMin = spec.xAxis.min, xMax = spec.xAxis.max, xLog = spec.xAxis.scale === "log", xInvert = !!spec.xAxis.invert;
+      const yMin = spec.yAxis.min, yMax = spec.yAxis.max;
       const mapX = (v) => {
-        let t = xLog
-          ? (Math.log10(v) - Math.log10(xMin)) / (Math.log10(xMax) - Math.log10(xMin))
-          : (v - xMin) / (xMax - xMin);
+        let t = xLog ? (Math.log10(v) - Math.log10(xMin)) / (Math.log10(xMax) - Math.log10(xMin)) : (v - xMin) / (xMax - xMin);
         if (xInvert) t = 1 - t;
         return PAD.left + Math.max(0, Math.min(1, t)) * plotW;
       };
-      const mapY = (v) => {
-        const t = (v - yMin) / (yMax - yMin);
-        return PAD.top + (1 - Math.max(0, Math.min(1, t))) * plotH;
-      };
-
+      const mapY = (v) => PAD.top + (1 - Math.max(0, Math.min(1, (v - yMin) / (yMax - yMin)))) * plotH;
       const midX = mapX(spec.xAxis.split);
       const midY = mapY(spec.yAxis.split);
 
@@ -266,7 +199,6 @@
         return node;
       };
 
-      // 4 subtle architectural quadrant background washes
       const qColors = spec.quadrantFills || {
         topLeft: "rgba(236, 253, 245, 0.55)",
         topRight: "rgba(238, 242, 246, 0.55)",
@@ -278,60 +210,34 @@
       svg.appendChild(el("rect", { x: PAD.left, y: midY, width: midX - PAD.left, height: PAD.top + plotH - midY, fill: qColors.bottomLeft }));
       svg.appendChild(el("rect", { x: midX, y: midY, width: PAD.left + plotW - midX, height: PAD.top + plotH - midY, fill: qColors.bottomRight }));
 
-      // Subtle gridlines
-      for (const tk of spec.xAxis.ticks || []) {
-        const x = mapX(tk.v);
-        svg.appendChild(el("line", { x1: x, y1: PAD.top, x2: x, y2: PAD.top + plotH, stroke: "#E4E4E7", "stroke-width": 1 }));
-        svg.appendChild(el("text", {
-          x, y: PAD.top + plotH + 22, "text-anchor": "middle",
-          fill: "#6C6C72", "font-family": "Geist Mono, monospace", "font-size": 12.5, "font-weight": 600
-        }, tk.label));
-      }
-      for (const tk of spec.yAxis.ticks || []) {
-        const y = mapY(tk.v);
-        svg.appendChild(el("line", { x1: PAD.left, y1: y, x2: PAD.left + plotW, y2: y, stroke: "#E4E4E7", "stroke-width": 1 }));
-        svg.appendChild(el("text", {
-          x: PAD.left - 14, y: y + 4, "text-anchor": "end",
-          fill: "#6C6C72", "font-family": "Geist Mono, monospace", "font-size": 12.5, "font-weight": 600
-        }, tk.label));
+      if (!hideTicks) {
+        for (const tk of spec.xAxis.ticks || []) {
+          const x = mapX(tk.v);
+          svg.appendChild(el("line", { x1: x, y1: PAD.top, x2: x, y2: PAD.top + plotH, stroke: "#E4E4E7", "stroke-width": 1 }));
+          svg.appendChild(el("text", { x, y: PAD.top + plotH + 22, "text-anchor": "middle", fill: "#6C6C72", "font-family": "Geist Mono, monospace", "font-size": 12.5, "font-weight": 600 }, tk.label));
+        }
+        for (const tk of spec.yAxis.ticks || []) {
+          const y = mapY(tk.v);
+          svg.appendChild(el("line", { x1: PAD.left, y1: y, x2: PAD.left + plotW, y2: y, stroke: "#E4E4E7", "stroke-width": 1 }));
+          svg.appendChild(el("text", { x: PAD.left - 14, y: y + 4, "text-anchor": "end", fill: "#6C6C72", "font-family": "Geist Mono, monospace", "font-size": 12.5, "font-weight": 600 }, tk.label));
+        }
       }
 
-      // Outer plot frame + crisp crosshair dividers
-      svg.appendChild(el("rect", {
-        x: PAD.left, y: PAD.top, width: plotW, height: plotH,
-        fill: "none", stroke: "#D4D4D8", "stroke-width": 1.5, rx: 10
-      }));
-      svg.appendChild(el("line", {
-        x1: midX, y1: PAD.top, x2: midX, y2: PAD.top + plotH,
-        stroke: "#A1A1AA", "stroke-width": 1.6, "stroke-dasharray": "6 6"
-      }));
-      svg.appendChild(el("line", {
-        x1: PAD.left, y1: midY, x2: PAD.left + plotW, y2: midY,
-        stroke: "#A1A1AA", "stroke-width": 1.6, "stroke-dasharray": "6 6"
-      }));
+      svg.appendChild(el("rect", { x: PAD.left, y: PAD.top, width: plotW, height: plotH, fill: "none", stroke: "#D4D4D8", "stroke-width": 1.6, rx: 12 }));
+      svg.appendChild(el("line", { x1: midX, y1: PAD.top, x2: midX, y2: PAD.top + plotH, stroke: "#A1A1AA", "stroke-width": 1.6, "stroke-dasharray": "6 6" }));
+      svg.appendChild(el("line", { x1: PAD.left, y1: midY, x2: PAD.left + plotW, y2: midY, stroke: "#A1A1AA", "stroke-width": 1.6, "stroke-dasharray": "6 6" }));
 
-      // Axis titles
-      svg.appendChild(el("text", {
-        x: PAD.left + plotW / 2, y: H - 10, "text-anchor": "middle",
-        fill: "#0A0A0B", "font-family": "Inter, sans-serif", "font-size": 14, "font-weight": 800
-      }, spec.xAxis.title));
-      const yTitle = el("text", {
-        x: 20, y: PAD.top + plotH / 2, "text-anchor": "middle",
-        fill: "#0A0A0B", "font-family": "Inter, sans-serif", "font-size": 14, "font-weight": 800,
-        transform: `rotate(-90 20 ${PAD.top + plotH / 2})`
-      }, spec.yAxis.title);
-      svg.appendChild(yTitle);
+      svg.appendChild(el("text", { x: PAD.left + plotW / 2, y: H - 10, "text-anchor": "middle", fill: "#0A0A0B", "font-family": "Inter, sans-serif", "font-size": 17, "font-weight": 800 }, spec.xAxis.title));
+      svg.appendChild(el("text", { x: 22, y: PAD.top + plotH / 2, "text-anchor": "middle", fill: "#0A0A0B", "font-family": "Inter, sans-serif", "font-size": 17, "font-weight": 800, transform: `rotate(-90 22 ${PAD.top + plotH / 2})` }, spec.yAxis.title));
 
-      // Corner stamps inside cards-layer (tracked as fixed obstacles for collision solver!)
       const cardsLayer = document.getElementById("cards-layer");
       const stamps = [];
-      const cornerPos = [
-        { key: "topLeft", style: { left: `${PAD.left + 16}px`, top: `${PAD.top + 14}px` } },
-        { key: "topRight", style: { right: `${PAD.right + 16}px`, top: `${PAD.top + 14}px` } },
-        { key: "bottomLeft", style: { left: `${PAD.left + 16}px`, bottom: `${PAD.bottom + 14}px` } },
-        { key: "bottomRight", style: { right: `${PAD.right + 16}px`, bottom: `${PAD.bottom + 14}px` } },
-      ];
-      for (const cp of cornerPos) {
+      for (const cp of [
+        { key: "topLeft", style: { left: `${PAD.left + 18}px`, top: `${PAD.top + 16}px` } },
+        { key: "topRight", style: { right: `${PAD.right + 18}px`, top: `${PAD.top + 16}px` } },
+        { key: "bottomLeft", style: { left: `${PAD.left + 18}px`, bottom: `${PAD.bottom + 16}px` } },
+        { key: "bottomRight", style: { right: `${PAD.right + 18}px`, bottom: `${PAD.bottom + 16}px` } },
+      ]) {
         const cfg = (spec.quadrants || {})[cp.key];
         if (!cfg) continue;
         const d = document.createElement("div");
@@ -348,56 +254,31 @@
         return { l: r.left - shellRect.left - 8, t: r.top - shellRect.top - 8, r: r.right - shellRect.left + 8, b: r.bottom - shellRect.top + 8 };
       });
 
-      // Plot points + create card elements
-      const leaderGroup = el("g");
-      svg.appendChild(leaderGroup);
-      const dotGroup = el("g");
-      svg.appendChild(dotGroup);
+      const leaderGroup = el("g"); svg.appendChild(leaderGroup);
+      const dotGroup = el("g"); svg.appendChild(dotGroup);
 
       const items = (spec.items || []).map((item) => {
-        const px = mapX(item.x);
-        const py = mapY(item.y);
+        const px = mapX(item.x), py = mapY(item.y);
         const color = item.color || (item.featured ? "#4F6782" : "#27272A");
 
-        dotGroup.appendChild(el("circle", {
-          cx: px, cy: py, r: item.featured ? 8.5 : 6.5,
-          fill: color, stroke: "#FFFFFF", "stroke-width": 2.5
-        }));
+        dotGroup.appendChild(el("circle", { cx: px, cy: py, r: item.featured ? 9.5 : 7, fill: color, stroke: "#FFFFFF", "stroke-width": 2.5 }));
 
         const card = document.createElement("div");
         card.className = "pt-card" + (item.featured ? " featured" : "");
-        card.innerHTML = `
-          <span class="pt-badge" style="background:${color};">${item.badge || item.name.slice(0, 2).toUpperCase()}</span>
-          <span class="pt-text">
-            <span class="pt-name">${item.name}</span>
-            <span class="pt-meta">${item.meta || ""}</span>
-          </span>
-        `;
+        const badgeHtml = item.badge ? `<span class="pt-badge" style="background:${color};">${item.badge}</span>` : "";
+        card.innerHTML = `${badgeHtml}<span class="pt-text"><span class="pt-name">${item.name}</span><span class="pt-meta">${item.meta || ""}</span></span>`;
         cardsLayer.appendChild(card);
 
-        const cw = card.offsetWidth;
-        const ch = card.offsetHeight;
-        // Pick initial anchor preference
-        let dx = item.dx ?? (px > PAD.left + plotW * 0.72 ? -cw - 16 : 16);
-        let dy = item.dy ?? -ch / 2;
+        const cw = card.offsetWidth, ch = card.offsetHeight;
+        const dx = item.dx ?? (px > PAD.left + plotW * 0.72 ? -cw - 16 : 16);
+        const dy = item.dy ?? -ch / 2;
         return { item, px, py, color, card, cw, ch, x: px + dx, y: py + dy };
       });
 
-      // Deterministic multi-pass collision solver (cards vs cards, dots, stamps, and plot bounds)
-      const minX = PAD.left + 10;
-      const maxX = PAD.left + plotW - 10;
-      const minY = PAD.top + 10;
-      const maxY = PAD.top + plotH - 10;
-
-      const clampBox = (it) => {
-        it.x = Math.max(minX, Math.min(maxX - it.cw, it.x));
-        it.y = Math.max(minY, Math.min(maxY - it.ch, it.y));
-      };
-
-      const pad = 10;
-      for (let iter = 0; iter < 160; iter++) {
+      const minX = PAD.left + 12, maxX = PAD.left + plotW - 12, minY = PAD.top + 12, maxY = PAD.top + plotH - 12;
+      const pad = 12;
+      for (let iter = 0; iter < 180; iter++) {
         let moved = false;
-        // Card vs Card repulsion
         for (let i = 0; i < items.length; i++) {
           for (let j = i + 1; j < items.length; j++) {
             const a = items[i], b = items[j];
@@ -405,85 +286,59 @@
             const oy = Math.min(a.y + a.ch + pad, b.y + b.ch + pad) - Math.max(a.y, b.y);
             if (ox > 0 && oy > 0) {
               moved = true;
-              if (oy <= ox) {
-                const push = oy / 2 + 1.5;
-                if (a.y + a.ch / 2 <= b.y + b.ch / 2) { a.y -= push; b.y += push; }
-                else { a.y += push; b.y -= push; }
-              } else {
-                const push = ox / 2 + 1.5;
-                if (a.x + a.cw / 2 <= b.x + b.cw / 2) { a.x -= push; b.x += push; }
-                else { a.x += push; b.x -= push; }
-              }
+              if (oy <= ox) { const p = oy / 2 + 1.5; if (a.y + a.ch / 2 <= b.y + b.ch / 2) { a.y -= p; b.y += p; } else { a.y += p; b.y -= p; } }
+              else { const p = ox / 2 + 1.5; if (a.x + a.cw / 2 <= b.x + b.cw / 2) { a.x -= p; b.x += p; } else { a.x += p; b.x -= p; } }
             }
           }
         }
-        // Card vs Corner Stamps
         for (const a of items) {
           for (const ob of obstacleRects) {
             const ox = Math.min(a.x + a.cw, ob.r) - Math.max(a.x, ob.l);
             const oy = Math.min(a.y + a.ch, ob.b) - Math.max(a.y, ob.t);
             if (ox > 0 && oy > 0) {
               moved = true;
-              if (oy <= ox) {
-                a.y += (a.y + a.ch / 2 < (ob.t + ob.b) / 2) ? -(oy + 2) : (oy + 2);
-              } else {
-                a.x += (a.x + a.cw / 2 < (ob.l + ob.r) / 2) ? -(ox + 2) : (ox + 2);
-              }
+              const isTop = ob.t < PAD.top + plotH * 0.3;
+              if (oy <= ox) a.y += isTop ? (oy + 3) : -(oy + 3);
+              else a.x += (a.x + a.cw / 2 < (ob.l + ob.r) / 2) ? -(ox + 3) : (ox + 3);
             }
           }
-        }
-        // Card vs Dots
-        for (const a of items) {
           for (const d of items) {
-            const r = 13;
+            const r = 15;
             const ox = Math.min(a.x + a.cw, d.px + r) - Math.max(a.x, d.px - r);
             const oy = Math.min(a.y + a.ch, d.py + r) - Math.max(a.y, d.py - r);
             if (ox > 0 && oy > 0) {
               moved = true;
-              a.y += (a.y + a.ch / 2 < d.py) ? -(oy + 2) : (oy + 2);
+              if (ox < oy) a.x += (a.x + a.cw / 2 < d.px) ? -(ox + 2) : (ox + 2);
+              else a.y += (a.y + a.ch / 2 < d.py) ? -(oy + 2) : (oy + 2);
             }
           }
-          clampBox(a);
+          a.x = Math.max(minX, Math.min(maxX - a.cw, a.x));
+          a.y = Math.max(minY, Math.min(maxY - a.ch, a.y));
         }
         if (!moved) break;
       }
 
-      // Position cards + crisp leader lines
       for (const it of items) {
         it.card.style.left = `${it.x.toFixed(1)}px`;
         it.card.style.top = `${it.y.toFixed(1)}px`;
         const cx = Math.max(it.x, Math.min(it.x + it.cw, it.px));
         const cy = Math.max(it.y, Math.min(it.y + it.ch, it.py));
-        leaderGroup.appendChild(el("line", {
-          x1: it.px, y1: it.py, x2: cx, y2: cy,
-          stroke: it.item.featured ? "#4F6782" : "#A1A1AA",
-          "stroke-width": it.item.featured ? 1.8 : 1.3
-        }));
+        leaderGroup.appendChild(el("line", { x1: it.px, y1: it.py, x2: cx, y2: cy, stroke: it.item.featured ? "#4F6782" : "#A1A1AA", "stroke-width": it.item.featured ? 2.0 : 1.4 }));
       }
 
-      // Exact final overlap & dot-cover audit
-      let overlaps = 0;
-      let covers = 0;
+      let overlaps = 0, covers = 0;
       const pairs = [];
       for (let i = 0; i < items.length; i++) {
         const a = items[i];
         for (let j = i + 1; j < items.length; j++) {
           const b = items[j];
-          if (a.x < b.x + b.cw && a.x + a.cw > b.x && a.y < b.y + b.ch && a.y + a.ch > b.y) {
-            overlaps++;
-            pairs.push([a.item.name, b.item.name]);
-          }
+          if (a.x < b.x + b.cw && a.x + a.cw > b.x && a.y < b.y + b.ch && a.y + a.ch > b.y) { overlaps++; pairs.push([a.item.name, b.item.name]); }
         }
         for (const ob of obstacleRects) {
-          if (a.x < ob.r - 8 && a.x + a.cw > ob.l + 8 && a.y < ob.b - 8 && a.y + a.ch > ob.t + 8) {
-            overlaps++;
-            pairs.push([a.item.name, "quad-stamp"]);
-          }
+          if (a.x < ob.r - 8 && a.x + a.cw > ob.l + 8 && a.y < ob.b - 8 && a.y + a.ch > ob.t + 8) { overlaps++; pairs.push([a.item.name, "quad-stamp"]); }
         }
         for (const d of items) {
-          if (d.px > a.x - 4 && d.px < a.x + a.cw + 4 && d.py > a.y - 4 && d.py < a.y + a.ch + 4) {
-            covers++;
-          }
+          if (d.px > a.x - 4 && d.px < a.x + a.cw + 4 && d.py > a.y - 4 && d.py < a.y + a.ch + 4) covers++;
         }
       }
 

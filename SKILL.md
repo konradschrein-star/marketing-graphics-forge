@@ -3,7 +3,7 @@ name: marketing-graphics-forge
 description: Autonomous swarm-grade engine for fact-checked, normie-friendly viral graphics and live animated explainers (16:9 & 9:16 Shorts/Reels) — with strict JSON Schemas, DOM runtime guards, autonomous pixel/audio/freshness/VLM QC, composable multi-brand Theme Packs, live OpenRouter price-diff watching, campaign orchestration, and a zero-dependency stdio MCP server.
 ---
 
-# Marketing Graphics Forge (v3.0 — Autonomous Swarm Edition)
+# Marketing Graphics Forge (v3.1 — Autonomous Swarm + Billboard Minimalism)
 
 Deterministic, self-verifying data-collection, rendering, and autonomous QC pipeline for turning live public APIs, rate cards, and benchmarks into crisp 2K/4K PNGs and live animated 16:9 & 9:16 explainer videos safe for unsupervised agent swarms.
 
@@ -42,12 +42,16 @@ python scripts/collect_data.py collect-llms --out data/openrouter-models-live.js
 python scripts/watch_prices.py --min-pct-change 5
 ```
 
-### 2. Pre-Flight Schema Validation & Normie Jargon Linting (Self-Healing `fix_hints[]`)
+### 2. Pre-Flight Schema Validation & Billboard Minimalism Linter (Self-Healing `fix_hints[]`)
 ```bash
 python scripts/validate_spec.py --spec specs/your-spec.json --strict
 python scripts/collect_data.py lint --specs specs/your-spec.json --strict
 ```
-Any failure returns structured JSON `fix_hints[]` so worker agents repair bad keys, `undefined` literals, or scientific jargon automatically.
+Enforces both **Plain-English Normie Copy** and the **Anti-Wall-of-Text Billboard Gate** (see [`references/copywriting-rules.md`](references/copywriting-rules.md)):
+- Hard visible word-count caps (`towers <= 35`, `snowball <= 40`, `matrix <= 50`, `budget <= 55`, `tier <= 65`, `quadrant <= 65`).
+- Blocks duplicate axis/card coordinate repetition (`Score X · $Y/1M` on quadrants), bloated subtitles (>12 words), bloated footnotes (>16 words), and wordy explainer captions (>16 words).
+- Templates auto-collapse empty optional chrome (`subtitle`, `calloutPill`, `pill`, `date`, `footnote`, `planNote`, `subTag`, `verdict`, `meta`) and support `hideTicks: true`, `hideChips: true`, `sparseMonths: true`, and `numberTiles: false`. Store full citations & math inside `spec.provenance` (invisible JSON metadata) or the X reply instead of cramming 11px text onto the graphic.
+- Any failure returns structured JSON `fix_hints[]` so worker agents repair bad keys, `undefined` literals, jargon, or clutter automatically.
 
 ### 3. Render with DOM Runtime Guards & Autonomous QC
 `forge.py` automatically validates schemas, serves local offline fonts + Three.js (`vendor/`), and fails (`exit 2`) on overlaps, dot covers, `undefined`/`NaN` DOM text, clipping, or out-of-bounds elements:

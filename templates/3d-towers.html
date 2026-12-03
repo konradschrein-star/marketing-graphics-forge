@@ -26,13 +26,13 @@
       width: 1600px;
       height: 1000px;
       overflow: hidden;
-      background: #FFFFFF;
+      background: var(--bg);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       color: var(--text);
     }
 
-    #stage { position: relative; width: 1600px; height: 1000px; background: #FFFFFF; }
+    #stage { position: relative; width: 1600px; height: 1000px; background: var(--bg); }
     #webgl { position: absolute; inset: 0; width: 1600px; height: 1000px; display: block; z-index: 1; }
     #overlay { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
 
@@ -44,26 +44,28 @@
     }
 
     .header {
-      position: absolute; top: 34px; left: 54px; right: 54px;
+      position: absolute; top: 42px; left: 60px; right: 60px;
       display: flex; justify-content: space-between; align-items: flex-start; z-index: 25;
     }
-    .title-row { display: flex; align-items: center; gap: 14px; }
+    .title-row { display: flex; align-items: center; gap: 16px; }
     .logo-box {
-      width: 40px; height: 40px; border-radius: 10px; background: var(--slate-darkest);
+      width: 46px; height: 46px; border-radius: 12px; background: var(--slate-darkest);
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .title { font-size: 40px; font-weight: 900; letter-spacing: -0.035em; color: var(--text); line-height: 1.05; }
-    .subtitle { margin-top: 8px; font-size: 17px; font-weight: 500; color: var(--text-secondary); }
+    .title { font-size: 52px; font-weight: 900; letter-spacing: -0.04em; color: var(--text); line-height: 1.02; }
+    .subtitle { margin-top: 10px; font-size: 20px; font-weight: 500; color: var(--text-secondary); }
+    .subtitle:empty { display: none; }
 
     .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .pill {
-      padding: 8px 16px; border-radius: 9px; background: var(--slate-tint);
+      padding: 9px 18px; border-radius: 10px; background: var(--slate-tint);
       border: 1.5px solid var(--slate-pale); color: var(--slate-darkest);
-      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      font-family: "Geist Mono", monospace; font-size: 15px; font-weight: 700;
     }
-    .date-note { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .pill:empty { display: none; }
+    .date-note { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+    .date-note:empty { display: none; }
 
-    /* Floating value tags projected cleanly above each 3D tower */
     .tower-top {
       position: absolute;
       transform: translate(-50%, -100%);
@@ -71,25 +73,25 @@
       white-space: nowrap;
     }
     .tower-val {
-      font-size: 30px;
+      font-size: 40px;
       font-weight: 900;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.045em;
       color: var(--text);
       font-variant-numeric: tabular-nums;
       line-height: 1;
     }
     .tower-top.featured .tower-val {
-      font-size: 46px;
+      font-size: 62px;
       color: var(--slate-darkest);
     }
     .tower-sub {
-      margin-top: 4px;
+      margin-top: 6px;
       font-family: "Geist Mono", monospace;
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-secondary);
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 4px 11px;
+      border-radius: 7px;
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border);
       display: inline-block;
@@ -98,10 +100,9 @@
       background: var(--slate-tint);
       border-color: var(--slate-pale);
       color: var(--slate-darkest);
-      font-size: 14px;
+      font-size: 15.5px;
     }
 
-    /* Base labels projected cleanly in front of each 3D tower */
     .tower-base {
       position: absolute;
       transform: translate(-50%, 0);
@@ -109,31 +110,33 @@
       white-space: nowrap;
     }
     .tower-name {
-      font-size: 18px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .tower-base.featured .tower-name {
-      font-size: 21px;
+      font-size: 28px;
       color: var(--slate-darkest);
     }
     .tower-note {
-      margin-top: 2px;
-      font-size: 13px;
+      margin-top: 3px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-secondary);
     }
 
     .footer {
-      position: absolute; left: 54px; right: 54px; bottom: 28px;
+      position: absolute; left: 60px; right: 60px; bottom: 30px;
       padding-top: 14px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; z-index: 25;
     }
+    .footer.minimal { border-top: none; padding-top: 0; justify-content: flex-end; }
     .footnote { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+    .footnote:empty { display: none; }
     .watermark {
       display: inline-flex; align-items: center; gap: 7px;
-      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700;
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700;
       color: var(--slate-darkest); letter-spacing: 0.04em;
     }
   </style>
@@ -148,7 +151,7 @@
       <div>
         <div class="title-row">
           <span class="logo-box">
-            <svg width="22" height="22" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
               <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
               <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
               <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
@@ -166,10 +169,10 @@
       </div>
     </div>
 
-    <div class="footer">
+    <div class="footer" id="footer">
       <div class="footnote" id="footnote"></div>
       <div class="watermark">
-        <svg width="14" height="14" viewBox="0 0 512 512" fill="#4F6782" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 512 512" fill="#4F6782" aria-hidden="true">
           <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
           <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
           <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
@@ -187,11 +190,12 @@
     const specUrl = new URLSearchParams(window.location.search).get("spec") || "/spec.json";
     const spec = await (await fetch(specUrl)).json();
 
-    document.getElementById("title").textContent = spec.title;
+    document.getElementById("title").textContent = spec.title || "";
     document.getElementById("subtitle").textContent = spec.subtitle || "";
     document.getElementById("callout-pill").textContent = spec.calloutPill || "";
     document.getElementById("date-note").textContent = spec.date || "";
     document.getElementById("footnote").textContent = spec.footnote || "";
+    if (!spec.footnote) document.getElementById("footer").classList.add("minimal");
     document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
 
     const WIDTH = 1600, HEIGHT = 1000;
@@ -213,17 +217,16 @@
     scene.background = new THREE.Color(hex3("background", "#FFFFFF"));
 
     const aspect = WIDTH / HEIGHT;
-    const frustumH = 16.4;
+    const frustumH = 16.0;
     const camera = new THREE.OrthographicCamera(
       (-frustumH * aspect) / 2, (frustumH * aspect) / 2,
       frustumH / 2, -frustumH / 2, 0.1, 200
     );
     camera.position.set(-14.5, 11.4, 22.0);
-    camera.lookAt(0.5, 4.15, 0);
+    camera.lookAt(0.45, 4.05, 0);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
 
-    // Soft studio lighting + clean shadow plane
     scene.add(new THREE.HemisphereLight(hex3("hemiSky", "#FFFFFF"), hex3("hemiGround", "#E4E4E7"), 1.55));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
     keyLight.position.set(-12, 24, 18);
@@ -242,13 +245,11 @@
     fillLight.position.set(16, 14, 18);
     scene.add(fillLight);
 
-    // Subtle studio floor platform + grid lines
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(24, 9.5),
       new THREE.MeshStandardMaterial({ color: hex3("floor", "#FAFAFA"), roughness: 0.92, metalness: 0.0 })
     );
     floor.rotation.x = -Math.PI / 2;
-    floor.position.set(0, 0, 0);
     floor.receiveShadow = true;
     scene.add(floor);
 
@@ -262,11 +263,10 @@
 
     const items = spec.items || [];
     const maxVal = Math.max(...items.map((x) => x.value || 1), 1);
-    const maxTowerH = 7.1;
+    const maxTowerH = 7.3;
     const minTowerH = 0.28;
     const spacing = items.length > 1 ? 15.6 / (items.length - 1) : 0;
 
-    // Chamfered architectural pillar builder using rounded ExtrudeGeometry (catches directional studio rim light!)
     function createArchitecturalPillar(w, h, d, radius = 0.14) {
       const bevel = Math.min(0.055, h * 0.18);
       const hw = w / 2 - bevel;
@@ -285,14 +285,8 @@
 
       const depth = Math.max(0.04, h - bevel * 2);
       const geo = new THREE.ExtrudeGeometry(shape, {
-        depth,
-        bevelEnabled: true,
-        bevelThickness: bevel,
-        bevelSize: bevel,
-        bevelSegments: 4,
-        curveSegments: 10,
+        depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 10,
       });
-      // Rotate extrusion from +Z to +Y so pillar stands cleanly on y = 0
       geo.rotateX(-Math.PI / 2);
       geo.translate(0, bevel, 0);
       geo.computeVertexNormals();
@@ -310,49 +304,35 @@
       const z = 0;
       const h = Math.max(minTowerH, (item.value / maxVal) * maxTowerH);
       const isFeat = !!item.featured;
-      const w = isFeat ? 1.92 : 1.58;
-      const d = isFeat ? 1.92 : 1.58;
+      const w = isFeat ? 2.0 : 1.62;
+      const d = isFeat ? 2.0 : 1.62;
 
-      // Subtle architectural recessed plinth pad on studio floor
       const plinth = new THREE.Mesh(
         new THREE.BoxGeometry(w + 0.24, 0.03, d + 0.24),
-        new THREE.MeshStandardMaterial({
-          color: isFeat ? hex3("plinthFeatured", "#C3D0DE") : hex3("plinth", "#E4E4E7"),
-          roughness: 0.85,
-          metalness: 0.0,
-        })
+        new THREE.MeshStandardMaterial({ color: isFeat ? hex3("plinthFeatured", "#C3D0DE") : hex3("plinth", "#E4E4E7"), roughness: 0.85 })
       );
       plinth.position.set(x, 0.015, z);
       plinth.receiveShadow = true;
       scene.add(plinth);
 
-      // Chamfered architectural 3D monolith
-      const colorHex = item.color
-        ? new THREE.Color(item.color).getHex()
-        : (isFeat ? hex3("pillarFeatured", "#4F6782") : hex3("pillar", "#D4D4D8"));
-      const mat = new THREE.MeshStandardMaterial({
-        color: colorHex,
-        roughness: isFeat ? 0.34 : 0.48,
-        metalness: isFeat ? 0.10 : 0.04,
-      });
-      const pillar = new THREE.Mesh(createArchitecturalPillar(w, h, d, isFeat ? 0.18 : 0.14), mat);
+      const colorHex = item.color ? new THREE.Color(item.color).getHex() : (isFeat ? hex3("pillarFeatured", "#4F6782") : hex3("pillar", "#D4D4D8"));
+      const pillar = new THREE.Mesh(
+        createArchitecturalPillar(w, h, d, isFeat ? 0.18 : 0.14),
+        new THREE.MeshStandardMaterial({ color: colorHex, roughness: isFeat ? 0.34 : 0.48, metalness: isFeat ? 0.10 : 0.04 })
+      );
       pillar.position.set(x, 0.03, z);
       pillar.castShadow = true;
       pillar.receiveShadow = true;
       scene.add(pillar);
 
-      // Subtle brushed architectural top inlay cap
-      const capMat = new THREE.MeshStandardMaterial({
-        color: isFeat ? hex3("pillarFeaturedCap", "#7A94B0") : hex3("pillarCap", "#EDEDF0"),
-        roughness: 0.28,
-        metalness: isFeat ? 0.12 : 0.04,
-      });
-      const cap = new THREE.Mesh(createArchitecturalPillar(w - 0.16, 0.07, d - 0.16, 0.10), capMat);
+      const cap = new THREE.Mesh(
+        createArchitecturalPillar(w - 0.16, 0.07, d - 0.16, 0.10),
+        new THREE.MeshStandardMaterial({ color: isFeat ? hex3("pillarFeaturedCap", "#7A94B0") : hex3("pillarCap", "#EDEDF0"), roughness: 0.28, metalness: isFeat ? 0.12 : 0.04 })
+      );
       cap.position.set(x, h + 0.02, z);
       scene.add(cap);
 
-      // Floating value tag above tower
-      const topPt = project(x, h + 0.42, z);
+      const topPt = project(x, h + 0.46, z);
       const topDiv = document.createElement("div");
       topDiv.className = "tower-top" + (isFeat ? " featured" : "");
       topDiv.style.left = `${topPt.x.toFixed(1)}px`;
@@ -363,8 +343,7 @@
       `;
       overlayEl.appendChild(topDiv);
 
-      // Clean name + plan tag in front of base
-      const basePt = project(x, 0, z + d / 2 + 0.72);
+      const basePt = project(x, 0, z + d / 2 + 0.78);
       const baseDiv = document.createElement("div");
       baseDiv.className = "tower-base" + (isFeat ? " featured" : "");
       baseDiv.style.left = `${basePt.x.toFixed(1)}px`;
@@ -378,7 +357,6 @@
 
     renderer.render(scene, camera);
 
-    // Overlap check across all overlay labels
     const rects = Array.from(overlayEl.children).map((el) => el.getBoundingClientRect());
     let overlaps = 0;
     for (let i = 0; i < rects.length; i++) {

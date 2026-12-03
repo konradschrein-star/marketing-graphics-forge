@@ -1,60 +1,52 @@
 {
   "mode": "budget",
-  "title": "What $30 Actually Buys You in AI Video",
-  "subtitle": "Same monthly budget. Real published plans. Counted in full 8–10 second clips.",
-  "calloutPill": "20× to 87× more clips for $30",
-  "date": "Verified December 2026",
-  "footnote": "Published pricing Dec 2026: Avatarity Starter ($30/mo = 2,000 Veo 3.1 Lite clips + 5,000 images), Kling Pro (~$35/mo, 3,000 cr), Vertex AI ($0.05/s audio), Luma Plus ($30/mo, 10k cr), Runway Pro ($35/mo, 2,250 cr @ 12 cr/s).",
+  "title": "AI Video Clips for $30",
+  "subtitle": "",
+  "calloutPill": "",
+  "date": "",
+  "footnote": "",
+  "hideChips": true,
   "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-01T12:00:00Z",
+    "datasetFile": "data/ai-video-pricing-dec-2026.json",
+    "notes": "8-10s clips per ~$30-$35 monthly spend.",
+    "sourceUrls": [
+      "https://avatarity.dev",
+      "https://runwayml.com/pricing",
+      "https://lumalabs.ai/pricing",
+      "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+    ]
+  },
   "items": [
     {
-      "name": "Avatarity Starter",
-      "badge": "AV",
-      "planNote": "$30/mo flat · Veo 3.1 Lite",
+      "name": "Avatarity",
       "clips": 2000,
       "valueLabel": "2,000 clips",
-      "humanTranslation": "33 full YouTube videos",
-      "humanSub": "+ 5,000 images · retries free",
       "featured": true
     },
     {
-      "name": "Kling Pro",
-      "badge": "K",
-      "planNote": "~$35/mo · 3,000 credits",
+      "name": "Kling",
       "clips": 100,
-      "valueLabel": "~100 clips",
-      "humanTranslation": "1.7 YouTube videos",
-      "humanSub": "Failed clips burn credits",
+      "valueLabel": "100 clips",
       "featured": false
     },
     {
-      "name": "Google Vertex AI",
-      "badge": "G",
-      "planNote": "$30 spend · Veo 3.1 Lite ($0.05/s)",
+      "name": "Vertex",
       "clips": 75,
       "valueLabel": "75 clips",
-      "humanTranslation": "1.2 YouTube videos",
-      "humanSub": "Charges every second",
       "featured": false
     },
     {
-      "name": "Luma Plus",
-      "badge": "L",
-      "planNote": "$30/mo · Ray 3.2 (10,000 cr)",
+      "name": "Luma",
       "clips": 33,
-      "valueLabel": "~33 clips",
-      "humanTranslation": "Half a YouTube video",
-      "humanSub": "1080p burns up to 4× faster",
+      "valueLabel": "33 clips",
       "featured": false
     },
     {
-      "name": "Runway Pro",
-      "badge": "R",
-      "planNote": "$35/mo · Gen-4.5 (2,250 cr)",
+      "name": "Runway",
       "clips": 23,
-      "valueLabel": "~23 clips",
-      "humanTranslation": "One-third of a video",
-      "humanSub": "187 seconds total / month",
+      "valueLabel": "23 clips",
       "featured": false
     }
   ]

@@ -37,359 +37,125 @@
       position: relative;
       width: 1400px;
       height: 900px;
-      padding: 40px 52px 32px 52px;
+      padding: 44px 56px 34px 56px;
       display: flex;
       flex-direction: column;
       background: var(--bg);
     }
 
     .corner-ref {
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      font-family: "Geist Mono", monospace;
-      font-size: 8.5px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      opacity: 0.14;
-      pointer-events: none;
-      user-select: none;
+      position: absolute; top: 8px; right: 12px;
+      font-family: "Geist Mono", monospace; font-size: 8.5px; font-weight: 500;
+      letter-spacing: 0.04em; color: var(--text-secondary); opacity: 0.14;
+      pointer-events: none; user-select: none;
     }
 
     .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      margin-bottom: 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 28px;
     }
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .title-row { display: flex; align-items: center; gap: 15px; }
     .logo-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--slate-darkest);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 11px; background: var(--slate-darkest);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .title {
-      font-size: 38px;
-      font-weight: 900;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-      color: var(--text);
-    }
-    .subtitle {
-      margin-top: 8px;
-      font-size: 16.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
+    .title { font-size: 46px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.03; color: var(--text); }
+    .subtitle { margin-top: 8px; font-size: 18px; font-weight: 500; color: var(--text-secondary); }
+    .subtitle:empty { display: none; }
 
-    .header-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
     .unit-legend {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 14px;
-      border-radius: 9px;
-      background: var(--slate-tint);
-      border: 1.5px solid var(--slate-pale);
-      font-family: "Geist Mono", monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--slate-darkest);
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 10px;
+      background: var(--slate-tint); border: 1.5px solid var(--slate-pale);
+      font-family: "Geist Mono", monospace; font-size: 14.5px; font-weight: 700; color: var(--slate-darkest);
     }
-    .legend-sq {
-      width: 15px;
-      height: 15px;
-      border-radius: 3.5px;
-      background: var(--slate-ink);
-      display: inline-block;
-    }
-    .date-note {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
+    .legend-sq { width: 16px; height: 16px; border-radius: 4px; background: var(--slate-ink); display: inline-block; }
+    .date-note { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .date-note:empty { display: none; }
 
-    .body-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 455px 1fr;
-      gap: 24px;
-      min-height: 0;
-    }
-
-    .competitors-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
+    .body-grid { flex: 1; display: grid; grid-template-columns: 420px 1fr; gap: 26px; min-height: 0; }
+    .competitors-col { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
 
     .comp-card {
-      flex: 1;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px 26px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
     }
+    .comp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .comp-name-wrap { display: flex; align-items: baseline; gap: 10px; }
+    .comp-name { font-size: 24px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); }
+    .comp-plan { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .comp-plan:empty { display: none; }
+    .comp-count { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    .comp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .comp-name-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 9px;
-    }
-    .comp-name {
-      font-size: 18.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .comp-plan {
-      font-family: "Geist Mono", monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    .comp-count {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
+    .comp-squares-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .squares-strip { display: flex; align-items: center; gap: 10px; }
+    .comp-verdict { font-size: 14px; font-weight: 600; color: var(--text-secondary); text-align: right; }
+    .comp-verdict:empty { display: none; }
 
-    .comp-squares-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .squares-strip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
-    .comp-verdict {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-align: right;
-    }
-
-    /* Unit tile (full or fractional) */
     .unit-tile {
-      position: relative;
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background: #E4E4E7;
-      border: 1px solid #D4D4D8;
-      overflow: hidden;
-      flex-shrink: 0;
+      position: relative; width: 38px; height: 38px; border-radius: 8px;
+      background: #E4E4E7; border: 1px solid #D4D4D8; overflow: hidden; flex-shrink: 0;
     }
-    .unit-tile-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      background: #71717A;
-    }
-    .unit-tile.empty {
-      background: transparent;
-      border: 1.5px dashed #D4D4D8;
-    }
+    .unit-tile-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #71717A; }
+    .unit-tile.empty { background: transparent; border: 1.5px dashed #D4D4D8; }
 
-    /* Featured Hero Matrix Card */
     .hero-card {
-      background: var(--slate-tint);
-      border: 2px solid var(--slate-pale);
-      border-radius: 20px;
-      padding: 26px 30px 24px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      background: var(--slate-tint); border: 2px solid var(--slate-pale); border-radius: 22px;
+      padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
     }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .hero-kicker {
-      font-family: "Geist Mono", monospace;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--slate-ink);
-      margin-bottom: 5px;
+      font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-ink); margin-bottom: 4px;
     }
-    .hero-name {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: var(--slate-darkest);
-      line-height: 1.05;
-    }
-    .hero-plan {
-      margin-top: 5px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--slate-ink);
-    }
+    .hero-kicker:empty { display: none; }
+    .hero-name { font-size: 38px; font-weight: 900; letter-spacing: -0.035em; color: var(--slate-darkest); line-height: 1.05; }
+    .hero-plan { margin-top: 5px; font-size: 15.5px; font-weight: 600; color: var(--slate-ink); }
+    .hero-plan:empty { display: none; }
 
-    .hero-stat {
-      text-align: right;
-    }
-    .hero-big {
-      font-size: 52px;
-      font-weight: 900;
-      letter-spacing: -0.045em;
-      line-height: 0.95;
-      color: var(--slate-darkest);
-      font-variant-numeric: tabular-nums;
-    }
-    .hero-big-sub {
-      margin-top: 5px;
-      font-family: "Geist Mono", monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--slate-ink);
-    }
+    .hero-stat { text-align: right; }
+    .hero-big { font-size: 64px; font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; color: var(--slate-darkest); font-variant-numeric: tabular-nums; }
+    .hero-big-sub { margin-top: 6px; font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700; color: var(--slate-ink); }
+    .hero-big-sub:empty { display: none; }
 
     .hero-matrix-box {
-      background: #FFFFFF;
-      border: 1.5px solid var(--slate-pale);
-      border-radius: 14px;
-      padding: 22px 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 16px;
+      background: #FFFFFF; border: 1.5px solid var(--slate-pale); border-radius: 16px;
+      padding: 26px 28px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px;
     }
-    .hero-matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(11, 1fr);
-      gap: 10px;
-    }
+    .hero-matrix-grid { display: grid; gap: 14px; }
     .hero-tile {
-      position: relative;
-      height: 76px;
-      border-radius: 10px;
+      aspect-ratio: 1 / 1; border-radius: 12px;
       background: linear-gradient(180deg, #5C7694 0%, #4F6782 100%);
-      border: 1px solid #3E546C;
-      box-shadow: 0 2px 5px rgba(34, 48, 63, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Geist Mono", monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.78);
-      font-variant-numeric: tabular-nums;
+      border: 1px solid #3E546C; box-shadow: 0 3px 7px rgba(34, 48, 63, 0.14);
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.78);
     }
     .hero-matrix-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 14.5px; font-weight: 600; color: var(--text-secondary);
     }
-    .hero-matrix-caption strong {
-      color: var(--slate-darkest);
-      font-weight: 800;
-    }
+    .hero-matrix-caption:empty { display: none; }
+    .hero-matrix-caption strong { color: var(--slate-darkest); font-weight: 800; }
 
-    /* Optional Bonus Strip (e.g. +5,000 bonus images represented as fine architectural stipple) */
     .bonus-panel {
-      background: #FFFFFF;
-      border: 1.5px solid var(--slate-pale);
-      border-radius: 14px;
-      padding: 15px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      background: #FFFFFF; border: 1.5px solid var(--slate-pale); border-radius: 14px;
+      padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-    .bonus-text {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .bonus-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--slate-darkest);
-      letter-spacing: -0.02em;
-    }
-    .bonus-sub {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-    .stipple-canvas {
-      width: 310px;
-      height: 46px;
-      border-radius: 7px;
-      background: var(--slate-tint);
-      border: 1px solid var(--slate-pale);
-      flex-shrink: 0;
-    }
+    .bonus-title { font-size: 20px; font-weight: 800; color: var(--slate-darkest); letter-spacing: -0.02em; }
+    .bonus-sub { margin-top: 3px; font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+    .bonus-sub:empty { display: none; }
+    .stipple-canvas { width: 290px; height: 42px; border-radius: 7px; background: var(--slate-tint); border: 1px solid var(--slate-pale); flex-shrink: 0; }
 
     .footer {
-      margin-top: 20px;
-      padding-top: 13px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .footnote {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
+    .footer.minimal { border-top: none; padding-top: 0; justify-content: flex-end; }
+    .footnote { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+    .footnote:empty { display: none; }
     .watermark {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: "Geist Mono", monospace;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--slate-darkest);
-      letter-spacing: 0.04em;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      color: var(--slate-darkest); letter-spacing: 0.04em;
     }
   </style>
 </head>
@@ -400,7 +166,7 @@
       <div>
         <div class="title-row">
           <span class="logo-box">
-            <svg width="22" height="22" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
               <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
               <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
               <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
@@ -426,7 +192,7 @@
       <div class="hero-card" id="hero-card"></div>
     </div>
 
-    <div class="footer">
+    <div class="footer" id="footer">
       <div class="footnote" id="footnote"></div>
       <div class="watermark">
         <svg width="14" height="14" viewBox="0 0 512 512" fill="#4F6782" aria-hidden="true">
@@ -446,20 +212,18 @@
       const specUrl = new URLSearchParams(window.location.search).get("spec") || "/spec.json";
       const spec = await (await fetch(specUrl)).json();
 
-      document.getElementById("title").textContent = spec.title;
+      document.getElementById("title").textContent = spec.title || "";
       document.getElementById("subtitle").textContent = spec.subtitle || "";
       document.getElementById("unit-legend-text").textContent = spec.unitLegend || "1 square = 1 full video";
       document.getElementById("date-note").textContent = spec.date || "";
       document.getElementById("footnote").textContent = spec.footnote || "";
+      if (!spec.footnote) document.getElementById("footer").classList.add("minimal");
       document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
 
       const compCol = document.getElementById("competitors-col");
-      const competitors = spec.competitors || [];
-
-      for (const item of competitors) {
+      for (const item of spec.competitors || []) {
         const card = document.createElement("div");
         card.className = "comp-card";
-
         const val = Number(item.units || 0);
         const fullCount = Math.floor(val);
         const frac = val - fullCount;
@@ -467,14 +231,9 @@
 
         let tilesHtml = "";
         for (let i = 0; i < totalSlots; i++) {
-          if (i < fullCount) {
-            tilesHtml += `<div class="unit-tile"><div class="unit-tile-fill" style="width:100%;"></div></div>`;
-          } else if (i === fullCount && frac > 0.02) {
-            const pct = Math.max(12, Math.round(frac * 100));
-            tilesHtml += `<div class="unit-tile"><div class="unit-tile-fill" style="width:${pct}%;"></div></div>`;
-          } else {
-            tilesHtml += `<div class="unit-tile empty"></div>`;
-          }
+          if (i < fullCount) tilesHtml += `<div class="unit-tile"><div class="unit-tile-fill" style="width:100%;"></div></div>`;
+          else if (i === fullCount && frac > 0.02) tilesHtml += `<div class="unit-tile"><div class="unit-tile-fill" style="width:${Math.max(12, Math.round(frac * 100))}%;"></div></div>`;
+          else tilesHtml += `<div class="unit-tile empty"></div>`;
         }
 
         card.innerHTML = `
@@ -493,33 +252,28 @@
         compCol.appendChild(card);
       }
 
-      // Hero card
       const hero = spec.hero || {};
       const heroEl = document.getElementById("hero-card");
       const heroCount = Math.max(1, Math.round(Number(hero.units || 33)));
       const cols = hero.columns || (heroCount <= 25 ? 5 : heroCount <= 36 ? 11 : 12);
+      const showNums = !!hero.numberTiles;
 
       let heroTiles = "";
       for (let i = 1; i <= heroCount; i++) {
-        heroTiles += `<div class="hero-tile">${i}</div>`;
+        heroTiles += `<div class="hero-tile">${showNums ? i : ""}</div>`;
       }
 
       const bonusHtml = hero.bonus
-        ? `
-          <div class="bonus-panel">
-            <div class="bonus-text">
-              <div class="bonus-title">${hero.bonus.title}</div>
-              <div class="bonus-sub">${hero.bonus.subtitle}</div>
-            </div>
-            <canvas class="stipple-canvas" id="stipple-canvas" width="620" height="92"></canvas>
-          </div>
-        `
+        ? `<div class="bonus-panel"><div><div class="bonus-title">${hero.bonus.title}</div><div class="bonus-sub">${hero.bonus.subtitle || ""}</div></div><canvas class="stipple-canvas" id="stipple-canvas" width="580" height="84"></canvas></div>`
+        : "";
+      const captionHtml = (hero.gridCaptionLeft || hero.gridCaptionRight)
+        ? `<div class="hero-matrix-caption"><span>${hero.gridCaptionLeft || ""}</span><strong>${hero.gridCaptionRight || ""}</strong></div>`
         : "";
 
       heroEl.innerHTML = `
         <div class="hero-top">
           <div>
-            <div class="hero-kicker">${hero.kicker || "SAME $30 BUDGET"}</div>
+            <div class="hero-kicker">${hero.kicker || ""}</div>
             <div class="hero-name">${hero.name}</div>
             <div class="hero-plan">${hero.planNote || ""}</div>
           </div>
@@ -530,30 +284,22 @@
         </div>
         <div class="hero-matrix-box">
           <div class="hero-matrix-grid" style="grid-template-columns: repeat(${cols}, 1fr);">${heroTiles}</div>
-          <div class="hero-matrix-caption">
-            <span>${hero.gridCaptionLeft || ""}</span>
-            <strong>${hero.gridCaptionRight || ""}</strong>
-          </div>
+          ${captionHtml}
         </div>
         ${bonusHtml}
       `;
 
-      // Render crisp 5,000-dot stipple visual if bonus block is present
       const stipple = document.getElementById("stipple-canvas");
       if (stipple) {
         const ctx = stipple.getContext("2d");
         ctx.fillStyle = "#EEF2F6";
         ctx.fillRect(0, 0, stipple.width, stipple.height);
-        const colsDot = 100;
-        const rowsDot = 16;
-        const padX = 12, padY = 10;
+        const colsDot = 96, rowsDot = 14, padX = 12, padY = 10;
         const stepX = (stipple.width - padX * 2) / (colsDot - 1);
         const stepY = (stipple.height - padY * 2) / (rowsDot - 1);
         ctx.fillStyle = "#4F6782";
         for (let r = 0; r < rowsDot; r++) {
-          for (let c = 0; c < colsDot; c++) {
-            ctx.fillRect(padX + c * stepX - 1, padY + r * stepY - 1, 2.2, 2.2);
-          }
+          for (let c = 0; c < colsDot; c++) ctx.fillRect(padX + c * stepX - 1, padY + r * stepY - 1, 2.2, 2.2);
         }
       }
 

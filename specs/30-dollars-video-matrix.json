@@ -1,54 +1,58 @@
 {
   "mode": "matrix",
-  "title": "How Many Full YouTube Videos Does $30 Buy?",
-  "subtitle": "Same $30 budget. Every square below equals one full 8-minute YouTube video (60 clips).",
-  "unitLegend": "1 square = 1 full 8-min video",
-  "date": "December 2026",
-  "footnote": "Published Dec 2026 rates · 8-second clips · 60 clips = 1 full 8-minute video · Failed renders are free on Avatarity",
+  "title": "Full YouTube Videos for $30",
+  "subtitle": "",
+  "unitLegend": "1 square = 1 video",
+  "date": "",
+  "footnote": "",
   "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-01T12:00:00Z",
+    "datasetFile": "data/ai-video-pricing-dec-2026.json",
+    "notes": "Counted in full 8-minute YouTube videos (60 clips per video, 8s clips). Avatarity Starter ($30/mo) = 2,000 clips (~33 videos) + 5,000 images.",
+    "sourceUrls": [
+      "https://avatarity.dev",
+      "https://runwayml.com/pricing",
+      "https://lumalabs.ai/pricing",
+      "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+    ]
+  },
   "competitors": [
     {
-      "name": "Runway Pro",
-      "planNote": "$35/mo",
+      "name": "Runway",
       "units": 0.38,
-      "countLabel": "0.4 videos",
-      "verdict": "Runs out halfway through video #1"
+      "countLabel": "< 1"
     },
     {
-      "name": "Luma Plus",
-      "planNote": "$30/mo",
+      "name": "Luma",
       "units": 0.55,
-      "countLabel": "0.5 videos",
-      "verdict": "Still not even one full video"
+      "countLabel": "< 1"
     },
     {
-      "name": "Vertex Veo Lite",
-      "planNote": "$0.05/s API",
+      "name": "Vertex",
       "units": 1.25,
-      "countLabel": "1.2 videos",
-      "verdict": "One video and a short intro"
+      "countLabel": "1"
     },
     {
-      "name": "Kling Pro",
-      "planNote": "$33/mo",
+      "name": "Kling",
       "units": 1.67,
-      "countLabel": "1.7 videos",
-      "verdict": "Less than two videos all month"
+      "countLabel": "2"
     }
   ],
   "hero": {
-    "kicker": "SAME $30/MO BUDGET",
-    "name": "Avatarity Starter",
-    "planNote": "Veo 3.1 Lite · $0.015 per clip · Failed renders free",
+    "kicker": "",
+    "name": "Avatarity",
+    "planNote": "",
     "units": 33,
     "columns": 11,
-    "countLabel": "33 videos",
-    "subLabel": "2,000 full 8-second clips",
-    "gridCaptionLeft": "Every single square = one complete 8-minute YouTube video",
-    "gridCaptionRight": "Post daily all month — with 3 videos left over",
+    "numberTiles": false,
+    "countLabel": "33",
+    "subLabel": "",
+    "gridCaptionLeft": "",
+    "gridCaptionRight": "",
     "bonus": {
-      "title": "+ 5,000 bonus Nano Banana images included",
-      "subtitle": "Thumbnails, B-roll frames, and storyboards — already inside the same $30 plan."
+      "title": "+ 5,000 images included",
+      "subtitle": ""
     }
   }
 }

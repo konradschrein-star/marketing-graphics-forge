@@ -68,8 +68,10 @@
         width: 44px; height: 44px; border-radius: 11px; background: var(--slate-darkest);
         display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
       }
-      .title { font-size: 44px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; color: var(--text); }
+      .title { font-size: 50px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.03; color: var(--text); }
       .subtitle { margin-top: 8px; font-size: 19px; font-weight: 500; color: var(--text-secondary); }
+      .subtitle:empty, .pill:empty, .date-note:empty, .footnote:empty, .end-note:empty, .gap-kicker:empty, .gap-sub:empty { display: none; }
+      .footer.minimal { border-top: none; padding-top: 0; justify-content: flex-end; }
       .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
       .pill {
         padding: 9px 18px; border-radius: 10px; background: var(--slate-tint);
@@ -364,6 +366,7 @@
         document.getElementById("pill").textContent = spec.pill || "";
         document.getElementById("date-note").textContent = spec.date || "";
         document.getElementById("footnote").textContent = spec.footnote || "";
+        if (!spec.footnote) document.querySelector(".footer").classList.add("minimal");
         document.getElementById("watermark-text").textContent = theme?.watermark || spec.watermark || "AVATARITY.DEV";
 
         const exp = spec.explainer || {};
@@ -422,7 +425,10 @@
 
         months.forEach((m, idx) => {
           const x = mapX(idx);
-          if (idx % 2 === 0 || idx === months.length - 1) {
+          const showTick = spec.sparseMonths
+            ? (idx === 0 || idx === 5 || idx === months.length - 1)
+            : (idx % 2 === 0 || idx === months.length - 1);
+          if (showTick) {
             svg.appendChild(el("line", { x1: x, y1: PAD.top, x2: x, y2: PAD.top + plotH, stroke: "#F4F4F5", "stroke-width": 1 }));
             svg.appendChild(el("text", { x, y: PAD.top + plotH + 28, "text-anchor": "middle", fill: "#6C6C72", "font-family": "JetBrains Mono, monospace", "font-size": 14, "font-weight": 600 }, m));
           }
@@ -468,9 +474,9 @@
           tag.innerHTML = `
             <div>
               <div class="end-name">${s.name}</div>
-              <div class="end-note">${s.note || `$${s.monthlyRate.toLocaleString()}/mo`}</div>
+              <div class="end-note">${s.note || ""}</div>
             </div>
-            <div class="end-val" style="color:${s.featured ? "var(--slate-darkest)" : color};">$${annual.toLocaleString()}/yr</div>
+            <div class="end-val" style="color:${s.featured ? "var(--slate-darkest)" : color};">${s.annualLabel || `$${annual.toLocaleString()}`}</div>
           `;
           labelsLayer.appendChild(tag);
 
@@ -525,7 +531,7 @@
           gapBox.style.left = `${cx.toFixed(1)}px`;
           gapBox.style.top = `${cy.toFixed(1)}px`;
           gapBox.innerHTML = `
-            <div class="gap-kicker">${gc.kicker || "MONEY YOU KEEP IN YEAR 1"}</div>
+            <div class="gap-kicker">${gc.kicker ?? ""}</div>
             <div class="gap-big">${gc.value}</div>
             <div class="gap-sub">${gc.sub || ""}</div>
           `;
@@ -533,12 +539,20 @@
           gapBigEl = gapBox.querySelector(".gap-big");
         }
 
-        // 3 Story Beat Banners
-        const beatConfigs = [
-          { start: 1.35, end: 5.95, kicker: "01 · FLAT MONTHLY PLAN", title: `${heroS?.name || "Flat plan"} stays flat.`, bodyHtml: `<strong>$${Math.round((heroS?.monthlyRate || 30) * 12).toLocaleString()}</strong> for the entire year — posting a video every single day.` },
-          { start: 5.95, end: 10.85, kicker: "02 · MID-TIER APIS", title: "Metered bills climb fast.", bodyHtml: `Pay-per-clip tools creep past <strong>$7K–$8.6K/yr</strong> before you notice.` },
-          { start: 10.85, end: 16.40, kicker: "03 · THE REAL SNOWBALL", title: `Save $${maxSavings.toLocaleString()} in Year 1.`, bodyHtml: `Premium per-second APIs rocket above <strong>$${Math.round((topS?.monthlyRate || 2160) * 12).toLocaleString()}/yr</strong> for the exact same output.` },
+        // 3 Story Beat Banners (allow spec.explainer.beats override, default ultra-minimal)
+        const beatWindows = [
+          { start: 1.35, end: 5.95 },
+          { start: 5.95, end: 10.85 },
+          { start: 10.85, end: 16.40 },
         ];
+        const defaultBeats = [
+          { kicker: "01 · FLAT PLAN", title: `${heroS?.name || "Flat plan"} stays flat.`, bodyHtml: `<strong>${heroS?.annualLabel || "$" + Math.round((heroS?.monthlyRate || 30) * 12).toLocaleString()}</strong> for the whole year.` },
+          { kicker: "02 · PAY PER CLIP", title: "Small bills add up.", bodyHtml: `Daily posting quietly hits <strong>$7K+ a year</strong>.` },
+          { kicker: "03 · YEAR 1 GAP", title: `${spec.gapCallout?.value || "$" + maxSavings.toLocaleString() + " saved"}.`, bodyHtml: `Top APIs cross <strong>${topS?.annualLabel || "$" + Math.round((topS?.monthlyRate || 2160) * 12).toLocaleString()}</strong> for the same videos.` },
+        ];
+        const beatConfigs = (Array.isArray(exp.beats) && exp.beats.length ? exp.beats : defaultBeats)
+          .slice(0, 3)
+          .map((b, i) => ({ ...beatWindows[i], ...b }));
         const beatBanner = document.getElementById("beat-banner");
         const beats = beatConfigs.map((b) => {
           const d = document.createElement("div");
@@ -595,7 +609,9 @@
             obj.tag.style.opacity = tagOp.toFixed(3);
             obj.connEl.style.opacity = (smoothRange(drawP, 0.85, 1.0) * 0.72 * tagOp).toFixed(3);
             const curVal = Math.round(obj.annual * drawP);
-            obj.valEl.textContent = `$${curVal.toLocaleString()}/yr`;
+            obj.valEl.textContent = (drawP >= 0.99 && obj.s.annualLabel)
+              ? obj.s.annualLabel
+              : (curVal >= 10000 ? `$${Math.round(curVal / 1000)}K` : `$${curVal.toLocaleString()}`);
           }
 
           // Shaded savings gap reveals as top skyrocketing line draws
@@ -607,8 +623,12 @@
             const boxOp = t <= 0.55 ? 1 : (t < 11.80 ? 0 : smoothRange(t, 12.10, 12.75));
             gapBox.style.opacity = boxOp.toFixed(3);
             if (gapBigEl && maxSavings > 0) {
-              const showSav = t <= 0.55 ? maxSavings : Math.round(maxSavings * clamp01(gapP));
-              gapBigEl.textContent = `$${showSav.toLocaleString()}`;
+              if (t <= 0.55 || gapP >= 0.99) {
+                gapBigEl.textContent = spec.gapCallout?.value || `$${maxSavings.toLocaleString()}`;
+              } else {
+                const showSav = Math.round(maxSavings * clamp01(gapP));
+                gapBigEl.textContent = showSav >= 10000 ? `$${Math.round(showSav / 1000)}K saved` : `$${showSav.toLocaleString()}`;
+              }
             }
           }
 

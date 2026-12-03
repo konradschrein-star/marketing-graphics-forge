@@ -1,73 +1,53 @@
 {
   "mode": "budget",
-  "title": "What $10 Actually Buys You in AI Writing",
-  "subtitle": "Same $10 API budget. Counted in full 300-page books written (100K output tokens).",
-  "budgetLabel": "$10 API budget",
-  "date": "December 2026",
-  "footnote": "Live OpenRouter API output prices fetched Dec 1, 2026 · 1 full 300-page book ≈ 100,000 output tokens",
+  "title": "Books Written for $10",
+  "subtitle": "",
+  "calloutPill": "",
+  "date": "",
+  "footnote": "",
+  "hideChips": true,
   "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-01T12:00:00Z",
+    "datasetFile": "data/llm-verified-dec-2026.json",
+    "notes": "Live OpenRouter output token prices (1 full 300-page book = 100,000 output tokens).",
+    "sourceUrls": ["https://openrouter.ai/api/v1/models"]
+  },
   "items": [
     {
       "name": "DeepSeek V4.1 Flash",
-      "badge": "DS",
-      "planNote": "$0.20 / 1M output",
       "clips": 500,
       "valueLabel": "500 books",
-      "humanTranslation": "200× more writing than GPT-6.2 Astra",
       "featured": true
     },
     {
       "name": "Claude Haiku 5.5",
-      "badge": "CL",
-      "planNote": "$0.50 / 1M output",
       "clips": 200,
       "valueLabel": "200 books",
-      "humanTranslation": "Best fast everyday cheap model",
-      "featured": false
-    },
-    {
-      "name": "GPT-6 Luna",
-      "badge": "OA",
-      "planNote": "$0.50 / 1M output",
-      "clips": 200,
-      "valueLabel": "200 books",
-      "humanTranslation": "OpenAI's budget high-volume tier",
       "featured": false
     },
     {
       "name": "Qwen4 Max",
-      "badge": "QW",
-      "planNote": "$4.28 / 1M output",
       "clips": 23,
       "valueLabel": "23 books",
-      "humanTranslation": "Solid mid-tier price point",
       "featured": false
     },
     {
       "name": "Gemini 4 Carbon",
-      "badge": "GG",
-      "planNote": "$10 / 1M output",
       "clips": 10,
       "valueLabel": "10 books",
-      "humanTranslation": "Frontier smarts at 4× lower cost",
       "featured": false
     },
     {
       "name": "Claude Opus 5.5",
-      "badge": "CL",
-      "planNote": "$20 / 1M output",
       "clips": 5,
       "valueLabel": "5 books",
-      "humanTranslation": "Heavy reasoning, heavy bill",
       "featured": false
     },
     {
-      "name": "Claude Fable 5.2 / GPT-6.2 Astra",
-      "badge": "FG",
-      "planNote": "$40 / 1M output",
+      "name": "Claude Fable 5.2",
       "clips": 2.5,
       "valueLabel": "2.5 books",
-      "humanTranslation": "Smartest models — 200× pricier",
       "featured": false
     }
   ]

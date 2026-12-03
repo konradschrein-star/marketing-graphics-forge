@@ -1,11 +1,16 @@
 {
   "mode": "tier",
-  "title": "AI Video Tools Ranked — Honest Edition",
-  "subtitle": "Ranked by what normal creators actually get for their money. Zero hype.",
-  "date": "DECEMBER 2026",
-  "subNote": "Argue in the replies",
-  "footnote": "Based on published December 2026 creator & API pricing. OpenAI discontinued Sora 2 & the Videos API on Sept 24, 2026.",
+  "title": "AI Video Tools",
+  "subtitle": "",
+  "date": "",
+  "subNote": "",
+  "footnote": "",
+  "hideChips": true,
   "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-01T12:00:00Z",
+    "notes": "OpenAI discontinued Sora 2 & the Videos API on Sept 24, 2026."
+  },
   "tiers": [
     {
       "letter": "S",
@@ -13,44 +18,19 @@
       "bg": "#22303F",
       "color": "#FCFCFC",
       "items": [
-        {
-          "name": "Avatarity",
-          "badge": "AV",
-          "verdict": "2,000 Veo clips for $30/mo. Failed renders free.",
-          "featured": true
-        },
-        {
-          "name": "Veo 3.1 Lite",
-          "badge": "V3",
-          "verdict": "Fast, clean motion & native audio. Best daily workhorse.",
-          "chipBg": "#18181B"
-        }
+        { "name": "Avatarity", "featured": true },
+        { "name": "Veo 3.1 Lite" }
       ]
     },
     {
       "letter": "A",
-      "label": "Looks Great",
+      "label": "Solid",
       "bg": "#ECFDF5",
       "color": "#15803D",
       "items": [
-        {
-          "name": "Veo 3.1 Standard",
-          "badge": "G",
-          "verdict": "Cinema quality — but $0.40/s hurts at scale.",
-          "chipBg": "#18181B"
-        },
-        {
-          "name": "Kling 3.0 / 4.0",
-          "badge": "K",
-          "verdict": "Strong physics & motion, decent value on Pro.",
-          "chipBg": "#27272A"
-        },
-        {
-          "name": "HeyGen",
-          "badge": "HG",
-          "verdict": "Still king for talking-head avatars (~$1/min).",
-          "chipBg": "#3F3F46"
-        }
+        { "name": "Veo 3.1 Standard" },
+        { "name": "Kling 3.0 / 4.0" },
+        { "name": "HeyGen" }
       ]
     },
     {
@@ -59,24 +39,9 @@
       "bg": "#FFFBEB",
       "color": "#B45309",
       "items": [
-        {
-          "name": "Runway Gen-4.5",
-          "badge": "R",
-          "verdict": "Great controls, but $15 plan only gives 52 seconds.",
-          "chipBg": "#52525B"
-        },
-        {
-          "name": "Luma Ray 3.2",
-          "badge": "L",
-          "verdict": "~33 clips on $30 Plus. 1080p drains credits 4× fast.",
-          "chipBg": "#52525B"
-        },
-        {
-          "name": "fal.ai / Replicate",
-          "badge": "fal",
-          "verdict": "Easy API, brutal monthly bills once you post daily.",
-          "chipBg": "#52525B"
-        }
+        { "name": "Runway Gen-4.5" },
+        { "name": "Luma Ray 3.2" },
+        { "name": "fal.ai" }
       ]
     },
     {
@@ -85,12 +50,7 @@
       "bg": "#FEF2F2",
       "color": "#B91C1C",
       "items": [
-        {
-          "name": "OpenAI Sora 2 API",
-          "badge": "OAI",
-          "verdict": "Officially shut down Sept 24, 2026. Rest in peace.",
-          "chipBg": "#991B1B"
-        }
+        { "name": "OpenAI Sora 2" }
       ]
     }
   ]

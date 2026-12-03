@@ -1,12 +1,12 @@
-# Marketing Graphics Forge (v3.0 — Autonomous Swarm Edition)
+# Marketing Graphics Forge (v3.1 — Autonomous Swarm + Billboard Minimalism)
 
 [![License: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/License-Apache--2.0%20%2B%20CC%20BY%204.0-4F6782.svg)](LICENSE)
 [![Sponsor / Donate](https://img.shields.io/badge/Donate-Buy%20Me%20GPU%20Credits-22303F.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/konradschrein-star)
 [![Built by Avatarity](https://img.shields.io/badge/Built%20by-Avatarity.dev-EEF2F6.svg?labelColor=22303F)](https://avatarity.dev)
 [![TubeAPI.io](https://img.shields.io/badge/Also-TubeAPI.io-F4F4F5.svg?labelColor=4F6782)](https://tubeapi.io)
 
-> **Built for autonomous agent swarms — not fragile Figma babysitting.**
-> Pulls live API pricing & detects breaking price changes (`watch_prices.py`), validates specs against strict JSON Schemas with self-healing `fix_hints[]`, strips nerdy scientific jargon, renders **9 static 2K/4K engines** + **4 live animated explainers (`16:9` X & `9:16` Shorts/Reels/TikTok)** across **5 composable brand Theme Packs**, enforces hard DOM & pixel/audio/freshness/VLM QC (`qc.py`), and exposes everything through a **zero-dependency stdio MCP server** (`mcp_server/server.py`).
+> **Built for autonomous agent swarms — not fragile Figma babysitting or walls of academic text.**
+> Pulls live API pricing & detects breaking price changes (`watch_prices.py`), validates specs against strict JSON Schemas with self-healing `fix_hints[]`, enforces a hard **Billboard Minimalism / Anti-Wall-of-Text Gate** (`collect_data.py lint` — strict word budgets, zero duplicate axis numbers, auto-collapsing optional chrome), renders **9 static 2K/4K engines** + **4 live animated explainers (`16:9` X & `9:16` Shorts/Reels/TikTok)** across **5 composable brand Theme Packs**, enforces hard DOM & pixel/audio/freshness/VLM QC (`qc.py`), and exposes everything through a **zero-dependency stdio MCP server** (`mcp_server/server.py`).
 
 Built by Konrad ([Avatarity.dev](https://avatarity.dev) · [TubeAPI.io](https://tubeapi.io)) — packaged as both a drop-in AI agent skill (`SKILL.md`) and a standalone MCP server.
 
@@ -35,6 +35,7 @@ Licensed under **Apache 2.0** (code) + **CC BY 4.0** (visual templates & framewo
 ### Pillar 1 — Stability & Self-Healing Validation
 - **[`schemas/spec-schemas.json`](schemas/spec-schemas.json)** + **[`scripts/validate_spec.py`](scripts/validate_spec.py)** — Strict Draft-07 JSON Schema validation for every mode + literal `undefined`/`NaN` trap detection + structured `fix_hints[]` so agents self-heal in 1 turn.
 - **DOM Runtime Guards inside [`scripts/forge.py`](scripts/forge.py)** — Automatically checks rendered DOM before screenshotting for overlaps, card-over-dot covers, visible `undefined`/`NaN`/`[object Object]`, text clipping, and out-of-bounds elements.
+- **Billboard Minimalism & Anti-Wall-of-Text Gate ([`scripts/collect_data.py`](scripts/collect_data.py) + [`references/copywriting-rules.md`](references/copywriting-rules.md))** — Enforces strict per-mode visible word-count caps (`towers <= 35`, `snowball <= 40`, `matrix <= 50`, `budget <= 55`, `tier/quadrant <= 65`), flags duplicate axis/card numbers, and collapses empty subtitles/pills/dates/footnotes automatically so every graphic reads like a 0.5-second viral billboard.
 - **Offline Local Asset Bundling ([`scripts/sync_local_assets.py`](scripts/sync_local_assets.py))** — Serves local WOFF2 fonts & Three.js from `vendor/` so headless Chrome renders in ~3.5s/chart with zero CDN flakiness.
 
 ### Pillar 2 — Zero-Human Autonomous QC Gate

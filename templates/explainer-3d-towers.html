@@ -86,8 +86,10 @@
         width: 44px; height: 44px; border-radius: 11px; background: var(--slate-darkest);
         display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
       }
-      .title { font-size: 44px; font-weight: 900; letter-spacing: -0.035em; color: var(--text); line-height: 1.05; }
-      .subtitle { margin-top: 8px; font-size: 19px; font-weight: 500; color: var(--text-secondary); }
+      .title { font-size: 52px; font-weight: 900; letter-spacing: -0.04em; color: var(--text); line-height: 1.03; }
+      .subtitle { margin-top: 8px; font-size: 20px; font-weight: 500; color: var(--text-secondary); }
+      .subtitle:empty, .pill:empty, .date-note:empty, .footnote:empty, .tower-sub:empty, .tower-note:empty { display: none; }
+      .footer.minimal { border-top: none; padding-top: 0; justify-content: flex-end; }
 
       .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
       .pill {
@@ -531,6 +533,7 @@
         document.getElementById("callout-pill").textContent = spec.calloutPill || "";
         document.getElementById("date-note").textContent = spec.date || "";
         document.getElementById("footnote").textContent = spec.footnote || "";
+        if (!spec.footnote) document.querySelector(".footer").classList.add("minimal");
         if (!theme?.watermark) {
           document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
         }

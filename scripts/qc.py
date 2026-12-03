@@ -43,7 +43,7 @@ from PIL import Image
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from collect_data import lint_spec_file  # noqa: E402
+from collect_data import count_visible_words, lint_spec_file  # noqa: E402
 from validate_spec import validate_spec_file  # noqa: E402
 
 
@@ -123,9 +123,11 @@ def run_vision_critic(
         return {"enabled": True, "skipped": True, "ok": True, "reason": f"google-genai unavailable: {exc}"}
 
     prompt = (
-        f"You are a ruthless editorial design director auditing this {context_label} before an autonomous "
-        "agent posts it to X/Twitter. Score it 1-10 on overall quality, normie 0.5-second readability, and visual polish. "
-        "Flag ANY overlapping text, clipped words, awkward wrapping, literal undefined/NaN text, or muddy contrast. "
+        f"You are a ruthless viral-marketing design director auditing this {context_label} before an autonomous "
+        "agent posts it to X/Twitter. Score it 1-10 on overall quality, 0.5-second billboard clarity, and visual polish. "
+        "HEAVILY PENALIZE walls of text, tiny unreadable footnotes, scientific/academic density, or numbers repeated twice "
+        "(e.g., plotting a dot on an axis AND printing its exact coordinates on the card). "
+        "Also flag ANY overlapping text, clipped words, awkward wrapping, literal undefined/NaN text, or muddy contrast. "
         'Return ONLY valid JSON: {"score": int, "normieClarity": int, "visualPolish": int, "issues": [str], "fix_hints": [str]}'
     )
     try:
@@ -221,10 +223,15 @@ def qc_image(
     if spec_path and spec_path.is_file():
         val = validate_spec_file(spec_path)
         jargon = lint_spec_file(spec_path)
+        try:
+            spec_data = json.loads(spec_path.read_text(encoding="utf-8"))
+        except Exception:
+            spec_data = None
         spec_report = {
             "checked": True,
             "schemaOk": val["ok"],
             "schemaErrors": val["errors"],
+            "visibleWordCount": count_visible_words(spec_data) if isinstance(spec_data, dict) else None,
             "jargonCount": len(jargon),
             "jargonIssues": jargon,
         }
@@ -232,12 +239,8 @@ def qc_image(
             errors.append(f"Spec schema failed with {len(val['errors'])} error(s).")
             fix_hints.extend(val["fix_hints"])
         if jargon:
-            errors.append(f"Normie copy linter flagged {len(jargon)} jargon/length issue(s).")
+            errors.append(f"Normie/minimalism linter flagged {len(jargon)} issue(s).")
             fix_hints.extend(f"{j['field']}: {j['suggestion']}" for j in jargon)
-        try:
-            spec_data = json.loads(spec_path.read_text(encoding="utf-8"))
-        except Exception:
-            spec_data = None
 
     freshness = check_freshness(spec_data, dataset_path, max_age_days)
     if not freshness["ok"]:

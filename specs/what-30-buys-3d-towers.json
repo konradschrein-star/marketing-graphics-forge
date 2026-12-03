@@ -1,50 +1,51 @@
 {
   "mode": "towers",
-  "title": "How Many AI Video Clips $30 Buys You",
-  "subtitle": "Real 3D scale — no log axis tricks. Every tower is exact published pricing.",
-  "calloutPill": "87× taller than Runway Pro",
-  "date": "Verified December 2026",
-  "footnote": "8–10s clips per ~$30–$35 monthly spend. Avatarity Starter ($30/mo) includes 2,000 Veo 3.1 Lite clips + 5,000 images with free retries.",
+  "title": "AI Video Clips for $30",
+  "subtitle": "",
+  "calloutPill": "",
+  "date": "",
+  "footnote": "",
   "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-01T12:00:00Z",
+    "datasetFile": "data/ai-video-pricing-dec-2026.json",
+    "notes": "8-10s clips per ~$30-$35/mo spend. Avatarity Starter ($30/mo = 2,000 Veo 3.1 Lite clips + 5,000 images, failed renders free); Kling Pro (~$35/mo = ~100 clips); Vertex AI Veo 3.1 Lite ($0.05/s = 75 clips); Luma Plus ($30/mo = ~33 clips); Runway Pro ($35/mo = ~23 clips).",
+    "sourceUrls": [
+      "https://avatarity.dev",
+      "https://runwayml.com/pricing",
+      "https://lumalabs.ai/pricing",
+      "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+    ]
+  },
   "items": [
     {
-      "name": "Runway Pro",
-      "planNote": "$35/mo · Gen-4.5",
+      "name": "Runway",
       "value": 23,
       "valueLabel": "23",
-      "subTag": "0.4 videos",
       "featured": false
     },
     {
-      "name": "Luma Plus",
-      "planNote": "$30/mo · Ray 3.2",
+      "name": "Luma",
       "value": 33,
       "valueLabel": "33",
-      "subTag": "0.5 videos",
       "featured": false
     },
     {
-      "name": "Vertex AI",
-      "planNote": "$30 · Veo Lite",
+      "name": "Vertex",
       "value": 75,
       "valueLabel": "75",
-      "subTag": "1.2 videos",
       "featured": false
     },
     {
-      "name": "Kling Pro",
-      "planNote": "~$35/mo · 3k cr",
+      "name": "Kling",
       "value": 100,
       "valueLabel": "100",
-      "subTag": "1.7 videos",
       "featured": false
     },
     {
       "name": "Avatarity",
-      "planNote": "$30/mo · Veo Lite",
       "value": 2000,
       "valueLabel": "2,000",
-      "subTag": "33 full videos + 5K imgs",
       "featured": true
     }
   ],
@@ -52,27 +53,27 @@
     "counterSuffix": "",
     "chapters": [
       {
-        "badge": "01 · $35 / MONTH",
+        "badge": "01 · $35 / MO",
         "tone": "red",
         "ruleColor": "#DC2626",
-        "headline": "Half a video.<br />Then you're dry.",
-        "bodyHtml": "<strong>Runway Pro</strong> gives you 23 clips — runs out before you even finish one YouTube video.",
+        "headline": "Half a video.",
+        "bodyHtml": "<strong>Runway</strong> stops at 23 clips.",
         "towerIndices": [0]
       },
       {
-        "badge": "02 · $30 / MONTH",
+        "badge": "02 · $30 / MO",
         "tone": "grey",
         "ruleColor": "#71717A",
-        "headline": "Still under<br />one video.",
-        "bodyHtml": "<strong>Luma Plus</strong> gives you 33 clips at 720p — and 1080p drains your credits 4× faster.",
+        "headline": "Still tiny.",
+        "bodyHtml": "<strong>Luma</strong> stops at 33 clips.",
         "towerIndices": [1]
       },
       {
         "badge": "03 · BEST OTHERS",
         "tone": "amber",
         "ruleColor": "#CA8A04",
-        "headline": "One video.<br />Maybe two.",
-        "bodyHtml": "<strong>Vertex AI</strong> (75 clips) and <strong>Kling Pro</strong> (100 clips) top out under two videos a month.",
+        "headline": "Under 2 videos.",
+        "bodyHtml": "<strong>Vertex</strong> &amp; <strong>Kling</strong> cap out at 100 clips.",
         "towerIndices": [2, 3]
       },
       {
@@ -80,14 +81,14 @@
         "tone": "brand",
         "ruleColor": "#4F6782",
         "headline": "Not even<br />close.",
-        "bodyHtml": "<strong>Avatarity Starter</strong> gives you <strong>2,000 clips</strong> + 5,000 images — 33 full videos a month.",
+        "bodyHtml": "<strong>Avatarity</strong> gives you <strong>2,000 clips</strong>.",
         "towerIndices": [4],
         "isHero": true
       }
     ],
     "endCard": {
-      "headlineHtml": "Stop paying 20× more for clips.<br /><span>Avatarity.dev</span>",
-      "subline": "Veo 3.1 Lite + Nano Banana · $30/mo · Failed renders free"
+      "headlineHtml": "Same $30. 20× more video.<br /><span>Avatarity.dev</span>",
+      "subline": "2,000 clips + 5,000 images · $30/mo"
     }
   }
 }

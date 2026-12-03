@@ -1,58 +1,59 @@
 {
   "mode": "tier",
-  "title": "Faceless YouTube Niches — Real Tier List",
-  "subtitle": "Ranked by ad payouts, long-term channel safety, and how easy it is to keep getting paid.",
-  "date": "December 2026",
-  "subNote": "50-niche creator study",
-  "footnote": "Based on real RPM payout bands and YouTube channel safety patterns · Ranked for brand-safe faceless creators",
+  "title": "Faceless YouTube Niches",
+  "subtitle": "",
+  "date": "",
+  "subNote": "",
+  "footnote": "",
+  "hideChips": true,
   "watermark": "AVATARITY.DEV",
   "tiers": [
     {
       "letter": "S",
-      "label": "Print Money Safely",
+      "label": "Print Money",
       "bg": "#EEF2F6",
       "color": "#22303F",
       "items": [
-        { "name": "Personal Finance", "badge": "PF", "verdict": "$7–$9 RPM · Ultra safe", "featured": true },
-        { "name": "Real Estate", "badge": "RE", "verdict": "$6–$8 RPM · Advertiser heaven", "featured": true },
-        { "name": "Gardening", "badge": "GD", "verdict": "$6+ RPM · Zero strikes", "featured": true },
-        { "name": "History Docs", "badge": "HS", "verdict": "$5–$7 RPM · Evergreen views", "featured": true }
+        { "name": "Personal Finance", "featured": true },
+        { "name": "Real Estate", "featured": true },
+        { "name": "Gardening", "featured": true },
+        { "name": "History Docs", "featured": true }
       ]
     },
     {
       "letter": "A",
-      "label": "High Pay, Solid Odds",
+      "label": "Solid",
       "bg": "#ECFDF5",
       "color": "#065F46",
       "items": [
-        { "name": "Space & Science", "badge": "SP", "verdict": "$5–$7 RPM · Clean sponsors" },
-        { "name": "Travel Docs", "badge": "TR", "verdict": "$5–$6 RPM · High watch time" },
-        { "name": "True Crime", "badge": "TC", "verdict": "$6–$8 RPM · Watch tone rules" },
-        { "name": "Prepping", "badge": "PR", "verdict": "$6–$7 RPM · Loyal buyers" }
+        { "name": "Space & Science" },
+        { "name": "Travel Docs" },
+        { "name": "True Crime" },
+        { "name": "Prepping" }
       ]
     },
     {
       "letter": "B",
-      "label": "Heavy Grind, Low Pay",
+      "label": "Grind",
       "bg": "#F4F4F5",
       "color": "#3F3F46",
       "items": [
-        { "name": "Movie Recaps", "badge": "MR", "verdict": "$2–$3 RPM · Copyright risk" },
-        { "name": "Gaming Lore", "badge": "GM", "verdict": "$2–$3 RPM · Huge views needed" },
-        { "name": "Sports Edits", "badge": "SB", "verdict": "$2–$4 RPM · Clip headaches" },
-        { "name": "Kids Content", "badge": "KD", "verdict": "$1–$2 RPM · Brutal ad rates" }
+        { "name": "Movie Recaps" },
+        { "name": "Gaming Lore" },
+        { "name": "Sports Edits" },
+        { "name": "Kids Content" }
       ]
     },
     {
       "letter": "RIP",
-      "label": "Channel Killers",
+      "label": "Banned",
       "bg": "#FEF2F2",
       "color": "#991B1B",
       "items": [
-        { "name": "Reddit Stories", "badge": "RD", "chipBg": "#991B1B", "verdict": "Flagged fast as reused slop" },
-        { "name": "AI Life Stories", "badge": "AI", "chipBg": "#991B1B", "verdict": "Mass demonetization wave" },
-        { "name": "Police Bodycam", "badge": "PB", "chipBg": "#991B1B", "verdict": "Limited ads & sudden bans" },
-        { "name": "Rap News Drama", "badge": "RN", "chipBg": "#991B1B", "verdict": "Fast viral pop, dead channel" }
+        { "name": "Reddit Stories" },
+        { "name": "AI Life Stories" },
+        { "name": "Police Bodycam" },
+        { "name": "Rap Drama" }
       ]
     }
   ]

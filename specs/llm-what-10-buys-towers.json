@@ -1,93 +1,89 @@
 {
   "mode": "towers",
-  "title": "What $10 Actually Buys You in AI Models",
-  "subtitle": "Same $10 API credit. Counted in full 300-page books written from live OpenRouter rates.",
-  "calloutPill": "Up to 200× price gap",
-  "date": "December 2026",
-  "footnote": "Live OpenRouter output token prices (Dec 1, 2026) · 1 book = 100,000 output tokens (~75,000 words)",
+  "title": "Books Written for $10",
+  "subtitle": "",
+  "calloutPill": "",
+  "date": "",
+  "footnote": "",
   "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-01T12:00:00Z",
+    "datasetFile": "data/llm-verified-dec-2026.json",
+    "notes": "Live OpenRouter output token prices. 1 book = 100,000 output tokens (~300 pages).",
+    "sourceUrls": ["https://openrouter.ai/api/v1/models"]
+  },
   "items": [
     {
-      "name": "Claude Fable 5.2",
-      "planNote": "$40 / 1M out",
+      "name": "Claude Fable",
       "value": 2.5,
-      "valueLabel": "2.5 books",
-      "subTag": "Flagship price",
+      "valueLabel": "2.5",
       "featured": false
     },
     {
-      "name": "Claude Opus 5.5",
-      "planNote": "$20 / 1M out",
+      "name": "Opus 5.5",
       "value": 5,
-      "valueLabel": "5 books",
-      "subTag": "Heavy thinker",
+      "valueLabel": "5",
       "featured": false
     },
     {
-      "name": "Gemini 4 Carbon",
-      "planNote": "$10 / 1M out",
+      "name": "Gemini Carbon",
       "value": 10,
-      "valueLabel": "10 books",
-      "subTag": "Smart & fair",
+      "valueLabel": "10",
       "featured": false
     },
     {
-      "name": "Claude Haiku 5.5",
-      "planNote": "$0.50 / 1M out",
+      "name": "Haiku 5.5",
       "value": 200,
-      "valueLabel": "200 books",
-      "subTag": "Fast & cheap",
+      "valueLabel": "200",
       "featured": false
     },
     {
-      "name": "DeepSeek V4.1 Flash",
-      "planNote": "$0.20 / 1M out",
+      "name": "DeepSeek Flash",
       "value": 500,
-      "valueLabel": "500 books",
-      "subTag": "200× more output",
+      "valueLabel": "500",
       "featured": true
     }
   ],
   "explainer": {
-    "counterSuffix": " books",
+    "counterSuffix": "",
     "chapters": [
       {
-        "badge": "01 · FLAGSHIP TAX",
+        "badge": "01 · FLAGSHIP",
         "tone": "red",
         "ruleColor": "#DC2626",
-        "headline": "2.5 books<br />for $10.",
-        "bodyHtml": "<strong>Claude Fable 5.2</strong> &amp; <strong>GPT-6.2 Astra</strong> cost $40/1M out. Incredible brains, brutal bill.",
+        "headline": "2.5 books.",
+        "bodyHtml": "<strong>Claude Fable</strong> costs $40 per million tokens.",
         "towerIndices": [0]
       },
       {
-        "badge": "02 · MID-TIER SWEET SPOT",
+        "badge": "02 · MID TIER",
         "tone": "grey",
         "ruleColor": "#71717A",
-        "headline": "2× to 4×<br />further.",
-        "bodyHtml": "<strong>Opus 5.5</strong> gets 5 books. <strong>Gemini 4 Carbon</strong> gets <strong>10 books</strong> at near-flagship IQ.",
+        "headline": "4× further.",
+        "bodyHtml": "<strong>Opus</strong> gets 5. <strong>Gemini Carbon</strong> gets 10.",
         "towerIndices": [1, 2]
       },
       {
-        "badge": "03 · FAST WORKHORSE",
+        "badge": "03 · FAST TIER",
         "tone": "amber",
         "ruleColor": "#CA8A04",
-        "headline": "Now watch<br />the jump.",
-        "bodyHtml": "<strong>Claude Haiku 5.5</strong> drops to $0.50/1M — turning $10 into <strong>200 full books</strong>.",
+        "headline": "Huge jump.",
+        "bodyHtml": "<strong>Haiku 5.5</strong> writes <strong>200 books</strong> for $10.",
         "towerIndices": [3]
       },
       {
-        "badge": "04 · 200× CHEAPER",
+        "badge": "04 · 200× GAP",
         "tone": "brand",
         "ruleColor": "#4F6782",
-        "headline": "500 books.<br />Ten bucks.",
-        "bodyHtml": "<strong>DeepSeek V4.1 Flash</strong> costs $0.20/1M. Use big models to think — cheap models to scale.",
+        "headline": "500 books.",
+        "bodyHtml": "<strong>DeepSeek Flash</strong> writes 500 books for $10.",
         "towerIndices": [4],
         "isHero": true
       }
     ],
     "endCard": {
       "headlineHtml": "Stop overpaying for AI.<br /><span>Avatarity.dev</span>",
-      "subline": "Same mindset for AI video · 2,000 clips for $30/mo"
+      "subline": "Same mindset for AI video · $30/mo"
     }
   }
 }

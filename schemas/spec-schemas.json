@@ -39,6 +39,20 @@
             "additionalProperties": true
           }
         },
+        "beats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["title", "bodyHtml"],
+            "properties": {
+              "kicker": { "type": "string" },
+              "title": { "type": "string", "minLength": 1 },
+              "bodyHtml": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": true
+          }
+        },
         "endCard": {
           "type": "object",
           "required": ["headlineHtml"],
@@ -65,6 +79,7 @@
         "date": { "type": "string" },
         "footnote": { "type": "string" },
         "watermark": { "type": "string" },
+        "hideChips": { "type": "boolean" },
         "items": {
           "type": "array",
           "minItems": 2,
@@ -86,7 +101,8 @@
               "humanTranslation": { "type": "string" },
               "humanSub": { "type": "string" },
               "featured": { "type": "boolean" },
-              "useBrandLogo": { "type": "boolean" }
+              "useBrandLogo": { "type": "boolean" },
+              "hideChip": { "type": "boolean" }
             },
             "additionalProperties": true
           }
@@ -105,6 +121,7 @@
         "subNote": { "type": "string" },
         "footnote": { "type": "string" },
         "watermark": { "type": "string" },
+        "hideChips": { "type": "boolean" },
         "tiers": {
           "type": "array",
           "minItems": 2,
@@ -130,16 +147,13 @@
                 "items": {
                   "type": "object",
                   "required": ["name"],
-                  "anyOf": [
-                    { "required": ["verdict"] },
-                    { "required": ["meta"] }
-                  ],
                   "properties": {
                     "name": { "type": "string", "minLength": 1 },
                     "badge": { "type": "string" },
-                    "verdict": { "type": "string", "minLength": 1 },
-                    "meta": { "type": "string", "minLength": 1 },
+                    "verdict": { "type": "string" },
+                    "meta": { "type": "string" },
                     "featured": { "type": "boolean" },
+                    "hideChip": { "type": "boolean" },
                     "chipBg": { "type": "string" }
                   },
                   "additionalProperties": true
@@ -190,7 +204,8 @@
             "units": { "type": "integer", "minimum": 1, "maximum": 120 },
             "columns": { "type": "integer", "minimum": 2, "maximum": 15 },
             "countLabel": { "type": "string", "minLength": 1 },
-            "subLabel": { "type": "string" }
+            "subLabel": { "type": "string" },
+            "numberTiles": { "type": "boolean" }
           },
           "additionalProperties": true
         }
@@ -208,6 +223,7 @@
         "date": { "type": "string" },
         "footnote": { "type": "string" },
         "watermark": { "type": "string" },
+        "hideTicks": { "type": "boolean" },
         "xAxis": {
           "type": "object",
           "required": ["title", "min", "max", "split"],
@@ -268,6 +284,7 @@
         "yMax": { "type": "number", "exclusiveMinimum": 0 },
         "footnote": { "type": "string" },
         "watermark": { "type": "string" },
+        "sparseMonths": { "type": "boolean" },
         "series": {
           "type": "array",
           "minItems": 2,
@@ -278,6 +295,7 @@
             "properties": {
               "name": { "type": "string", "minLength": 1 },
               "note": { "type": "string" },
+              "annualLabel": { "type": "string" },
               "monthlyRate": { "type": "number", "minimum": 0 },
               "color": { "type": "string" },
               "featured": { "type": "boolean" },
@@ -300,6 +318,7 @@
         "date": { "type": "string" },
         "footnote": { "type": "string" },
         "watermark": { "type": "string" },
+        "hideChips": { "type": "boolean" },
         "items": {
           "type": "array",
           "minItems": 2,
