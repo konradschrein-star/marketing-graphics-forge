@@ -1,0 +1,32 @@
+{
+  "name": "editorial-print",
+  "description": "Financial Times / Economist Archival Print — warm cream paper #FAF7F2, espresso ink #1C1917, classic deep navy accent.",
+  "watermark": "AVATARITY RESEARCH",
+  "cssVars": {
+    "--bg": "#FAF7F2",
+    "--panel": "#F3EFE6",
+    "--border": "#E2DACB",
+    "--text": "#1C1917",
+    "--text-secondary": "#6B635B",
+    "--slate-main": "#3A5A78",
+    "--slate-ink": "#1E3A5F",
+    "--slate-darkest": "#14263E",
+    "--slate-pale": "#C4D1DF",
+    "--slate-tint": "#EDF2F7"
+  },
+  "styleOverridesCss": "html, body, #canvas, #stage, #root { background: #FAF7F2 !important; color: #1C1917 !important; } .hero-matrix-box, .bonus-panel, .end-tag, .pt-card, .gap-callout, .card, .row { background: #FFFDF9 !important; border-color: #E2DACB !important; } .hero-card, .row.featured, .card.featured, .end-tag.featured, .pt-card.featured { background: #EDF2F7 !important; border-color: #B4C6D8 !important; } .hero-tile { background: linear-gradient(180deg, #2B4C7E 0%, #1E3A5F 100%) !important; border-color: #14263E !important; } #endcard-layer { background: #FAF7F2 !important; }",
+  "three": {
+    "background": "#FAF7F2",
+    "floor": "#F3EFE6",
+    "grid": "#E2DACB",
+    "pillar": "#D6CEC2",
+    "pillarCap": "#E8E1D5",
+    "pillarFeatured": "#1E3A5F",
+    "pillarFeaturedCap": "#3A5A78",
+    "plinth": "#E2DACB",
+    "plinthFeatured": "#C4D1DF",
+    "hemiSky": "#FFFDF9",
+    "hemiGround": "#E2DACB",
+    "fillLight": "#EDF2F7"
+  }
+}

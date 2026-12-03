@@ -195,11 +195,14 @@
     document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
 
     const WIDTH = 1600, HEIGHT = 1000;
+    const t3 = (window.__FORGE_THEME && window.__FORGE_THEME.three) || {};
+    const hex3 = (key, fallback) => new THREE.Color(t3[key] || fallback).getHex();
+
     const canvas = document.getElementById("webgl");
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
     renderer.setSize(WIDTH, HEIGHT, false);
     renderer.setPixelRatio(window.devicePixelRatio || 2);
-    renderer.setClearColor(0xffffff, 1);
+    renderer.setClearColor(hex3("background", "#FFFFFF"), 1);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -207,7 +210,7 @@
     renderer.toneMappingExposure = 1.04;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xffffff);
+    scene.background = new THREE.Color(hex3("background", "#FFFFFF"));
 
     const aspect = WIDTH / HEIGHT;
     const frustumH = 16.4;
@@ -221,7 +224,7 @@
     camera.updateMatrixWorld();
 
     // Soft studio lighting + clean shadow plane
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xe4e4e7, 1.55));
+    scene.add(new THREE.HemisphereLight(hex3("hemiSky", "#FFFFFF"), hex3("hemiGround", "#E4E4E7"), 1.55));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
     keyLight.position.set(-12, 24, 18);
     keyLight.castShadow = true;
@@ -235,21 +238,21 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xeef2f6, 1.05);
+    const fillLight = new THREE.DirectionalLight(hex3("fillLight", "#EEF2F6"), 1.05);
     fillLight.position.set(16, 14, 18);
     scene.add(fillLight);
 
     // Subtle studio floor platform + grid lines
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(24, 9.5),
-      new THREE.MeshStandardMaterial({ color: 0xfafafa, roughness: 0.92, metalness: 0.0 })
+      new THREE.MeshStandardMaterial({ color: hex3("floor", "#FAFAFA"), roughness: 0.92, metalness: 0.0 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, 0, 0);
     floor.receiveShadow = true;
     scene.add(floor);
 
-    const gridMat = new THREE.LineBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.85 });
+    const gridMat = new THREE.LineBasicMaterial({ color: hex3("grid", "#E4E4E7"), transparent: true, opacity: 0.85 });
     for (let gx = -12; gx <= 12; gx += 2) {
       scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(gx, 0.01, -4.75), new THREE.Vector3(gx, 0.01, 4.75)]), gridMat));
     }
@@ -314,7 +317,7 @@
       const plinth = new THREE.Mesh(
         new THREE.BoxGeometry(w + 0.24, 0.03, d + 0.24),
         new THREE.MeshStandardMaterial({
-          color: isFeat ? 0xc3d0de : 0xe4e4e7,
+          color: isFeat ? hex3("plinthFeatured", "#C3D0DE") : hex3("plinth", "#E4E4E7"),
           roughness: 0.85,
           metalness: 0.0,
         })
@@ -324,7 +327,9 @@
       scene.add(plinth);
 
       // Chamfered architectural 3D monolith
-      const colorHex = item.color ? new THREE.Color(item.color).getHex() : (isFeat ? 0x4f6782 : 0xd4d4d8);
+      const colorHex = item.color
+        ? new THREE.Color(item.color).getHex()
+        : (isFeat ? hex3("pillarFeatured", "#4F6782") : hex3("pillar", "#D4D4D8"));
       const mat = new THREE.MeshStandardMaterial({
         color: colorHex,
         roughness: isFeat ? 0.34 : 0.48,
@@ -338,7 +343,7 @@
 
       // Subtle brushed architectural top inlay cap
       const capMat = new THREE.MeshStandardMaterial({
-        color: isFeat ? 0x7a94b0 : 0xededf0,
+        color: isFeat ? hex3("pillarFeaturedCap", "#7A94B0") : hex3("pillarCap", "#EDEDF0"),
         roughness: 0.28,
         metalness: isFeat ? 0.12 : 0.04,
       });

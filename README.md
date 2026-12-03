@@ -1,101 +1,84 @@
-# Marketing Graphics Forge
+# Marketing Graphics Forge (v3.0 — Autonomous Swarm Edition)
 
 [![License: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/License-Apache--2.0%20%2B%20CC%20BY%204.0-4F6782.svg)](LICENSE)
 [![Sponsor / Donate](https://img.shields.io/badge/Donate-Buy%20Me%20GPU%20Credits-22303F.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/konradschrein-star)
 [![Built by Avatarity](https://img.shields.io/badge/Built%20by-Avatarity.dev-EEF2F6.svg?labelColor=22303F)](https://avatarity.dev)
 [![TubeAPI.io](https://img.shields.io/badge/Also-TubeAPI.io-F4F4F5.svg?labelColor=4F6782)](https://tubeapi.io)
 
-> **Wait — why do clean charts go mega-viral on X for literally no reason?**
-> Because people love arguing about clear numbers in the replies. So we weaponized it: live API data collection (OpenRouter, pricing rate cards), an automated **Normie Jargon Linter** (so nothing reads like a PhD thesis), **9 zero-overlap 2K/4K visualization engines**, and **100% data-driven live Three.js animated editorial explainers** where Frame 0 is the complete static chart so people click it and get hit with a real 3D breakdown instead of a pixelated PNG zoom.
+> **Built for autonomous agent swarms — not fragile Figma babysitting.**
+> Pulls live API pricing & detects breaking price changes (`watch_prices.py`), validates specs against strict JSON Schemas with self-healing `fix_hints[]`, strips nerdy scientific jargon, renders **9 static 2K/4K engines** + **4 live animated explainers (`16:9` X & `9:16` Shorts/Reels/TikTok)** across **5 composable brand Theme Packs**, enforces hard DOM & pixel/audio/freshness/VLM QC (`qc.py`), and exposes everything through a **zero-dependency stdio MCP server** (`mcp_server/server.py`).
 
-Built by Konrad ([Avatarity.dev](https://avatarity.dev) · [TubeAPI.io](https://tubeapi.io)) — and packaged as a drop-in AI agent skill (`SKILL.md`) so your coding agent can stop generating hideous Canva-tier charts with overlapping text and hallucinated numbers.
+Built by Konrad ([Avatarity.dev](https://avatarity.dev) · [TubeAPI.io](https://tubeapi.io)) — packaged as both a drop-in AI agent skill (`SKILL.md`) and a standalone MCP server.
 
 ---
 
 ## Support / Donate
 
-If this repo just saved you 4 hours in Figma or got your thread 200K impressions, feel free to throw a couple bucks at my GPU bill:
+If this repo just saved you 4 hours in Figma or powered your autonomous growth swarm:
 
-- **[Donate via GitHub Sponsors](https://github.com/sponsors/konradschrein-star)** *(yes, this funds actual coffee & Veo renders, not a Lamborghini)*
-- Or even better, go try **[Avatarity.dev](https://avatarity.dev)** (flat-rate Veo 3.1 + Nano Banana API from $30/mo) or **[TubeAPI.io](https://tubeapi.io)** — that's literally the best tip you can leave.
+- **[Donate via GitHub Sponsors](https://github.com/sponsors/konradschrein-star)** *(funds real coffee & Veo renders, not a Lamborghini)*
+- Or try **[Avatarity.dev](https://avatarity.dev)** (flat-rate Veo 3.1 + Nano Banana API from $30/mo) or **[TubeAPI.io](https://tubeapi.io)**.
 
 ---
 
 ## Attribution Required (Read Before Yoinking)
 
-This repo is licensed under **Apache 2.0** (code) + **CC BY 4.0** (visual templates & frameworks) — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Licensed under **Apache 2.0** (code) + **CC BY 4.0** (visual templates & frameworks) — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
-**Translation in plain English:**
-- Fork it, remix it, rank YouTube gurus, rank LLMs, rank SaaS tools, print money with it — totally fine.
-- **You MUST credit me (`Konrad / TubeAPI.io / Avatarity.dev`)** when you use or redistribute it. Don't strip attribution and pretend you hand-coded a Three.js isometric collision solver in 10 minutes. I *will* notice.
+- Fork it, wire it into your agent swarm, rank LLMs, rank SaaS pricing, print impressions — totally fine.
+- **You MUST credit `Konrad / TubeAPI.io / Avatarity.dev`** when using or redistributing it.
 
 ---
 
-## What's Inside (10 Engines, Zero Scientific Slop)
+## Architecture: 4 Autonomous Swarm Pillars
 
-| Engine | Template | Output | Best For |
-| --- | --- | --- | --- |
-| **1. Unit Counting Matrix (`matrix`)** | [`templates/unit-matrix.html`](templates/unit-matrix.html) | 2K PNG (`overlaps=0`) | Physical counting grid where 1 square = 1 full video (e.g. `0.4` vs `1.7` vs **33 Slate Blue squares** + 5,000-dot stipple). |
-| **2. 2×2 Editorial Quadrant (`quadrant`)** | [`templates/quadrant-2x2.html`](templates/quadrant-2x2.html) | 2K PNG (`overlaps=0`) | Architectural 4-zone matrix with witty corner stamps + log-scale X + deterministic zero-overlap repulsion solver. |
-| **3. 12-Month Cost Snowball (`snowball`)** | [`templates/snowball-curve.html`](templates/snowball-curve.html) | 2K PNG (`overlaps=0`) | Smooth 12-month bill divergence showing daily-poster bills skyrocketing vs. flat pricing + shaded "Money You Keep" gap. |
-| **4. What $X Buys You (`budget`)** | [`templates/what-budget-buys.html`](templates/what-budget-buys.html) | 2K PNG (`overlaps=0`) | Proportional horizontal scale with plain-English translations (`"500 books"`, `"33 full videos"`). Zero log-axis confusion. |
-| **5. Editorial Tier Board (`tier`)** | [`templates/tier-board.html`](templates/tier-board.html) | 2K PNG (`overlaps=0`) | Clean `S / A / B / RIP` ranking board with spicy 4-word verdicts. Built to farm replies without neon TierMaker slop. |
-| **6. Beveled 3D Towers (`towers`)** | [`templates/3d-towers.html`](templates/3d-towers.html) | True 4K PNG (`3840 × 2400`) | Chamfered `ExtrudeGeometry` Three.js pillars on a white studio floor with recessed plinths, specular rim light & shadows. |
-| **7. Use-Case Cost Receipts (`receipt`)** | [`templates/use-case-receipt.html`](templates/use-case-receipt.html) | 2K PNG (`overlaps=0`) | Plain-English "what you actually build for $0.54" cards with real outputs. |
-| **8. 2D Editorial Benchmark (`2d`)** | [`templates/editorial-2d-benchmark.html`](templates/editorial-2d-benchmark.html) | 2K / 4K PNG (`overlaps=0`) | Log-scale cost efficiency vs. objective verifiable Y-axis tier bands for 10+ competitors. |
-| **9. True Isometric 3D XYZ Cube (`3d`)** | [`templates/isometric-3d-cube.html`](templates/isometric-3d-cube.html) | True 4K PNG (`3840 × 2400`) | Upgrading viral 2D charts with a continuous 3rd axis (Green ↑ Safe → Red ↓ Risky) + automatic zero-overlap label solver. |
-| **10. Live Three.js 3D Explainers (`build_explainer.py`)** | [`templates/explainer-3d-towers.html`](templates/explainer-3d-towers.html) & [`templates/explainer-3d-cube.html`](templates/explainer-3d-cube.html) | 1080p MP4 via HyperFrames | **100% data-driven from JSON!** Frame 0 = full 3D chart (click bait). On play, pillars/nodes retract and rebuild chapter-by-chapter in **live WebGL** with rolling counters, dynamic shadows, calm big-black editorial commentary, tactile marimba/glide SFX & pure-white end card. |
+### Pillar 1 — Stability & Self-Healing Validation
+- **[`schemas/spec-schemas.json`](schemas/spec-schemas.json)** + **[`scripts/validate_spec.py`](scripts/validate_spec.py)** — Strict Draft-07 JSON Schema validation for every mode + literal `undefined`/`NaN` trap detection + structured `fix_hints[]` so agents self-heal in 1 turn.
+- **DOM Runtime Guards inside [`scripts/forge.py`](scripts/forge.py)** — Automatically checks rendered DOM before screenshotting for overlaps, card-over-dot covers, visible `undefined`/`NaN`/`[object Object]`, text clipping, and out-of-bounds elements.
+- **Offline Local Asset Bundling ([`scripts/sync_local_assets.py`](scripts/sync_local_assets.py))** — Serves local WOFF2 fonts & Three.js from `vendor/` so headless Chrome renders in ~3.5s/chart with zero CDN flakiness.
 
-### Supporting Tools
-- **`SKILL.md`** — Drop-in AI agent skill with strict fact-checking & normie copy gates.
-- **`scripts/collect_data.py`** — Live data collection & translation CLI: pulls real LLM pricing straight from OpenRouter (`collect-llms`), fetches public pricing/JSON with provenance timestamps (`fetch`), derives normie metrics (`derive`), and **lints specs for overly scientific / corporate jargon** (`lint --strict`).
-- **`scripts/forge.py`** — Single CLI that serves templates locally, drives headless Chrome via Playwright, fails loudly if `overlaps > 0`, and exports crisp 2K/4K PNGs across all 9 static engines.
-- **`scripts/build_explainer.py`** — One-command HyperFrames builder that scaffolds either `towers` or `cube` live Three.js explainers from any JSON spec, copies `three.module.js` + `three.core.js`, synthesizes tactile 48kHz SFX, checks, and renders delivery MP4s.
-- **`scripts/make_editorial_sfx.py`** — Synthesizes clean, tactile 48kHz stereo editorial SFX (warm marimba pops, airy camera glides, cascades, soft chord resolve — zero obnoxious EDM).
-- **`data/` & `specs/`** — Live-verified December 2026 OpenRouter LLM pricing, AI Video pricing, and ready-to-render specs.
+### Pillar 2 — Zero-Human Autonomous QC Gate
+- **[`scripts/qc.py`](scripts/qc.py)** — Runs hard automated checks on both PNGs (`qc.py image`) and MP4s (`qc.py video`):
+  - High-DPI resolution, blank/flat-frame luminance variance, outer-edge bleed ratio.
+  - `ffprobe` codec/fps/duration check + `ffmpeg volumedetect` silence & digital clipping check + 5-keyframe audit.
+  - Spec schema + normie-jargon + dataset freshness (`--max-age-days`) verification.
+  - Optional multimodal VLM visual critic (`--vision-qc` via `google-genai`).
+
+### Pillar 3 — Multi-Brand Styles, `9:16` Vertical Shorts & 13 Visualization Engines
+- **5 Composable Brand Theme Packs ([`themes/`](themes/))** — `--theme avatarity-light | avatarity-dark | tubeapi | editorial-print | swiss-mono` (styles CSS variables, logo SVG, watermark, AND Three.js WebGL lighting/floor/monolith materials!).
+- **9 Static Engines (`forge.py`)**: `matrix`, `quadrant`, `snowball`, `budget`, `tier`, `towers` (4K beveled 3D), `receipt`, `2d`, `3d` (4K isometric XYZ cube).
+- **4 Live Animated Explainers (`build_explainer.py`)** supporting BOTH **`16:9` (`1920×1080`)** AND **`9:16` (`1080×1920` Shorts/Reels/TikTok)** + `--theme`:
+  - `towers` ([`templates/explainer-3d-towers.html`](templates/explainer-3d-towers.html)) — Live Three.js beveled tower extrusion + rolling counters + dynamic pullback.
+  - `snowball` ([`templates/explainer-snowball.html`](templates/explainer-snowball.html)) — Live month-by-month bill divergence + unfolding shaded savings gap.
+  - `quadrant` ([`templates/explainer-quadrant.html`](templates/explainer-quadrant.html)) — Zone-by-zone zero-overlap quadrant drops.
+  - `cube` ([`templates/explainer-3d-cube.html`](templates/explainer-3d-cube.html)) — Live Three.js 50-node XYZ risk cube breakdown.
+
+### Pillar 4 — Swarm Campaign Orchestrator, Price-Diff Watcher & MCP Server
+- **[`scripts/watch_prices.py`](scripts/watch_prices.py)** — Compares live OpenRouter API pricing against baseline snapshots and fires alerts on breaking price drops or new flagship launches.
+- **[`scripts/run_campaign.py`](scripts/run_campaign.py)** — Executes a single `campaign.json` brief ([example](campaigns/avatarity-swarm-example.json)) end-to-end → collects live data → validates & lints → renders static + animated assets → runs strict QC → outputs verified `manifest.json` + `aiosDistributionItems[]` ready for AI OS `distribution_batch`.
+- **[`mcp_server/server.py`](mcp_server/server.py)** — Zero-dependency stdio JSON-RPC 2.0 MCP server exposing 8 native tools (`list_engines_and_themes`, `collect_live_llms`, `watch_price_diffs`, `validate_and_lint_spec`, `render_graphic`, `render_explainer`, `qc_asset`, `run_campaign`). Drop [`mcp_server/mcp-config.example.json`](mcp_server/mcp-config.example.json) straight into Claude Code, Antigravity, Cursor, or AI OS.
 
 ---
 
 ## Quickstart
 
-### 1. Prerequisites
 ```bash
 pip install -r requirements.txt
-npm install          # installs Three.js for 3D charts & explainers
+npm install
+python scripts/sync_local_assets.py   # optional: bundle local offline WOFF2 fonts
+
+# 1. Watch live OpenRouter price changes & validate specs
+python scripts/watch_prices.py
+python scripts/validate_spec.py --spec specs/ --strict
+
+# 2. Render static graphics in any brand theme
+python scripts/forge.py towers   --spec specs/what-30-buys-3d-towers.json     --out out/towers-dark.png --scale 2.4 --theme avatarity-dark
+python scripts/forge.py quadrant --spec specs/llm-hype-vs-value-quadrant.json --out out/quadrant.png    --scale 2   --theme editorial-print
+
+# 3. Render 16:9 X or 9:16 Vertical Shorts live explainers
+python scripts/build_explainer.py --engine towers   --aspect 9:16 --theme avatarity-dark --spec specs/what-30-buys-3d-towers.json --project-dir out/shorts   --render --out-mp4 out/shorts.mp4
+python scripts/build_explainer.py --engine snowball --aspect 16:9                        --spec specs/12-month-bill-snowball.json --project-dir out/snowball --render --out-mp4 out/snowball.mp4
+
+# 4. Run full autonomous swarm campaign + QC gate
+python scripts/run_campaign.py --brief campaigns/avatarity-swarm-example.json --out-dir out/campaign --strict
 ```
-*(You also need Google Chrome installed locally, or run `playwright install chromium`.)*
-
-### 2. Pull Live OpenRouter LLM Pricing & Lint Specs
-```bash
-python scripts/collect_data.py collect-llms --out data/openrouter-models-live.json --budget 10
-python scripts/collect_data.py lint --specs specs/ --strict
-```
-
-### 3. Render Any Static 2K / 4K Graphic
-```bash
-python scripts/forge.py matrix   --spec specs/30-dollars-video-matrix.json    --out out/matrix.png   --scale 2
-python scripts/forge.py snowball --spec specs/12-month-bill-snowball.json     --out out/snowball.png --scale 2
-python scripts/forge.py quadrant --spec specs/llm-hype-vs-value-quadrant.json --out out/quadrant.png --scale 2
-python scripts/forge.py towers   --spec specs/what-30-buys-3d-towers.json     --out out/towers.png   --scale 2.4
-python scripts/forge.py 3d       --spec specs/faceless-niches-3d.json         --out out/cube-4k.png  --scale 2.4
-```
-
-### 4. Build & Render a Live Three.js Animated Explainer MP4 from a Single JSON Spec
-```bash
-python scripts/build_explainer.py \
-  --engine towers \
-  --spec specs/what-30-buys-3d-towers.json \
-  --project-dir out/explainer-towers \
-  --check --render --out-mp4 out/explainer-towers.mp4
-```
-
----
-
-## Install as an AI Agent Skill
-
-```bash
-# Antigravity / Gemini CLI
-ln -s /path/to/marketing-graphics-forge ~/.gemini/skills/marketing-graphics-forge
-```
-
-Now your agent pulls real live pricing before drawing, lints out nerdy corporate slop, enforces `overlaps=0`, and renders live Three.js 3D explainers without zooming a blurry PNG like a caveman.

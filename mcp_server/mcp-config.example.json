@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "marketing-graphics-forge": {
+      "command": "python",
+      "args": ["/path/to/marketing-graphics-forge/mcp_server/server.py"]
+    }
+  }
+}

@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>12-Month Cost Snowball — Live Animated Editorial Explainer</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --slate-main: #7A94B0;
+        --slate-ink: #4F6782;
+        --slate-darkest: #22303F;
+        --slate-pale: #C3D0DE;
+        --slate-tint: #EEF2F6;
+
+        --bg: #FFFFFF;
+        --panel: #F8F8F9;
+        --border: #E4E4E7;
+        --text: #0A0A0B;
+        --text-secondary: #52525B;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        color: var(--text);
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        padding: 44px 66px 34px 66px;
+      }
+
+      .corner-ref {
+        position: absolute;
+        top: 8px;
+        right: 14px;
+        z-index: 60;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: #6C6C72;
+        opacity: 0.14;
+        pointer-events: none;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+        margin-bottom: 18px;
+      }
+      .title-row { display: flex; align-items: center; gap: 15px; }
+      .logo-box {
+        width: 44px; height: 44px; border-radius: 11px; background: var(--slate-darkest);
+        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .title { font-size: 44px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; color: var(--text); }
+      .subtitle { margin-top: 8px; font-size: 19px; font-weight: 500; color: var(--text-secondary); }
+      .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+      .pill {
+        padding: 9px 18px; border-radius: 10px; background: var(--slate-tint);
+        border: 1.5px solid var(--slate-pale); color: var(--slate-darkest);
+        font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700;
+      }
+      .date-note { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+
+      #stage-wrap {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+      }
+      #chart-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #labels-layer { position: absolute; inset: 0; pointer-events: none; }
+
+      .end-tag {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        border-radius: 11px;
+        background: var(--bg);
+        border: 1.5px solid #D4D4D8;
+        width: 316px;
+        box-shadow: 0 4px 14px rgba(10, 10, 11, 0.06);
+      }
+      .end-tag.featured {
+        background: var(--slate-tint);
+        border-color: var(--slate-ink);
+        border-width: 2px;
+      }
+      .end-name { font-size: 16.5px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+      .end-note { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; }
+      .end-val {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .end-tag.featured .end-name, .end-tag.featured .end-val { color: var(--slate-darkest); }
+      .end-tag.featured .end-note { color: var(--slate-ink); }
+
+      .gap-callout {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        background: rgba(255, 255, 255, 0.96);
+        border: 2px solid var(--slate-pale);
+        border-radius: 16px;
+        padding: 18px 26px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(34, 48, 63, 0.11);
+      }
+      .gap-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--slate-ink);
+      }
+      .gap-big {
+        margin-top: 4px;
+        font-size: 46px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        color: var(--slate-darkest);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.02;
+      }
+      .gap-sub { margin-top: 4px; font-size: 14.5px; font-weight: 600; color: var(--text-secondary); }
+
+      /* Floating editorial chapter banner (top-left of open plot space!) */
+      #beat-banner {
+        position: absolute;
+        left: 118px;
+        top: 34px;
+        width: 560px;
+        z-index: 25;
+        pointer-events: none;
+        perspective: 1000px;
+      }
+      .beat-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        opacity: 0;
+        padding: 20px 26px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1.5px solid var(--border);
+        box-shadow: 0 10px 30px rgba(10, 10, 11, 0.08);
+      }
+      .beat-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--slate-ink);
+        margin-bottom: 6px;
+      }
+      .beat-title {
+        font-size: 38px;
+        font-weight: 900;
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+        color: var(--text);
+      }
+      .beat-body {
+        margin-top: 8px;
+        font-size: 19px;
+        font-weight: 500;
+        line-height: 1.32;
+        color: var(--text-secondary);
+      }
+      .beat-body strong { color: var(--text); font-weight: 800; }
+
+      .footer {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .footnote { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+      .watermark {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700;
+        color: var(--slate-darkest); letter-spacing: 0.04em;
+      }
+
+      #endcard-layer {
+        position: absolute;
+        inset: 0;
+        background: var(--bg);
+        z-index: 45;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 72px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #end-mark {
+        width: 72px; height: 72px; border-radius: 18px; background: var(--slate-darkest);
+        display: flex; align-items: center; justify-content: center; margin-bottom: 34px;
+      }
+      #end-headline { font-size: 78px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.07; color: var(--text); max-width: 1400px; }
+      #end-headline span { color: var(--slate-ink); }
+      #end-sub { margin-top: 24px; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 600; color: var(--text-secondary); }
+
+      /* 9:16 Portrait Mode */
+      html[data-resolution="portrait"] #root { padding: 120px 46px 175px 46px; }
+      html[data-resolution="portrait"] .header { flex-direction: column; gap: 14px; }
+      html[data-resolution="portrait"] .title { font-size: 46px; }
+      html[data-resolution="portrait"] .header-right { flex-direction: row; align-items: center; gap: 14px; }
+      html[data-resolution="portrait"] #beat-banner { left: 20px; right: 20px; top: 16px; max-width: none; }
+      html[data-resolution="portrait"] .end-tag { width: 256px; padding: 8px 12px; }
+      html[data-resolution="portrait"] .end-name { font-size: 14px; }
+      html[data-resolution="portrait"] .end-val { font-size: 16px; }
+      html[data-resolution="portrait"] #end-headline { font-size: 64px; }
+      html[data-resolution="portrait"] #end-sub { font-size: 23px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.0" data-width="1920" data-height="1080">
+      <span class="corner-ref" data-layout-ignore="true" aria-hidden="true">TubeAPI.io</span>
+
+      <div class="header" data-layout-ignore="true">
+        <div>
+          <div class="title-row">
+            <span class="logo-box">
+              <svg width="24" height="24" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+                <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+                <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+                <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+                <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+              </svg>
+            </span>
+            <div class="title" id="title"></div>
+          </div>
+          <div class="subtitle" id="subtitle"></div>
+        </div>
+        <div class="header-right">
+          <div class="pill" id="pill"></div>
+          <div class="date-note" id="date-note"></div>
+        </div>
+      </div>
+
+      <div id="stage-wrap" data-layout-ignore="true">
+        <svg id="chart-svg"></svg>
+        <div id="labels-layer"></div>
+        <div id="beat-banner"></div>
+      </div>
+
+      <div class="footer" data-layout-ignore="true">
+        <div class="footnote" id="footnote"></div>
+        <div class="watermark">
+          <svg width="15" height="15" viewBox="0 0 512 512" fill="#4F6782" aria-hidden="true">
+            <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+            <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+            <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+            <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+          </svg>
+          <span id="watermark-text">AVATARITY.DEV</span>
+        </div>
+      </div>
+
+      <div id="endcard-layer" data-layout-ignore="true">
+        <div id="end-mark">
+          <svg width="42" height="42" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+            <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+            <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+            <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+            <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+          </svg>
+        </div>
+        <div id="end-headline"></div>
+        <div id="end-sub"></div>
+      </div>
+
+      <audio id="sfx_reset" class="clip" src="assets/sfx/reset_cascade.wav" data-start="0.55" data-duration="0.90" data-volume="0.50" data-track-index="10"></audio>
+      <audio id="sfx_b1" class="clip" src="assets/sfx/winner_pops.wav" data-start="1.45" data-duration="1.10" data-volume="0.56" data-track-index="11"></audio>
+      <audio id="sfx_b2" class="clip" src="assets/sfx/cluster_pops.wav" data-start="6.10" data-duration="1.10" data-volume="0.58" data-track-index="12"></audio>
+      <audio id="sfx_b3" class="clip" src="assets/sfx/trap_pops.wav" data-start="11.00" data-duration="1.10" data-volume="0.62" data-track-index="12"></audio>
+      <audio id="sfx_fin" class="clip" src="assets/sfx/build_cascade.wav" data-start="16.50" data-duration="1.20" data-volume="0.54" data-track-index="12"></audio>
+      <audio id="sfx_resolve" class="clip" src="assets/sfx/resolve.wav" data-start="19.20" data-duration="2.55" data-volume="0.65" data-track-index="13"></audio>
+    </div>
+
+    <script type="module">
+      const rootEl = document.getElementById("root");
+      const DURATION = Number(rootEl.dataset.duration || 22.0);
+      const IS_PORTRAIT = Number(rootEl.dataset.height || 1080) > Number(rootEl.dataset.width || 1920);
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const smoothRange = (t, t0, t1, ease = easeOutCubic) => (t <= t0 ? 0 : t >= t1 ? 1 : ease((t - t0) / (t1 - t0)));
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      let renderAtFn = () => {};
+      let lastT = -999;
+
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          const t = tl.time();
+          if (Math.abs(t - lastT) > 1e-5) renderAtFn(t);
+        },
+      });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+      async function loadTheme() {
+        try {
+          const r = await fetch("./assets/data/theme.json");
+          return r.ok ? await r.json() : null;
+        } catch { return null; }
+      }
+
+      async function buildScene() {
+        await document.fonts.ready;
+        const [spec, theme] = await Promise.all([
+          fetch("./assets/data/spec.json").then((r) => r.json()),
+          loadTheme(),
+        ]);
+
+        if (theme?.cssVars) {
+          for (const [k, v] of Object.entries(theme.cssVars)) document.documentElement.style.setProperty(k, v);
+        }
+        if (theme?.styleOverridesCss) {
+          const st = document.createElement("style");
+          st.textContent = theme.styleOverridesCss;
+          document.head.appendChild(st);
+        }
+        if (theme?.logoMarkSvg) {
+          for (const b of document.querySelectorAll(".logo-box, #end-mark")) b.innerHTML = theme.logoMarkSvg;
+        }
+
+        document.getElementById("title").textContent = spec.title || "";
+        document.getElementById("subtitle").textContent = spec.subtitle || "";
+        document.getElementById("pill").textContent = spec.pill || "";
+        document.getElementById("date-note").textContent = spec.date || "";
+        document.getElementById("footnote").textContent = spec.footnote || "";
+        document.getElementById("watermark-text").textContent = theme?.watermark || spec.watermark || "AVATARITY.DEV";
+
+        const exp = spec.explainer || {};
+        const endCard = exp.endCard || {
+          headlineHtml: "Keep $25,000+ in your pocket.<br /><span>Avatarity.dev</span>",
+          subline: "Flat monthly plans from $30/mo · Zero per-second traps",
+        };
+        document.getElementById("end-headline").innerHTML = endCard.headlineHtml;
+        document.getElementById("end-sub").textContent = endCard.subline || "";
+
+        const wrap = document.getElementById("stage-wrap");
+        const W = wrap.clientWidth;
+        const H = wrap.clientHeight;
+        const svg = document.getElementById("chart-svg");
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+        const PAD = IS_PORTRAIT
+          ? { left: 74, right: 280, top: 240, bottom: 60 }
+          : { left: 96, right: 356, top: 32, bottom: 58 };
+        const plotW = W - PAD.left - PAD.right;
+        const plotH = H - PAD.top - PAD.bottom;
+
+        const months = spec.months || ["Mo 1", "Mo 2", "Mo 3", "Mo 4", "Mo 5", "Mo 6", "Mo 7", "Mo 8", "Mo 9", "Mo 10", "Mo 11", "Mo 12"];
+        const series = spec.series || [];
+        const yMax = spec.yMax || Math.max(...series.map((s) => s.monthlyRate * months.length)) * 1.08;
+
+        const mapX = (idx) => PAD.left + (idx / (months.length - 1)) * plotW;
+        const mapY = (val) => PAD.top + (1 - Math.max(0, val / yMax)) * plotH;
+
+        const NS = "http://www.w3.org/2000/svg";
+        const el = (tag, attrs = {}, text = null) => {
+          const n = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+          if (text !== null) n.textContent = text;
+          return n;
+        };
+
+        const defs = el("defs");
+        const grad = el("linearGradient", { id: "gapGrad", x1: "0%", y1: "0%", x2: "0%", y2: "100%" });
+        grad.appendChild(el("stop", { offset: "0%", "stop-color": "#7A94B0", "stop-opacity": "0.20" }));
+        grad.appendChild(el("stop", { offset: "100%", "stop-color": "#7A94B0", "stop-opacity": "0.03" }));
+        defs.appendChild(grad);
+        const clipRect = el("rect", { id: "gap-clip-rect", x: PAD.left, y: PAD.top, width: plotW, height: plotH });
+        const clip = el("clipPath", { id: "gapClip" });
+        clip.appendChild(clipRect);
+        defs.appendChild(clip);
+        svg.appendChild(defs);
+
+        const yTicks = spec.yTicks || [0, Math.round(yMax * 0.25), Math.round(yMax * 0.5), Math.round(yMax * 0.75), Math.round(yMax)];
+        for (const yv of yTicks) {
+          const y = mapY(yv);
+          svg.appendChild(el("line", { x1: PAD.left, y1: y, x2: PAD.left + plotW, y2: y, stroke: yv === 0 ? "#A1A1AA" : "#E4E4E7", "stroke-width": yv === 0 ? 1.5 : 1 }));
+          const fmt = yv === 0 ? "$0" : (yv >= 1000 ? `$${(yv / 1000).toFixed(yv % 1000 === 0 ? 0 : 1)}K` : `$${yv}`);
+          svg.appendChild(el("text", { x: PAD.left - 14, y: y + 5, "text-anchor": "end", fill: "#6C6C72", "font-family": "JetBrains Mono, monospace", "font-size": 14.5, "font-weight": 600 }, fmt));
+        }
+
+        months.forEach((m, idx) => {
+          const x = mapX(idx);
+          if (idx % 2 === 0 || idx === months.length - 1) {
+            svg.appendChild(el("line", { x1: x, y1: PAD.top, x2: x, y2: PAD.top + plotH, stroke: "#F4F4F5", "stroke-width": 1 }));
+            svg.appendChild(el("text", { x, y: PAD.top + plotH + 28, "text-anchor": "middle", fill: "#6C6C72", "font-family": "JetBrains Mono, monospace", "font-size": 14, "font-weight": 600 }, m));
+          }
+        });
+
+        const topS = series.find((s) => s.gapTop) || series[0];
+        const heroS = series.find((s) => s.featured) || series[series.length - 1];
+        let gapPoly = null;
+        if (topS && heroS) {
+          const topPts = months.map((_, i) => `${mapX(i).toFixed(1)},${mapY(topS.monthlyRate * (i + 1)).toFixed(1)}`);
+          const botPts = months.map((_, i) => `${mapX(i).toFixed(1)},${mapY(heroS.monthlyRate * (i + 1)).toFixed(1)}`).reverse();
+          gapPoly = el("polygon", { points: [...topPts, ...botPts].join(" "), fill: "url(#gapGrad)", "clip-path": "url(#gapClip)" });
+          svg.appendChild(gapPoly);
+        }
+
+        // Partition series into 3 progressive story groups: hero (beat 1), lower competitors (beat 2), top skyrocketing bills (beat 3)
+        const nonHero = series.filter((s) => !s.featured).sort((a, b) => a.monthlyRate - b.monthlyRate);
+        const midCut = Math.max(1, Math.floor(nonHero.length / 2));
+        const midNames = new Set(nonHero.slice(0, midCut).map((s) => s.name));
+
+        const labelsLayer = document.getElementById("labels-layer");
+        const endX = mapX(months.length - 1);
+        const seriesObjs = series.map((s) => {
+          const pts = months.map((_, i) => ({ x: mapX(i), y: mapY(s.monthlyRate * (i + 1)) }));
+          const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+          const color = s.color || (s.featured ? "#4F6782" : "#71717A");
+
+          const pathEl = el("path", {
+            d, fill: "none", stroke: color,
+            "stroke-width": s.featured ? 5.2 : 3.6,
+            "stroke-linecap": "round", "stroke-linejoin": "round",
+            "stroke-dasharray": s.dashed ? "10 7" : "none",
+          });
+          svg.appendChild(pathEl);
+          const totalLen = pathEl.getTotalLength();
+
+          const dotEl = el("circle", { cx: pts[0].x, cy: pts[0].y, r: s.featured ? 8 : 6.5, fill: color, stroke: "#FFFFFF", "stroke-width": 2.5 });
+          svg.appendChild(dotEl);
+
+          const annual = Math.round(s.monthlyRate * months.length);
+          const tag = document.createElement("div");
+          tag.className = "end-tag" + (s.featured ? " featured" : "");
+          tag.innerHTML = `
+            <div>
+              <div class="end-name">${s.name}</div>
+              <div class="end-note">${s.note || `$${s.monthlyRate.toLocaleString()}/mo`}</div>
+            </div>
+            <div class="end-val" style="color:${s.featured ? "var(--slate-darkest)" : color};">$${annual.toLocaleString()}/yr</div>
+          `;
+          labelsLayer.appendChild(tag);
+
+          const group = s.featured ? 0 : (midNames.has(s.name) ? 1 : 2);
+          return {
+            s, pts, color, pathEl, totalLen, dotEl, tag,
+            valEl: tag.querySelector(".end-val"),
+            annual, group,
+            anchorY: pts[pts.length - 1].y,
+            y: pts[pts.length - 1].y - tag.offsetHeight / 2,
+            h: tag.offsetHeight,
+          };
+        });
+
+        // Deterministic right-edge non-overlapping vertical layout
+        const sortedTags = [...seriesObjs].sort((a, b) => a.anchorY - b.anchorY);
+        for (let pass = 0; pass < 40; pass++) {
+          for (let i = 0; i < sortedTags.length - 1; i++) {
+            const a = sortedTags[i], b = sortedTags[i + 1];
+            const ov = (a.y + a.h + 12) - b.y;
+            if (ov > 0) { a.y -= ov / 2; b.y += ov / 2; }
+          }
+          for (const t of sortedTags) t.y = Math.max(PAD.top - 8, Math.min(PAD.top + plotH - t.h + 10, t.y));
+        }
+
+        const tagX = endX + 26;
+        for (const obj of seriesObjs) {
+          obj.tag.style.left = `${tagX}px`;
+          obj.tag.style.top = `${obj.y.toFixed(1)}px`;
+          const midY = obj.y + obj.h / 2;
+          obj.connEl = el("path", {
+            d: `M ${(endX + 7).toFixed(1)} ${obj.anchorY.toFixed(1)} C ${(endX + 16).toFixed(1)} ${obj.anchorY.toFixed(1)}, ${(tagX - 10).toFixed(1)} ${midY.toFixed(1)}, ${tagX.toFixed(1)} ${midY.toFixed(1)}`,
+            fill: "none", stroke: obj.color, "stroke-width": 1.8, opacity: 0.72,
+          });
+          svg.appendChild(obj.connEl);
+        }
+
+        // Savings callout box
+        let gapBox = null;
+        let gapBigEl = null;
+        const maxSavings = topS && heroS ? Math.round((topS.monthlyRate - heroS.monthlyRate) * months.length) : 0;
+        if (spec.gapCallout) {
+          const gc = spec.gapCallout;
+          const idx = gc.monthIndex ?? 7;
+          const cx = mapX(idx);
+          const topY = topS ? mapY(topS.monthlyRate * (idx + 1)) : PAD.top + 80;
+          const botY = heroS ? mapY(heroS.monthlyRate * (idx + 1)) : PAD.top + plotH - 40;
+          const cy = topY + (botY - topY) * (gc.yFrac ?? 0.36);
+
+          gapBox = document.createElement("div");
+          gapBox.className = "gap-callout";
+          gapBox.style.left = `${cx.toFixed(1)}px`;
+          gapBox.style.top = `${cy.toFixed(1)}px`;
+          gapBox.innerHTML = `
+            <div class="gap-kicker">${gc.kicker || "MONEY YOU KEEP IN YEAR 1"}</div>
+            <div class="gap-big">${gc.value}</div>
+            <div class="gap-sub">${gc.sub || ""}</div>
+          `;
+          labelsLayer.appendChild(gapBox);
+          gapBigEl = gapBox.querySelector(".gap-big");
+        }
+
+        // 3 Story Beat Banners
+        const beatConfigs = [
+          { start: 1.35, end: 5.95, kicker: "01 · FLAT MONTHLY PLAN", title: `${heroS?.name || "Flat plan"} stays flat.`, bodyHtml: `<strong>$${Math.round((heroS?.monthlyRate || 30) * 12).toLocaleString()}</strong> for the entire year — posting a video every single day.` },
+          { start: 5.95, end: 10.85, kicker: "02 · MID-TIER APIS", title: "Metered bills climb fast.", bodyHtml: `Pay-per-clip tools creep past <strong>$7K–$8.6K/yr</strong> before you notice.` },
+          { start: 10.85, end: 16.40, kicker: "03 · THE REAL SNOWBALL", title: `Save $${maxSavings.toLocaleString()} in Year 1.`, bodyHtml: `Premium per-second APIs rocket above <strong>$${Math.round((topS?.monthlyRate || 2160) * 12).toLocaleString()}/yr</strong> for the exact same output.` },
+        ];
+        const beatBanner = document.getElementById("beat-banner");
+        const beats = beatConfigs.map((b) => {
+          const d = document.createElement("div");
+          d.className = "beat-card";
+          d.innerHTML = `<div class="beat-kicker">${b.kicker}</div><div class="beat-title">${b.title}</div><div class="beat-body">${b.bodyHtml}</div>`;
+          beatBanner.appendChild(d);
+          return { ...b, el: d };
+        });
+
+        const groupWindows = [
+          { drawStart: 1.60, drawEnd: 3.80 },
+          { drawStart: 6.25, drawEnd: 8.55 },
+          { drawStart: 11.15, drawEnd: 13.90 },
+        ];
+
+        const endLayer = document.getElementById("endcard-layer");
+        const endMark = document.getElementById("end-mark");
+        const endHead = document.getElementById("end-headline");
+        const endSub = document.getElementById("end-sub");
+
+        function renderAt(t) {
+          lastT = t;
+
+          for (const obj of seriesObjs) {
+            let drawP = 1.0;
+            let tagOp = 1.0;
+            if (t <= 0.55) {
+              drawP = 1.0; tagOp = 1.0;
+            } else if (t < 1.30) {
+              drawP = 1.0 - smoothRange(t, 0.55, 1.15, easeInOutCubic);
+              tagOp = 1.0 - smoothRange(t, 0.55, 0.90);
+            } else if (t < 16.40) {
+              const win = groupWindows[obj.group];
+              drawP = smoothRange(t, win.drawStart, win.drawEnd, easeInOutCubic);
+              tagOp = smoothRange(t, win.drawStart + 0.15, win.drawStart + 0.55);
+            } else {
+              drawP = 1.0; tagOp = 1.0;
+            }
+
+            if (obj.s.dashed) {
+              obj.pathEl.style.opacity = drawP.toFixed(3);
+            } else {
+              obj.pathEl.setAttribute("stroke-dasharray", `${obj.totalLen.toFixed(1)}`);
+              obj.pathEl.setAttribute("stroke-dashoffset", `${(obj.totalLen * (1 - drawP)).toFixed(1)}`);
+              obj.pathEl.style.opacity = drawP > 0.005 ? "1" : "0";
+            }
+
+            // Move live tracking dot along the growing curve
+            const ptPos = obj.pathEl.getPointAtLength(obj.totalLen * clamp01(drawP));
+            obj.dotEl.setAttribute("cx", ptPos.x.toFixed(1));
+            obj.dotEl.setAttribute("cy", ptPos.y.toFixed(1));
+            obj.dotEl.style.opacity = drawP > 0.02 ? "1" : "0";
+
+            obj.tag.style.opacity = tagOp.toFixed(3);
+            obj.connEl.style.opacity = (smoothRange(drawP, 0.85, 1.0) * 0.72 * tagOp).toFixed(3);
+            const curVal = Math.round(obj.annual * drawP);
+            obj.valEl.textContent = `$${curVal.toLocaleString()}/yr`;
+          }
+
+          // Shaded savings gap reveals as top skyrocketing line draws
+          let gapP = 1.0;
+          if (t > 0.55 && t < 1.30) gapP = 1.0 - smoothRange(t, 0.55, 1.05);
+          else if (t >= 1.30 && t < 16.40) gapP = smoothRange(t, 11.40, 14.10, easeInOutCubic);
+          clipRect.setAttribute("width", (plotW * clamp01(gapP)).toFixed(1));
+          if (gapBox) {
+            const boxOp = t <= 0.55 ? 1 : (t < 11.80 ? 0 : smoothRange(t, 12.10, 12.75));
+            gapBox.style.opacity = boxOp.toFixed(3);
+            if (gapBigEl && maxSavings > 0) {
+              const showSav = t <= 0.55 ? maxSavings : Math.round(maxSavings * clamp01(gapP));
+              gapBigEl.textContent = `$${showSav.toLocaleString()}`;
+            }
+          }
+
+          // Editorial story banners
+          for (const b of beats) {
+            const inF = smoothRange(t, b.start, b.start + 0.45, easeOutCubic);
+            const outF = 1 - smoothRange(t, b.end - 0.35, b.end, easeInOutCubic);
+            const vis = t >= b.start && t < b.end ? Math.min(inF, outF) : 0;
+            b.el.style.opacity = vis.toFixed(3);
+            b.el.style.transform = `translateY(${((1 - inF) * 20 - (1 - outF) * 14).toFixed(1)}px)`;
+          }
+
+          // End Card (19.2 -> 22.0)
+          const endIn = smoothRange(t, 19.20, 19.75, easeInOutCubic);
+          endLayer.style.opacity = endIn.toFixed(3);
+          if (endIn > 0.001) {
+            const hIn = smoothRange(t, 19.45, 20.05, easeOutCubic);
+            const sIn = smoothRange(t, 19.70, 20.25, easeOutCubic);
+            endMark.style.opacity = hIn.toFixed(3);
+            endHead.style.opacity = hIn.toFixed(3);
+            endHead.style.transform = `translateY(${((1 - hIn) * 24).toFixed(1)}px)`;
+            endSub.style.opacity = sIn.toFixed(3);
+            endSub.style.transform = `translateY(${((1 - sIn) * 14).toFixed(1)}px)`;
+          }
+        }
+
+        renderAtFn = renderAt;
+        window.addEventListener("hf-seek", (ev) => renderAt(ev.detail.time));
+        renderAt(0);
+      }
+
+      window.__hf.buildReady["main"] = buildScene();
+    </script>
+  </body>
+</html>

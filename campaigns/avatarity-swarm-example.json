@@ -1,0 +1,63 @@
+{
+  "name": "avatarity-dec-2026-swarm-launch",
+  "theme": "avatarity-light",
+  "maxDataAgeDays": 30,
+  "collectors": ["watch-prices"],
+  "staticJobs": [
+    {
+      "id": "matrix-light",
+      "spec": "specs/30-dollars-video-matrix.json",
+      "dataset": "data/ai-video-pricing-dec-2026.json",
+      "theme": "avatarity-light",
+      "scale": 2.0,
+      "platforms": ["x", "linkedin"],
+      "copy": "Forget credits. Count it in finished 8-minute YouTube videos. Same $30 budget: Runway gets 0.4 videos, Kling gets 1.7, Avatarity gets 33 + 5,000 images."
+    },
+    {
+      "id": "towers-dark",
+      "spec": "specs/what-30-buys-3d-towers.json",
+      "dataset": "data/ai-video-pricing-dec-2026.json",
+      "theme": "avatarity-dark",
+      "scale": 2.0,
+      "platforms": ["x"],
+      "copy": "Real 3D scale — no log-axis tricks. $30/mo on Runway Pro buys 23 clips. On Avatarity Starter it buys 2,000 clips + 5,000 images."
+    },
+    {
+      "id": "niches-tubeapi",
+      "spec": "specs/youtube-niches-tier-board.json",
+      "theme": "tubeapi",
+      "scale": 2.0,
+      "platforms": ["x", "linkedin"],
+      "copy": "Most faceless YouTube niche lists get your channel killed in 60 days. Here's the real tier list ranked by RPM and survival odds."
+    },
+    {
+      "id": "llm-quadrant-editorial",
+      "spec": "specs/llm-hype-vs-value-quadrant.json",
+      "dataset": "data/llm-verified-dec-2026.json",
+      "theme": "editorial-print",
+      "scale": 2.0,
+      "platforms": ["x", "linkedin"],
+      "copy": "Live OpenRouter prices vs real-world smarts (AA Index v5). Gemini 4 Carbon gets 92% of Fable 5.2's IQ at 1/4th the bill."
+    }
+  ],
+  "videoJobs": [
+    {
+      "id": "snowball-explainer-16x9",
+      "engine": "snowball",
+      "aspect": "16:9",
+      "theme": "avatarity-light",
+      "spec": "specs/12-month-bill-snowball.json",
+      "platforms": ["x", "linkedin"],
+      "copy": "Pay-per-clip feels harmless on Day 1. Posting 1 video a day for a year hits $25,920/yr on Vertex Veo Fast vs $360/yr flat on Avatarity."
+    },
+    {
+      "id": "towers-explainer-9x16-dark",
+      "engine": "towers",
+      "aspect": "9:16",
+      "theme": "avatarity-dark",
+      "spec": "specs/what-30-buys-3d-towers.json",
+      "platforms": ["youtube_shorts", "reels", "tiktok"],
+      "copy": "What $30 actually buys you in AI video — watched in real 3D scale."
+    }
+  ]
+}

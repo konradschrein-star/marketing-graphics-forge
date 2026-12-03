@@ -1,0 +1,32 @@
+{
+  "name": "swiss-mono",
+  "description": "Dieter Rams / Swiss Print — stark #FFFFFF canvas, pure #000000 ink, stone grey panels, single disciplined Signal Orange accent.",
+  "watermark": "AVATARITY.DEV",
+  "cssVars": {
+    "--bg": "#FFFFFF",
+    "--panel": "#F5F5F5",
+    "--border": "#E0E0E0",
+    "--text": "#000000",
+    "--text-secondary": "#595959",
+    "--slate-main": "#EA580C",
+    "--slate-ink": "#C2410C",
+    "--slate-darkest": "#7C2D12",
+    "--slate-pale": "#FED7AA",
+    "--slate-tint": "#FFF7ED"
+  },
+  "styleOverridesCss": ".logo-box, .brand-icon-pill { background: #000000 !important; } .hero-tile { background: linear-gradient(180deg, #EA580C 0%, #C2410C 100%) !important; border-color: #9A3412 !important; } .row.featured .bar-fill { background: linear-gradient(90deg, #9A3412 0%, #EA580C 100%) !important; } .watermark svg { fill: #C2410C !important; } #end-mark { background: #000000 !important; } #end-headline span { color: #C2410C !important; }",
+  "three": {
+    "background": "#FFFFFF",
+    "floor": "#F7F7F7",
+    "grid": "#E0E0E0",
+    "pillar": "#D4D4D4",
+    "pillarCap": "#EAEAEA",
+    "pillarFeatured": "#C2410C",
+    "pillarFeaturedCap": "#EA580C",
+    "plinth": "#E0E0E0",
+    "plinthFeatured": "#FED7AA",
+    "hemiSky": "#FFFFFF",
+    "hemiGround": "#E0E0E0",
+    "fillLight": "#FFF7ED"
+  }
+}

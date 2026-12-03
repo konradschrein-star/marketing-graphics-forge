@@ -1,0 +1,33 @@
+{
+  "name": "tubeapi",
+  "description": "TubeAPI.io Editorial Brand — pure #FFFFFF gallery surface, obsidian ink, and disciplined deep-crimson creator accent.",
+  "watermark": "TUBEAPI.IO",
+  "logoMarkSvg": "<svg width='21' height='21' viewBox='0 0 24 24' fill='none' aria-hidden='true'><rect x='2' y='4' width='20' height='16' rx='4' stroke='#FCFCFC' stroke-width='2.2'/><path d='M10 8.5L16 12L10 15.5V8.5Z' fill='#FCFCFC'/></svg>",
+  "cssVars": {
+    "--bg": "#FFFFFF",
+    "--panel": "#F8F8F9",
+    "--border": "#E4E4E7",
+    "--text": "#0A0A0B",
+    "--text-secondary": "#6C6C72",
+    "--slate-main": "#DC2626",
+    "--slate-ink": "#B91C1C",
+    "--slate-darkest": "#7F1D1D",
+    "--slate-pale": "#FECACA",
+    "--slate-tint": "#FEF2F2"
+  },
+  "styleOverridesCss": ".logo-box, .brand-icon-pill { background: #B91C1C !important; } .hero-tile { background: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%) !important; border-color: #991B1B !important; } .row.featured .bar-fill { background: linear-gradient(90deg, #7F1D1D 0%, #DC2626 100%) !important; } .watermark svg { fill: #B91C1C !important; } #end-mark { background: #B91C1C !important; } #end-headline span { color: #B91C1C !important; }",
+  "three": {
+    "background": "#FFFFFF",
+    "floor": "#FAFAFA",
+    "grid": "#E4E4E7",
+    "pillar": "#D4D4D8",
+    "pillarCap": "#EDEDF0",
+    "pillarFeatured": "#B91C1C",
+    "pillarFeaturedCap": "#DC2626",
+    "plinth": "#E4E4E7",
+    "plinthFeatured": "#FECACA",
+    "hemiSky": "#FFFFFF",
+    "hemiGround": "#E4E4E7",
+    "fillLight": "#FEF2F2"
+  }
+}

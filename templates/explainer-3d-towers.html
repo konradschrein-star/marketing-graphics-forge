@@ -23,10 +23,10 @@
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body {
-        width: 1920px;
-        height: 1080px;
+        width: 100%;
+        height: 100%;
         overflow: hidden;
-        background: #FFFFFF;
+        background: var(--bg);
         font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-font-smoothing: antialiased;
         color: var(--text);
@@ -34,17 +34,17 @@
 
       #root {
         position: relative;
-        width: 1920px;
-        height: 1080px;
+        width: 100%;
+        height: 100%;
         overflow: hidden;
-        background: #FFFFFF;
+        background: var(--bg);
       }
 
       #webgl {
         position: absolute;
         inset: 0;
-        width: 1920px;
-        height: 1080px;
+        width: 100%;
+        height: 100%;
         display: block;
         z-index: 1;
       }
@@ -64,7 +64,6 @@
         user-select: none;
       }
 
-      /* Full-skyline header & footer chrome (Frame 0 + Finale) */
       #chrome-layer {
         position: absolute;
         inset: 0;
@@ -80,6 +79,7 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
+        gap: 20px;
       }
       .title-row { display: flex; align-items: center; gap: 15px; }
       .logo-box {
@@ -87,15 +87,15 @@
         display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
       }
       .title { font-size: 44px; font-weight: 900; letter-spacing: -0.035em; color: var(--text); line-height: 1.05; }
-      .subtitle { margin-top: 8px; font-size: 19px; font-weight: 500; color: #6C6C72; }
+      .subtitle { margin-top: 8px; font-size: 19px; font-weight: 500; color: var(--text-secondary); }
 
-      .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+      .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
       .pill {
         padding: 9px 18px; border-radius: 10px; background: var(--slate-tint);
         border: 1.5px solid var(--slate-pale); color: var(--slate-darkest);
         font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700;
       }
-      .date-note { font-size: 14px; font-weight: 600; color: #6C6C72; }
+      .date-note { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
 
       .footer {
         position: absolute;
@@ -108,14 +108,13 @@
         justify-content: space-between;
         align-items: center;
       }
-      .footnote { font-size: 14px; font-weight: 500; color: #6C6C72; }
+      .footnote { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
       .watermark {
         display: inline-flex; align-items: center; gap: 8px;
         font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700;
         color: var(--slate-darkest); letter-spacing: 0.04em;
       }
 
-      /* Live projected 3D tower labels (follow towers & rolling counters seamlessly!) */
       #labels-layer {
         position: absolute;
         inset: 0;
@@ -148,7 +147,7 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 14px;
         font-weight: 700;
-        color: #52525B;
+        color: var(--text-secondary);
         padding: 4px 11px;
         border-radius: 7px;
         background: rgba(255, 255, 255, 0.94);
@@ -184,10 +183,9 @@
         margin-top: 2px;
         font-size: 14.5px;
         font-weight: 600;
-        color: #6C6C72;
+        color: var(--text-secondary);
       }
 
-      /* Left Editorial Commentary Column (Pure #FFFFFF air + crisp 3D-animated black type) */
       #editorial-layer {
         position: absolute;
         left: 84px;
@@ -237,7 +235,7 @@
         font-weight: 900;
         letter-spacing: -0.045em;
         line-height: 0.98;
-        color: #0A0A0B;
+        color: var(--text);
         transform-origin: 0% 100%;
       }
       .ed-rule {
@@ -252,22 +250,22 @@
         font-weight: 500;
         line-height: 1.32;
         letter-spacing: -0.015em;
-        color: #3F3F46;
+        color: var(--text-secondary);
         max-width: 580px;
       }
-      .ed-body strong { color: #0A0A0B; font-weight: 800; }
+      .ed-body strong { color: var(--text); font-weight: 800; }
 
-      /* Understated Pure-White Value-First End Card */
       #endcard-layer {
         position: absolute;
         inset: 0;
-        background: #FFFFFF;
+        background: var(--bg);
         z-index: 45;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         text-align: center;
+        padding: 0 72px;
         opacity: 0;
         pointer-events: none;
         perspective: 1100px;
@@ -276,7 +274,7 @@
         width: 72px;
         height: 72px;
         border-radius: 18px;
-        background: #22303F;
+        background: var(--slate-darkest);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -287,18 +285,54 @@
         font-weight: 900;
         letter-spacing: -0.04em;
         line-height: 1.07;
-        color: #0A0A0B;
+        color: var(--text);
         max-width: 1420px;
       }
-      #end-headline span { color: #4F6782; }
+      #end-headline span { color: var(--slate-ink); }
       #end-sub {
         margin-top: 26px;
         font-family: "JetBrains Mono", monospace;
         font-size: 29px;
         font-weight: 600;
-        color: #52525B;
+        color: var(--text-secondary);
         letter-spacing: 0.01em;
       }
+
+      /* Vertical 9:16 (1080x1920) Shorts / Reels / TikTok Safe-Zone Layout */
+      html[data-resolution="portrait"] .header {
+        top: 120px;
+        left: 56px;
+        right: 56px;
+        flex-direction: column;
+        gap: 14px;
+      }
+      html[data-resolution="portrait"] .title { font-size: 50px; }
+      html[data-resolution="portrait"] .subtitle { font-size: 22px; }
+      html[data-resolution="portrait"] .header-right { align-items: flex-start; flex-direction: row; align-items: center; gap: 14px; }
+      html[data-resolution="portrait"] .footer { left: 56px; right: 56px; bottom: 180px; }
+      html[data-resolution="portrait"] #editorial-layer {
+        left: 64px;
+        right: 64px;
+        top: 150px;
+        bottom: auto;
+        width: auto;
+        height: 460px;
+        align-items: flex-start;
+      }
+      html[data-resolution="portrait"] .ed-chapter {
+        background: none;
+        padding: 12px 0;
+      }
+      html[data-resolution="portrait"] .ed-badge { font-size: 22px; margin-bottom: 18px; }
+      html[data-resolution="portrait"] .ed-headline { font-size: 76px; }
+      html[data-resolution="portrait"] .ed-body { font-size: 30px; max-width: 900px; }
+      html[data-resolution="portrait"] .tower-val { font-size: 30px; }
+      html[data-resolution="portrait"] .tower-top.featured .tower-val { font-size: 48px; }
+      html[data-resolution="portrait"] .tower-sub { font-size: 13px; }
+      html[data-resolution="portrait"] .tower-name { font-size: 18px; }
+      html[data-resolution="portrait"] .tower-note { font-size: 13px; }
+      html[data-resolution="portrait"] #end-headline { font-size: 68px; }
+      html[data-resolution="portrait"] #end-sub { font-size: 24px; }
     </style>
   </head>
   <body>
@@ -358,7 +392,6 @@
         <div id="end-sub"></div>
       </div>
 
-      <!-- Tactile Editorial SFX (Soft Marimba/Wood Pops & Airy Camera Glides) -->
       <audio id="sfx_reset" class="clip" src="assets/sfx/reset_cascade.wav" data-start="0.55" data-duration="0.90" data-volume="0.52" data-track-index="10"></audio>
       <audio id="sfx_glide_1" class="clip" src="assets/sfx/glide.wav" data-start="1.30" data-duration="0.65" data-volume="0.46" data-track-index="11"></audio>
       <audio id="sfx_pop_1" class="clip" src="assets/sfx/trap_pops.wav" data-start="1.75" data-duration="0.95" data-volume="0.58" data-track-index="12"></audio>
@@ -379,9 +412,11 @@
     <script type="module">
       import * as THREE from "./assets/vendor/three.module.js";
 
-      const WIDTH = 1920;
-      const HEIGHT = 1080;
-      const DURATION = 24.0;
+      const rootEl = document.getElementById("root");
+      const WIDTH = Number(rootEl.dataset.width || 1920);
+      const HEIGHT = Number(rootEl.dataset.height || 1080);
+      const IS_PORTRAIT = HEIGHT > WIDTH;
+      const DURATION = Number(rootEl.dataset.duration || 24.0);
 
       const clamp01 = (v) => Math.max(0, Math.min(1, v));
       const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -448,16 +483,57 @@
         return geo;
       }
 
+      async function loadOptionalTheme() {
+        try {
+          const res = await fetch("./assets/data/theme.json");
+          if (!res.ok) return null;
+          return await res.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function applyThemeDom(theme) {
+        if (!theme) return;
+        if (theme.cssVars) {
+          for (const [k, v] of Object.entries(theme.cssVars)) {
+            document.documentElement.style.setProperty(k, v);
+          }
+        }
+        if (theme.styleOverridesCss) {
+          const st = document.createElement("style");
+          st.textContent = theme.styleOverridesCss;
+          document.head.appendChild(st);
+        }
+        if (theme.watermark) {
+          const wm = document.getElementById("watermark-text");
+          if (wm) wm.textContent = theme.watermark;
+        }
+        if (theme.logoMarkSvg) {
+          for (const box of document.querySelectorAll(".logo-box, #end-mark")) {
+            box.innerHTML = theme.logoMarkSvg;
+          }
+        }
+      }
+
       async function buildScene() {
         await document.fonts.ready;
-        const spec = await (await fetch("./assets/data/spec.json")).json();
+        const [spec, theme] = await Promise.all([
+          fetch("./assets/data/spec.json").then((r) => r.json()),
+          loadOptionalTheme(),
+        ]);
+        applyThemeDom(theme);
+        const t3 = (theme && theme.three) || {};
+        const hex3 = (key, fallback) => new THREE.Color(t3[key] || fallback).getHex();
 
         document.getElementById("title").textContent = spec.title || "";
         document.getElementById("subtitle").textContent = spec.subtitle || "";
         document.getElementById("callout-pill").textContent = spec.calloutPill || "";
         document.getElementById("date-note").textContent = spec.date || "";
         document.getElementById("footnote").textContent = spec.footnote || "";
-        document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
+        if (!theme?.watermark) {
+          document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
+        }
 
         const exp = spec.explainer || {};
         const endCard = exp.endCard || {
@@ -467,12 +543,11 @@
         document.getElementById("end-headline").innerHTML = endCard.headlineHtml;
         document.getElementById("end-sub").textContent = endCard.subline || "";
 
-        // Setup native 1920x1080 WebGL renderer
         const canvas = document.getElementById("webgl");
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
         renderer.setSize(WIDTH, HEIGHT, false);
         renderer.setPixelRatio(1);
-        renderer.setClearColor(0xffffff, 1);
+        renderer.setClearColor(hex3("background", "#FFFFFF"), 1);
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -480,10 +555,10 @@
         renderer.toneMappingExposure = 1.04;
 
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0xffffff);
+        scene.background = new THREE.Color(hex3("background", "#FFFFFF"));
 
         const aspect = WIDTH / HEIGHT;
-        const FRUSTUM_H = 16.6;
+        const FRUSTUM_H = IS_PORTRAIT ? 34.5 : 16.6;
         const camera = new THREE.OrthographicCamera(
           (-FRUSTUM_H * aspect) / 2,
           (FRUSTUM_H * aspect) / 2,
@@ -493,10 +568,10 @@
           200
         );
 
-        const HERO_POS = new THREE.Vector3(-14.5, 11.4, 22.0);
-        const HERO_TARGET = new THREE.Vector3(0.4, 4.05, 0);
+        const HERO_POS = IS_PORTRAIT ? new THREE.Vector3(-12.5, 13.0, 23.0) : new THREE.Vector3(-14.5, 11.4, 22.0);
+        const HERO_TARGET = IS_PORTRAIT ? new THREE.Vector3(0.3, 3.6, 0) : new THREE.Vector3(0.4, 4.05, 0);
 
-        scene.add(new THREE.HemisphereLight(0xffffff, 0xe4e4e7, 1.55));
+        scene.add(new THREE.HemisphereLight(hex3("hemiSky", "#FFFFFF"), hex3("hemiGround", "#E4E4E7"), 1.55));
         const keyLight = new THREE.DirectionalLight(0xffffff, 1.38);
         keyLight.position.set(-12, 24, 18);
         keyLight.castShadow = true;
@@ -510,20 +585,19 @@
         keyLight.shadow.bias = -0.0005;
         scene.add(keyLight);
 
-        const fillLight = new THREE.DirectionalLight(0xeef2f6, 1.05);
+        const fillLight = new THREE.DirectionalLight(hex3("fillLight", "#EEF2F6"), 1.05);
         fillLight.position.set(16, 14, 18);
         scene.add(fillLight);
 
-        // Studio floor + hairline architectural grid
         const floor = new THREE.Mesh(
           new THREE.PlaneGeometry(28, 11),
-          new THREE.MeshStandardMaterial({ color: 0xfafafa, roughness: 0.92, metalness: 0.0 })
+          new THREE.MeshStandardMaterial({ color: hex3("floor", "#FAFAFA"), roughness: 0.92, metalness: 0.0 })
         );
         floor.rotation.x = -Math.PI / 2;
         floor.receiveShadow = true;
         scene.add(floor);
 
-        const gridMat = new THREE.LineBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.85 });
+        const gridMat = new THREE.LineBasicMaterial({ color: hex3("grid", "#E4E4E7"), transparent: true, opacity: 0.85 });
         for (let gx = -12; gx <= 12; gx += 2) {
           scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(gx, 0.01, -5.2), new THREE.Vector3(gx, 0.01, 5.2)]), gridMat));
         }
@@ -531,16 +605,16 @@
           scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-12, 0.01, gz), new THREE.Vector3(12, 0.01, gz)]), gridMat));
         }
 
-        // Build chamfered architectural pillars
         const items = spec.items || [];
         const maxVal = Math.max(...items.map((x) => Number(x.value || 1)), 1);
         const maxTowerH = 7.15;
         const minTowerH = 0.28;
-        const spacing = items.length > 1 ? 15.6 / (items.length - 1) : 0;
+        const spanX = IS_PORTRAIT ? 13.8 : 15.6;
+        const spacing = items.length > 1 ? spanX / (items.length - 1) : 0;
 
         const labelsLayer = document.getElementById("labels-layer");
         const towers = items.map((item, idx) => {
-          const x = -7.8 + idx * spacing;
+          const x = -spanX / 2 + idx * spacing;
           const z = 0;
           const h = Math.max(minTowerH, (Number(item.value || 0) / maxVal) * maxTowerH);
           const isFeat = !!item.featured;
@@ -550,7 +624,7 @@
           const plinth = new THREE.Mesh(
             new THREE.BoxGeometry(w + 0.24, 0.03, d + 0.24),
             new THREE.MeshStandardMaterial({
-              color: isFeat ? 0xc3d0de : 0xe4e4e7,
+              color: isFeat ? hex3("plinthFeatured", "#C3D0DE") : hex3("plinth", "#E4E4E7"),
               roughness: 0.85,
             })
           );
@@ -561,7 +635,9 @@
           const group = new THREE.Group();
           group.position.set(x, 0.03, z);
 
-          const colorHex = item.color ? new THREE.Color(item.color).getHex() : (isFeat ? 0x4f6782 : 0xd4d4d8);
+          const colorHex = item.color
+            ? new THREE.Color(item.color).getHex()
+            : (isFeat ? hex3("pillarFeatured", "#4F6782") : hex3("pillar", "#D4D4D8"));
           const mat = new THREE.MeshStandardMaterial({
             color: colorHex,
             roughness: isFeat ? 0.34 : 0.48,
@@ -573,7 +649,7 @@
           group.add(pillar);
 
           const capMat = new THREE.MeshStandardMaterial({
-            color: isFeat ? 0x7a94b0 : 0xededf0,
+            color: isFeat ? hex3("pillarFeaturedCap", "#7A94B0") : hex3("pillarCap", "#EDEDF0"),
             roughness: 0.28,
             metalness: isFeat ? 0.12 : 0.04,
           });
@@ -599,22 +675,12 @@
           labelsLayer.appendChild(baseDiv);
 
           return {
-            idx,
-            item,
-            x,
-            z,
-            h,
-            w,
-            d,
-            isFeat,
-            group,
-            topDiv,
+            idx, item, x, z, h, w, d, isFeat, group, topDiv,
             valEl: topDiv.querySelector(".tower-val"),
             baseDiv,
           };
         });
 
-        // Build 4 editorial chapters (from spec.explainer.chapters or smart auto-grouping)
         const defaultWindows = [
           { start: 1.30, end: 5.20, riseStart: 1.75, riseEnd: 2.55 },
           { start: 5.20, end: 9.10, riseStart: 5.65, riseEnd: 6.45 },
@@ -627,39 +693,10 @@
           const nonFeat = towers.filter((t) => !t.isFeat);
           const feat = towers.filter((t) => t.isFeat);
           rawChapters = [
-            {
-              badge: "01 · SMALLEST PLAN",
-              tone: "red",
-              ruleColor: "#DC2626",
-              headline: nonFeat[0]?.item.name || "Entry tier",
-              bodyHtml: `Only <strong>${nonFeat[0]?.item.valueLabel || ""}</strong> for the same budget.`,
-              towerIndices: nonFeat[0] ? [nonFeat[0].idx] : [0],
-            },
-            {
-              badge: "02 · STILL TINY",
-              tone: "grey",
-              ruleColor: "#71717A",
-              headline: nonFeat[1]?.item.name || "Next up",
-              bodyHtml: `Gives you <strong>${nonFeat[1]?.item.valueLabel || ""}</strong> — still barely moves the needle.`,
-              towerIndices: nonFeat[1] ? [nonFeat[1].idx] : [1],
-            },
-            {
-              badge: "03 · MID-TIER APIS",
-              tone: "amber",
-              ruleColor: "#CA8A04",
-              headline: "Better, still<br />way short.",
-              bodyHtml: "Even the best pay-as-you-go rates cap out way below real scale.",
-              towerIndices: nonFeat.slice(2).map((t) => t.idx),
-            },
-            {
-              badge: "04 · SAME BUDGET",
-              tone: "brand",
-              ruleColor: "#4F6782",
-              headline: "Not even<br />close.",
-              bodyHtml: `<strong>${feat[0]?.item.name || "Winner"}</strong> delivers <strong>${feat[0]?.item.valueLabel || ""}</strong> on the exact same budget.`,
-              towerIndices: feat.map((t) => t.idx),
-              isHero: true,
-            },
+            { badge: "01 · SMALLEST PLAN", tone: "red", ruleColor: "#DC2626", headline: nonFeat[0]?.item.name || "Entry tier", bodyHtml: `Only <strong>${nonFeat[0]?.item.valueLabel || ""}</strong> for the same budget.`, towerIndices: nonFeat[0] ? [nonFeat[0].idx] : [0] },
+            { badge: "02 · STILL TINY", tone: "grey", ruleColor: "#71717A", headline: nonFeat[1]?.item.name || "Next up", bodyHtml: `Gives you <strong>${nonFeat[1]?.item.valueLabel || ""}</strong> — still barely moves the needle.`, towerIndices: nonFeat[1] ? [nonFeat[1].idx] : [1] },
+            { badge: "03 · MID-TIER APIS", tone: "amber", ruleColor: "#CA8A04", headline: "Better, still<br />way short.", bodyHtml: "Even the best pay-as-you-go rates cap out way below real scale.", towerIndices: nonFeat.slice(2).map((t) => t.idx) },
+            { badge: "04 · SAME BUDGET", tone: "brand", ruleColor: "#4F6782", headline: "Not even<br />close.", bodyHtml: `<strong>${feat[0]?.item.name || "Winner"}</strong> delivers <strong>${feat[0]?.item.valueLabel || ""}</strong> on the exact same budget.`, towerIndices: feat.map((t) => t.idx), isHero: true },
           ];
         }
 
@@ -682,21 +719,13 @@
           const isHero = !!ch.isHero || indices.some((idx) => towers[idx].isFeat);
 
           return {
-            ...ch,
-            ...win,
-            el: div,
-            badgeEl: div.querySelector(".ed-badge"),
-            headEl: div.querySelector(".ed-headline"),
+            ...ch, ...win, el: div,
             ruleEl: div.querySelector(".ed-rule"),
             bodyEl: div.querySelector(".ed-body"),
-            indices,
-            avgX,
-            maxH,
-            isHero,
+            indices, avgX, maxH, isHero,
           };
         });
 
-        // Map each tower to the chapter where it rises
         const towerBirth = new Map();
         chapters.forEach((ch) => {
           ch.indices.forEach((idx, order) => {
@@ -709,7 +738,6 @@
           });
         });
 
-        // Format rolling number cleanly matching spec unit suffix
         const unitSuffix = exp.counterSuffix ?? "";
         function formatRolling(item, progress) {
           if (progress >= 0.995) return item.valueLabel;
@@ -732,80 +760,87 @@
         };
 
         function getChapterCamera(ch, localFrac) {
-          if (ch.isHero) {
-            // Start tighter at base, then dramatically pull back & tilt up as hero monolith rockets sky-high!
-            const pullback = smoothRange(localFrac, 0.12, 0.72, easeInOutCubic);
-            const pos = new THREE.Vector3(
-              lerp(ch.avgX - 10.5, -13.5, pullback),
-              lerp(7.5, 11.8, pullback),
-              lerp(18.5, 22.8, pullback)
-            );
-            const target = new THREE.Vector3(
-              lerp(ch.avgX, ch.avgX - 1.2, pullback),
-              lerp(1.4, 3.85, pullback),
-              0
-            );
-            const zoom = lerp(1.36, 1.02, pullback);
-            const shift = lerp(330, 310, pullback);
-            return { pos, target, zoom, shift };
+          if (IS_PORTRAIT) {
+            // Vertical Shorts/Reels framing: Editorial copy sits cleanly in upper 34%, 3D pillars anchor cleanly in lower 60%
+            if (ch.isHero) {
+              const pullback = smoothRange(localFrac, 0.12, 0.72, easeInOutCubic);
+              return {
+                pos: new THREE.Vector3(lerp(ch.avgX - 10, -12.5, pullback), lerp(9.0, 12.8, pullback), lerp(18.5, 23.0, pullback)),
+                target: new THREE.Vector3(lerp(ch.avgX, 0.4, pullback), lerp(1.5, 3.8, pullback), 0),
+                zoom: lerp(1.48, 1.04, pullback),
+                shiftX: 0,
+                shiftY: lerp(-220, -240, pullback),
+              };
+            }
+            const orbit = (localFrac - 0.5) * 1.8;
+            return {
+              pos: new THREE.Vector3(ch.avgX - 9.5 + orbit, 10.2, 20.0),
+              target: new THREE.Vector3(ch.avgX, Math.max(1.0, ch.maxH * 0.5 + 0.5), 0),
+              zoom: ch.indices.length > 1 ? 1.32 : 1.56,
+              shiftX: 0,
+              shiftY: -240,
+            };
           }
-          // Smooth architectural orbit past active competitor tower(s)
+
+          if (ch.isHero) {
+            const pullback = smoothRange(localFrac, 0.12, 0.72, easeInOutCubic);
+            return {
+              pos: new THREE.Vector3(lerp(ch.avgX - 10.5, -13.5, pullback), lerp(7.5, 11.8, pullback), lerp(18.5, 22.8, pullback)),
+              target: new THREE.Vector3(lerp(ch.avgX, ch.avgX - 1.2, pullback), lerp(1.4, 3.85, pullback), 0),
+              zoom: lerp(1.36, 1.02, pullback),
+              shiftX: lerp(330, 310, pullback),
+              shiftY: 0,
+            };
+          }
           const orbit = (localFrac - 0.5) * 2.2;
-          const pos = new THREE.Vector3(ch.avgX - 10.5 + orbit, 9.2, 20.0 - Math.abs(orbit) * 0.3);
-          const target = new THREE.Vector3(ch.avgX, Math.max(1.1, ch.maxH * 0.55 + 0.55), 0);
-          const zoom = ch.indices.length > 1 ? 1.18 : 1.38;
-          return { pos, target, zoom, shift: 340 };
+          return {
+            pos: new THREE.Vector3(ch.avgX - 10.5 + orbit, 9.2, 20.0 - Math.abs(orbit) * 0.3),
+            target: new THREE.Vector3(ch.avgX, Math.max(1.1, ch.maxH * 0.55 + 0.55), 0),
+            zoom: ch.indices.length > 1 ? 1.18 : 1.38,
+            shiftX: 340,
+            shiftY: 0,
+          };
         }
 
         function renderAt(t) {
           lastRenderedTime = t;
 
-          // 1. Chrome (header + footer) visible on Frame 0 and Finale
           let chromeOpacity = 1;
-          if (t > 0.50 && t < 17.80) {
-            chromeOpacity = 1 - smoothRange(t, 0.50, 0.92);
-          } else if (t >= 17.80 && t < 21.00) {
-            chromeOpacity = smoothRange(t, 18.25, 18.85);
-          } else if (t >= 21.00) {
-            chromeOpacity = 1 - smoothRange(t, 21.00, 21.45);
-          }
+          if (t > 0.50 && t < 17.80) chromeOpacity = 1 - smoothRange(t, 0.50, 0.92);
+          else if (t >= 17.80 && t < 21.00) chromeOpacity = smoothRange(t, 18.25, 18.85);
+          else if (t >= 21.00) chromeOpacity = 1 - smoothRange(t, 21.00, 21.45);
           chromeEl.style.opacity = chromeOpacity.toFixed(3);
 
-          // 2. Camera state interpolation across beats
           let camPos = HERO_POS.clone();
           let camTarget = HERO_TARGET.clone();
           let camZoom = 1.0;
-          let rightShiftPx = 0;
+          let shiftX = 0;
+          let shiftY = IS_PORTRAIT ? -90 : 0;
 
-          if (t < 1.30) {
-            // Frame 0 static hold + clean retract
-            camPos.copy(HERO_POS);
-            camTarget.copy(HERO_TARGET);
-          } else if (t < 17.80) {
-            // Active chapter camera with smooth 0.58s transitions between chapters
+          if (t >= 1.30 && t < 17.80) {
             let activeIdx = chapters.findIndex((c) => t >= c.start && t < c.end);
             if (activeIdx < 0) activeIdx = chapters.length - 1;
             const ch = chapters[activeIdx];
             const localFrac = clamp01((t - ch.start) / (ch.end - ch.start));
             const curPose = getChapterCamera(ch, localFrac);
-
             const trans = smoothRange(t, ch.start, ch.start + 0.62, easeInOutCubic);
             if (trans < 1) {
               const prevPose = activeIdx === 0
-                ? { pos: HERO_POS, target: HERO_TARGET, zoom: 1.0, shift: 0 }
+                ? { pos: HERO_POS, target: HERO_TARGET, zoom: 1.0, shiftX: 0, shiftY: IS_PORTRAIT ? -90 : 0 }
                 : getChapterCamera(chapters[activeIdx - 1], 1.0);
               camPos.lerpVectors(prevPose.pos, curPose.pos, trans);
               camTarget.lerpVectors(prevPose.target, curPose.target, trans);
               camZoom = lerp(prevPose.zoom, curPose.zoom, trans);
-              rightShiftPx = lerp(prevPose.shift, curPose.shift, trans);
+              shiftX = lerp(prevPose.shiftX, curPose.shiftX, trans);
+              shiftY = lerp(prevPose.shiftY, curPose.shiftY, trans);
             } else {
               camPos.copy(curPose.pos);
               camTarget.copy(curPose.target);
               camZoom = curPose.zoom;
-              rightShiftPx = curPose.shift;
+              shiftX = curPose.shiftX;
+              shiftY = curPose.shiftY;
             }
-          } else {
-            // Finale pullback to full skyline + subtle architectural breathe
+          } else if (t >= 17.80) {
             const lastPose = getChapterCamera(chapters[chapters.length - 1], 1.0);
             const finF = smoothRange(t, 17.80, 18.75, easeInOutCubic);
             const breathe = Math.sin(clamp01((t - 18.75) / 2.6) * Math.PI * 0.5) * 1.1;
@@ -813,21 +848,21 @@
             camPos.lerpVectors(lastPose.pos, finTargetPos, finF);
             camTarget.lerpVectors(lastPose.target, HERO_TARGET, finF);
             camZoom = lerp(lastPose.zoom, 1.0, finF);
-            rightShiftPx = lerp(lastPose.shift, 0, finF);
+            shiftX = lerp(lastPose.shiftX, 0, finF);
+            shiftY = lerp(lastPose.shiftY, IS_PORTRAIT ? -90 : 0, finF);
           }
 
           camera.position.copy(camPos);
           camera.lookAt(camTarget);
           camera.zoom = camZoom;
-          if (Math.abs(rightShiftPx) > 0.5) {
-            camera.setViewOffset(WIDTH, HEIGHT, -rightShiftPx, 0, WIDTH, HEIGHT);
+          if (Math.abs(shiftX) > 0.5 || Math.abs(shiftY) > 0.5) {
+            camera.setViewOffset(WIDTH, HEIGHT, -shiftX, shiftY, WIDTH, HEIGHT);
           } else {
             camera.clearViewOffset();
           }
           camera.updateProjectionMatrix();
           camera.updateMatrixWorld();
 
-          // 3. Tower extrusion scales + live rolling projected labels
           towers.forEach((tw, idx) => {
             const birth = towerBirth.get(idx);
             let scaleY = 1.0;
@@ -835,31 +870,24 @@
             let labelOp = 1.0;
 
             if (t <= 0.55) {
-              scaleY = 1.0;
-              countProg = 1.0;
-              labelOp = 1.0;
+              scaleY = 1.0; countProg = 1.0; labelOp = 1.0;
             } else if (t < 1.30) {
-              // Staggered smooth sink into studio floor
               const s0 = 0.55 + idx * 0.05;
               const sink = smoothRange(t, s0, s0 + 0.42, easeInOutCubic);
               scaleY = Math.max(0.001, 1.0 - sink);
               labelOp = 1.0 - smoothRange(t, 0.50, 0.85);
             } else if (t < 17.80) {
               if (!birth || t < birth.riseStart) {
-                scaleY = 0.001;
-                countProg = 0.0;
-                labelOp = 0.0;
+                scaleY = 0.001; countProg = 0.0; labelOp = 0.0;
               } else {
                 const rawP = clamp01((t - birth.riseStart) / (birth.riseEnd - birth.riseStart));
                 scaleY = Math.max(0.001, easeOutBackSoft(rawP));
                 countProg = easeOutCubic(rawP);
-                // Keep active chapter labels crisp, dim previously built towers subtly so focus stays sharp
                 const isActive = t >= birth.ch.start && t < birth.ch.end;
                 labelOp = smoothRange(t, birth.riseStart + 0.06, birth.riseStart + 0.32) * (isActive ? 1.0 : 0.48);
               }
             } else {
-              scaleY = 1.0;
-              countProg = 1.0;
+              scaleY = 1.0; countProg = 1.0;
               labelOp = t < 21.00 ? smoothRange(t, 18.10, 18.65) : (1.0 - smoothRange(t, 21.00, 21.40));
             }
 
@@ -870,10 +898,13 @@
             const topPt = project(tw.x, curH + 0.42, tw.z);
             const basePt = project(tw.x, 0, tw.z + tw.d / 2 + 0.72);
 
-            // Prevent dimmed previously-built labels from peeking behind the left editorial column
-            if (t >= 1.30 && t < 17.80 && birth && !(t >= birth.ch.start && t < birth.ch.end)) {
+            if (!IS_PORTRAIT && t >= 1.30 && t < 17.80 && birth && !(t >= birth.ch.start && t < birth.ch.end)) {
               const fadeLeft = clamp01((Math.min(topPt.x, basePt.x) - 670) / 90);
               labelOp *= fadeLeft;
+            }
+            if (IS_PORTRAIT && t >= 1.30 && t < 17.80 && birth && !(t >= birth.ch.start && t < birth.ch.end)) {
+              const fadeTop = clamp01((topPt.y - 620) / 80);
+              labelOp *= fadeTop;
             }
 
             tw.valEl.textContent = formatRolling(tw.item, countProg);
@@ -886,7 +917,6 @@
             tw.baseDiv.style.opacity = labelOp.toFixed(3);
           });
 
-          // 4. Left Editorial Commentary 3D Typography
           chapters.forEach((ch) => {
             const inF = smoothRange(t, ch.start + 0.16, ch.start + 0.68, easeOutCubic);
             const outF = 1 - smoothRange(t, ch.end - 0.42, ch.end - 0.05, easeInOutCubic);
@@ -902,7 +932,6 @@
             }
           });
 
-          // 5. Understated White Value-First End Card
           const endIn = smoothRange(t, 21.00, 21.55, easeInOutCubic);
           endLayer.style.opacity = endIn.toFixed(3);
           if (endIn > 0.001) {

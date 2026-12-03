@@ -1,0 +1,32 @@
+{
+  "name": "avatarity-dark",
+  "description": "Architectural Dark Zinc — #09090B obsidian surface hierarchy with luminous brushed Slate Blue accents and zero neon glow.",
+  "watermark": "AVATARITY.DEV",
+  "cssVars": {
+    "--bg": "#09090B",
+    "--panel": "#131316",
+    "--border": "#27272A",
+    "--text": "#FAFAFA",
+    "--text-secondary": "#A1A1AA",
+    "--slate-main": "#8DA7C4",
+    "--slate-ink": "#9FB7D1",
+    "--slate-darkest": "#E2ECF7",
+    "--slate-pale": "#33475E",
+    "--slate-tint": "#151E28"
+  },
+  "styleOverridesCss": "html, body, #canvas, #stage, #root { background: #09090B !important; color: #FAFAFA !important; } .logo-box, .brand-icon-pill, #end-mark { background: #1E2C3B !important; border: 1px solid #33475E !important; } .hero-matrix-box, .bonus-panel, .end-tag, .pt-card, .gap-callout, .card, .row { background: #131316 !important; border-color: #27272A !important; color: #FAFAFA !important; } .hero-card, .row.featured, .card.featured, .end-tag.featured, .pt-card.featured { background: #151E28 !important; border-color: #4F6782 !important; } .bar-track { background: #1E1E22 !important; } .bar-fill { background: #52525B !important; } .row.featured .bar-fill { background: linear-gradient(90deg, #4F6782 0%, #7A94B0 100%) !important; } .tower-sub { background: rgba(19, 19, 22, 0.92) !important; border-color: #27272A !important; color: #A1A1AA !important; } .tower-top.featured .tower-sub { background: #151E28 !important; border-color: #4F6782 !important; color: #E2ECF7 !important; } .tower-val, .tower-name { text-shadow: 0 2px 10px rgba(9, 9, 11, 0.9) !important; } .unit-tile { background: #27272A !important; border-color: #3F3F46 !important; } .unit-tile.empty { background: transparent !important; border-color: #3F3F46 !important; } .tier-row { background: #131316 !important; border-color: #27272A !important; } .tier-label { filter: brightness(0.92); } .quad-stamp.good { background: #0B261C !important; color: #6EE7B7 !important; border-color: #166534 !important; } .quad-stamp.brand { background: #151E28 !important; color: #C3D0DE !important; border-color: #33475E !important; } .quad-stamp.neutral { background: #1C1C20 !important; color: #D4D4D8 !important; border-color: #3F3F46 !important; } .quad-stamp.warn { background: #2A1215 !important; color: #FCA5A5 !important; border-color: #7F1D1D !important; } svg text { fill: #A1A1AA; } svg rect[fill='none'] { stroke: #3F3F46; } svg line[stroke='#E4E4E7'] { stroke: #27272A; } svg line[stroke='#F4F4F5'] { stroke: #18181B; } .ed-chapter { background: linear-gradient(90deg, rgba(9, 9, 11, 0.97) 0%, rgba(9, 9, 11, 0.90) 82%, rgba(9, 9, 11, 0) 100%) !important; } .ed-headline { color: #FAFAFA !important; } .ed-body { color: #A1A1AA !important; } .ed-body strong { color: #FAFAFA !important; } .beat-card, .q-beat { background: rgba(19, 19, 22, 0.95) !important; border-color: #27272A !important; } #endcard-layer { background: #09090B !important; } #end-headline { color: #FAFAFA !important; } #end-headline span { color: #8DA7C4 !important; } #end-sub { color: #A1A1AA !important; }",
+  "three": {
+    "background": "#09090B",
+    "floor": "#111115",
+    "grid": "#27272A",
+    "pillar": "#3F3F46",
+    "pillarCap": "#52525B",
+    "pillarFeatured": "#5C7896",
+    "pillarFeaturedCap": "#8DA7C4",
+    "plinth": "#27272A",
+    "plinthFeatured": "#33475E",
+    "hemiSky": "#DCE6F2",
+    "hemiGround": "#18181B",
+    "fillLight": "#33475E"
+  }
+}

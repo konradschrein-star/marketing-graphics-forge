@@ -1,0 +1,31 @@
+{
+  "name": "avatarity-light",
+  "description": "Default Avatarity Light Look (B) — pure #FFFFFF gallery canvas, neutral zinc greys, restrained Slate Blue brand accents.",
+  "watermark": "AVATARITY.DEV",
+  "cssVars": {
+    "--bg": "#FFFFFF",
+    "--panel": "#F8F8F9",
+    "--border": "#E4E4E7",
+    "--text": "#0A0A0B",
+    "--text-secondary": "#6C6C72",
+    "--slate-main": "#7A94B0",
+    "--slate-ink": "#4F6782",
+    "--slate-darkest": "#22303F",
+    "--slate-pale": "#C3D0DE",
+    "--slate-tint": "#EEF2F6"
+  },
+  "three": {
+    "background": "#FFFFFF",
+    "floor": "#FAFAFA",
+    "grid": "#E4E4E7",
+    "pillar": "#D4D4D8",
+    "pillarCap": "#EDEDF0",
+    "pillarFeatured": "#4F6782",
+    "pillarFeaturedCap": "#7A94B0",
+    "plinth": "#E4E4E7",
+    "plinthFeatured": "#C3D0DE",
+    "hemiSky": "#FFFFFF",
+    "hemiGround": "#E4E4E7",
+    "fillLight": "#EEF2F6"
+  }
+}
