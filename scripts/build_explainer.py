@@ -45,6 +45,7 @@ ENGINES: Dict[str, Tuple[str, float, bool]] = {
     "quadrant": ("explainer-quadrant.html", 22.0, False),
     "sankey": ("explainer-sankey.html", 20.0, False),
     "treemap": ("explainer-treemap.html", 20.0, False),
+    "bump": ("explainer-bump.html", 20.0, False),
 }
 
 

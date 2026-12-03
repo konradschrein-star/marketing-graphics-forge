@@ -71,6 +71,8 @@ MODE_WORD_BUDGETS: Dict[str, int] = {
     "dumbbell": 45,
     "bump": 45,
     "funnel": 35,
+    "waterfall": 40,
+    "slope": 45,
 }
 
 # Keys excluded from static canvas text extraction (styling/provenance/non-copy).

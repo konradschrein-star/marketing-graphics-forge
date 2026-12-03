@@ -59,6 +59,8 @@ ALL_MODES = (
     "dumbbell",
     "bump",
     "funnel",
+    "waterfall",
+    "slope",
 )
 
 DOM_GUARD_JS = r"""
@@ -280,6 +282,12 @@ def render_chart(
     elif mode == "funnel":
         template = "leak-funnel.html"
         viewport = {"width": 1400, "height": 900}
+    elif mode == "waterfall":
+        template = "waterfall-bridge.html"
+        viewport = {"width": 1400, "height": 900}
+    elif mode == "slope":
+        template = "slope-shift.html"
+        viewport = {"width": 1400, "height": 920}
     elif mode in ("3d", "towers"):
         template = "isometric-3d-cube.html" if mode == "3d" else "3d-towers.html"
         viewport = {"width": 1600, "height": 1000}

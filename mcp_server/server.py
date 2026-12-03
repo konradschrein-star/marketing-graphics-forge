@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Marketing Graphics Forge — Zero-Dependency MCP Server (v4.0, stdio JSON-RPC 2.0).
+Marketing Graphics Forge — Zero-Dependency MCP Server (v4.1, stdio JSON-RPC 2.0).
 
 Exposes the complete tasteful autonomous marketing graphics, carousel, price-drop
 auto-forge, and live animated explainer pipeline natively to Claude Code,
 Antigravity, Cursor, and AI OS agent swarms without requiring any external MCP SDK.
 
-Tools exposed:
+Tools exposed (12):
+  - doctor
   - recommend_engine
   - list_engines_and_themes
   - collect_live_llms
   - watch_price_diffs
   - validate_and_lint_spec
+  - auto_produce
   - render_graphic
   - render_carousel
   - render_explainer
@@ -39,6 +41,7 @@ CATALOG_PATH = REPO_ROOT / "catalog" / "engines.json"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from agent_forge import produce_asset, recommend_engine, run_doctor  # noqa: E402
 from collect_data import lint_spec_file  # noqa: E402
 from qc import qc_image, qc_video  # noqa: E402
 from run_campaign import execute_campaign  # noqa: E402
@@ -47,7 +50,7 @@ from watch_prices import diff_prices  # noqa: E402
 
 SERVER_INFO = {
     "name": "marketing-graphics-forge",
-    "version": "4.0.0",
+    "version": "4.1.0",
 }
 
 STATIC_MODES = [
@@ -55,6 +58,8 @@ STATIC_MODES = [
     "treemap",
     "bubbles",
     "dumbbell",
+    "waterfall",
+    "slope",
     "bump",
     "funnel",
     "towers",
@@ -68,9 +73,14 @@ STATIC_MODES = [
     "3d",
 ]
 
-EXPLAINER_ENGINES = ["towers", "snowball", "quadrant", "sankey", "treemap", "cube"]
+EXPLAINER_ENGINES = ["towers", "snowball", "quadrant", "sankey", "treemap", "bump", "cube"]
 
 TOOLS: List[Dict[str, Any]] = [
+    {
+        "name": "doctor",
+        "description": "Verify local headless Chrome, Three.js bundle, offline fonts, ffmpeg/ffprobe, npx, and Engine Taste Catalog readiness.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
     {
         "name": "recommend_engine",
         "description": (
@@ -82,7 +92,10 @@ TOOLS: List[Dict[str, Any]] = [
             "type": "object",
             "required": ["goal"],
             "properties": {
-                "goal": {"type": "string", "description": "Plain-English description of the data story (e.g., 'show where $100 on Runway is wasted on failed renders', 'before vs after OpenRouter price cuts', '2024 to 2026 rank race')."},
+                "goal": {
+                    "type": "string",
+                    "description": "Plain-English description of the data story (e.g., 'expose hidden add-on fees on a $35 plan', '2024 vs 2026 cost drop across 4 video tools', 'show where $100 goes').",
+                },
                 "item_count": {"type": "integer", "default": 5, "description": "Approximate number of items/series/stages."},
                 "prefer_animated": {"type": "boolean", "default": False, "description": "If true, prioritize engines that also have a live animated explainer."},
             },
@@ -90,7 +103,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "list_engines_and_themes",
-        "description": "List all 15 static graphic engines, optional carousel mode, 6 live animated explainer engines, design rules, and installed brand theme packs.",
+        "description": "List all 17 static graphic engines, optional carousel mode, 7 live animated explainer engines, design rules, and installed brand theme packs.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
@@ -130,8 +143,34 @@ TOOLS: List[Dict[str, Any]] = [
         },
     },
     {
+        "name": "auto_produce",
+        "description": (
+            "One-shot autonomous production tool: optionally auto-trims trailing heading periods & duplicate quadrant coords, "
+            "validates schema + minimalism lint, renders the static PNG (or carousel deck) and optional live animated MP4, "
+            "and runs strict pixel/audio/freshness QC in a single call."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "required": ["spec_path"],
+            "properties": {
+                "spec_path": {"type": "string"},
+                "out_path": {"type": "string", "description": "Output PNG path (for static modes)."},
+                "out_dir": {"type": "string", "description": "Output directory (for carousel mode)."},
+                "theme": {"type": "string", "default": "avatarity-light"},
+                "scale": {"type": "number", "default": 2.0},
+                "auto_trim": {"type": "boolean", "default": True},
+                "animate": {"type": "boolean", "default": False},
+                "aspect": {"type": "string", "enum": ["16:9", "9:16"], "default": "16:9"},
+                "project_dir": {"type": "string"},
+                "out_mp4": {"type": "string"},
+                "dataset_path": {"type": "string"},
+                "vision_qc": {"type": "boolean", "default": False},
+            },
+        },
+    },
+    {
         "name": "render_graphic",
-        "description": "Validate and render any of the 15 static 2K/4K graphic engines with zero-overlap & DOM runtime guards and optional brand Theme Pack.",
+        "description": "Validate and render any of the 17 static 2K/4K graphic engines with zero-overlap & DOM runtime guards and optional brand Theme Pack.",
         "inputSchema": {
             "type": "object",
             "required": ["mode", "spec_path", "out_path"],
@@ -160,7 +199,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "render_explainer",
-        "description": "Scaffold, validate, and render a live 16:9 or 9:16 animated HyperFrames explainer MP4 from a single JSON spec (6 engines: towers, snowball, quadrant, sankey, treemap, cube).",
+        "description": "Scaffold, validate, and render a live 16:9 or 9:16 animated HyperFrames explainer MP4 from a single JSON spec (7 engines: towers, snowball, quadrant, sankey, treemap, bump, cube).",
         "inputSchema": {
             "type": "object",
             "required": ["engine", "spec_path", "project_dir", "out_mp4"],
@@ -192,7 +231,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "run_campaign",
-        "description": "Execute a full autonomous campaign.json brief (collect, validate, lint, render static & animated assets, QC, emit manifest.json).",
+        "description": "Execute a full autonomous campaign.json brief (collect, validate, lint, render static, carousel & animated assets, run visual diversity taste audit & QC, emit manifest.json).",
         "inputSchema": {
             "type": "object",
             "required": ["brief_path", "out_dir"],
@@ -228,47 +267,12 @@ def run_cli_json(cmd: List[str]) -> Dict[str, Any]:
     return {"ok": proc.returncode == 0, "returncode": proc.returncode, "stdout": out[-1000:], "stderr": err[-1000:]}
 
 
-def recommend_from_catalog(goal: str, item_count: int = 5, prefer_animated: bool = False) -> Dict[str, Any]:
-    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-    q = goal.lower()
-    q_tokens = set(q.replace("-", " ").replace("/", " ").split())
-    scored: List[tuple[float, Dict[str, Any]]] = []
-
-    for eng in catalog.get("engines", []):
-        score = 0.0
-        for kw in eng.get("keywords", []):
-            if kw.lower() in q:
-                score += 4.0 if " " in kw else 2.5
-        for cat in eng.get("categories", []):
-            cat_words = set(cat.replace("_", " ").split())
-            if cat_words & q_tokens:
-                score += 2.0
-        if eng["mode"] in q_tokens:
-            score += 5.0
-        lo, hi = eng.get("idealItemCount", [2, 8])
-        if lo <= item_count <= hi:
-            score += 1.0
-        else:
-            score -= 0.75
-        if prefer_animated:
-            score += 2.5 if eng.get("animatedEngine") else -1.5
-        scored.append((score, eng))
-
-    scored.sort(key=lambda x: x[0], reverse=True)
-    top = [eng for _, eng in scored[:2]]
-    return {
-        "ok": True,
-        "goal": goal,
-        "itemCount": item_count,
-        "preferAnimated": prefer_animated,
-        "designPrinciples": catalog.get("designPrinciples", []),
-        "recommendations": top,
-    }
-
-
 def handle_tool_call(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
+    if name == "doctor":
+        return run_doctor()
+
     if name == "recommend_engine":
-        return recommend_from_catalog(
+        return recommend_engine(
             goal=str(args.get("goal", "")),
             item_count=int(args.get("item_count", 5)),
             prefer_animated=bool(args.get("prefer_animated", False)),
@@ -330,6 +334,22 @@ def handle_tool_call(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             "lintIssues": jargon,
             "fix_hints": list(dict.fromkeys(hints)),
         }
+
+    if name == "auto_produce":
+        return produce_asset(
+            spec_path=resolve_path(args["spec_path"]),
+            out_path=resolve_path(args["out_path"]) if args.get("out_path") else None,
+            out_dir=resolve_path(args["out_dir"]) if args.get("out_dir") else None,
+            theme=str(args.get("theme", "avatarity-light")),
+            scale=float(args.get("scale", 2.0)),
+            auto_trim=bool(args.get("auto_trim", True)),
+            animate=bool(args.get("animate", False)),
+            aspect=str(args.get("aspect", "16:9")),
+            project_dir=resolve_path(args["project_dir"]) if args.get("project_dir") else None,
+            out_mp4=resolve_path(args["out_mp4"]) if args.get("out_mp4") else None,
+            dataset_path=resolve_path(args["dataset_path"]) if args.get("dataset_path") else None,
+            vision_qc=bool(args.get("vision_qc", False)),
+        )
 
     if name == "render_graphic":
         cmd = [

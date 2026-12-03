@@ -114,7 +114,7 @@
     {
       "mode": "bump",
       "name": "Bump Rank Race",
-      "animatedEngine": null,
+      "animatedEngine": "bump",
       "categories": ["ranking_over_time", "leaderboard_shift", "winners_and_losers"],
       "keywords": ["over time", "rank", "ranking", "overtook", "2024", "2025", "2026", "history", "evolution", "rise", "fall", "leaderboard"],
       "bestFor": "Showing who climbed to #1 and who fell off across 3-5 time checkpoints (years or quarters).",
@@ -154,6 +154,50 @@
           { "label": "1080p audio", "value": 50, "valueLabel": "50 clips", "dropLabel": "-50%", "tone": "muted" },
           { "label": "After retries", "value": 25, "valueLabel": "25 clips", "dropLabel": "-50%", "tone": "amber" },
           { "label": "Full videos", "value": 10, "valueLabel": "< 1 video", "dropLabel": "dry", "tone": "warn" }
+        ]
+      }
+    },
+    {
+      "mode": "waterfall",
+      "name": "Waterfall Cost Bridge",
+      "animatedEngine": null,
+      "categories": ["hidden_fees", "cost_buildup", "savings_bridge"],
+      "keywords": ["waterfall", "hidden fees", "fees", "add-on", "stacking", "base plan", "bridge", "real cost", "add up", "base price", "sticker price", "extras", "markup", "breakdown", "surcharge"],
+      "bestFor": "Showing how a cheap headline sticker price steps up block-by-block with hidden fees (or steps down to huge savings).",
+      "avoidWhen": "Showing unordered category shares (use sankey or treemap instead).",
+      "idealItemCount": [4, 6],
+      "wordBudget": 40,
+      "minimalTemplate": {
+        "mode": "waterfall",
+        "title": "Real Cost of a $35 AI Video Plan",
+        "watermark": "AVATARITY.DEV",
+        "steps": [
+          { "label": "Base plan", "value": 35, "valueLabel": "$35", "kind": "start", "tone": "muted" },
+          { "label": "1080p audio", "value": 35, "valueLabel": "+$35", "kind": "delta", "tone": "amber" },
+          { "label": "Failed retries", "value": 70, "valueLabel": "+$70", "kind": "delta", "tone": "warn" },
+          { "label": "Real monthly bill", "value": 140, "valueLabel": "$140", "kind": "total", "tone": "dark", "featured": true }
+        ]
+      }
+    },
+    {
+      "mode": "slope",
+      "name": "Then vs Now Slopegraph",
+      "animatedEngine": null,
+      "categories": ["two_point_shift", "before_after_lines", "trend_reversal"],
+      "keywords": ["slope", "then vs now", "2024 vs 2026", "dropped", "crashed", "skyrocketed", "price collapse", "shift", "two years"],
+      "bestFor": "Sharp two-column Left -> Right angled lines showing dramatic winners shooting up and losers plunging down between two points in time.",
+      "avoidWhen": "Showing 3+ intermediate periods (use bump or snowball instead).",
+      "idealItemCount": [3, 6],
+      "wordBudget": 45,
+      "minimalTemplate": {
+        "mode": "slope",
+        "title": "Cost of 1 AI Video — 2024 vs 2026",
+        "leftHeader": "2024",
+        "rightHeader": "2026",
+        "watermark": "AVATARITY.DEV",
+        "items": [
+          { "name": "Metered API", "leftValue": 90, "leftLabel": "$90", "rightValue": 54, "rightLabel": "$54" },
+          { "name": "Avatarity", "leftValue": 90, "leftLabel": "$90", "rightValue": 0.9, "rightLabel": "$0.90", "featured": true }
         ]
       }
     },

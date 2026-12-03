@@ -1,63 +1,82 @@
 {
-  "name": "avatarity-dec-2026-swarm-launch",
+  "name": "avatarity-dec-2026-rotated-swarm-week",
   "theme": "avatarity-light",
   "maxDataAgeDays": 30,
   "collectors": ["watch-prices"],
   "staticJobs": [
     {
-      "id": "matrix-light",
-      "spec": "specs/30-dollars-video-matrix.json",
+      "id": "day1-sankey-waste",
+      "spec": "specs/where-100-goes-sankey.json",
       "dataset": "data/ai-video-pricing-dec-2026.json",
       "theme": "avatarity-light",
       "scale": 2.0,
       "platforms": ["x", "linkedin"],
-      "copy": "Forget credits. Count it in finished 8-minute YouTube videos. Same $30 budget: Runway gets 0.4 videos, Kling gets 1.7, Avatarity gets 33 + 5,000 images."
+      "copy": "Half your metered AI video bill burns on failed renders. On Avatarity Starter ($30/mo), failed renders are free."
     },
     {
-      "id": "towers-dark",
-      "spec": "specs/what-30-buys-3d-towers.json",
+      "id": "day2-treemap-dark",
+      "spec": "specs/what-30-buys-treemap.json",
       "dataset": "data/ai-video-pricing-dec-2026.json",
       "theme": "avatarity-dark",
       "scale": 2.0,
       "platforms": ["x"],
-      "copy": "Real 3D scale — no log-axis tricks. $30/mo on Runway Pro buys 23 clips. On Avatarity Starter it buys 2,000 clips + 5,000 images."
+      "copy": "Same $30 budget — Avatarity accounts for 90% of the total clips on the board (2,000 vs 23-100)."
     },
     {
-      "id": "niches-tubeapi",
-      "spec": "specs/youtube-niches-tier-board.json",
-      "theme": "tubeapi",
+      "id": "day3-dumbbell-retries",
+      "spec": "specs/advertised-vs-usable-gap.json",
+      "dataset": "data/ai-video-pricing-dec-2026.json",
+      "theme": "avatarity-light",
       "scale": 2.0,
       "platforms": ["x", "linkedin"],
-      "copy": "Most faceless YouTube niche lists get your channel killed in 60 days. Here's the real tier list ranked by RPM and survival odds."
+      "copy": "Advertised credits vs usable clips after real-world retries. Zero credits lost on Avatarity."
     },
     {
-      "id": "llm-quadrant-editorial",
-      "spec": "specs/llm-hype-vs-value-quadrant.json",
-      "dataset": "data/llm-verified-dec-2026.json",
+      "id": "day4-bump-rank-race",
+      "spec": "specs/ai-video-rank-race-bump.json",
       "theme": "editorial-print",
       "scale": 2.0,
       "platforms": ["x", "linkedin"],
-      "copy": "Live OpenRouter prices vs real-world smarts (AA Index v5). Gemini 4 Carbon gets 92% of Fable 5.2's IQ at 1/4th the bill."
+      "copy": "How the AI video value leaderboard flipped from 2024 to 2026."
+    },
+    {
+      "id": "day5-bubbles-llms",
+      "spec": "specs/llm-books-scale-bubbles.json",
+      "dataset": "data/llm-verified-dec-2026.json",
+      "theme": "avatarity-light",
+      "scale": 2.0,
+      "platforms": ["x"],
+      "copy": "Live OpenRouter prices translated into 300-page books for $10: 2.5 vs 500."
+    }
+  ],
+  "carouselJobs": [
+    {
+      "id": "linkedin-ai-video-math",
+      "spec": "specs/avatarity-carousel-example.json",
+      "theme": "avatarity-light",
+      "scale": 2.0,
+      "platforms": ["linkedin", "x"],
+      "copy": "Swipe through where $100 in metered AI video credits actually disappears."
     }
   ],
   "videoJobs": [
     {
-      "id": "snowball-explainer-16x9",
-      "engine": "snowball",
+      "id": "sankey-explainer-16x9",
+      "engine": "sankey",
       "aspect": "16:9",
       "theme": "avatarity-light",
-      "spec": "specs/12-month-bill-snowball.json",
+      "spec": "specs/where-100-goes-sankey.json",
       "platforms": ["x", "linkedin"],
-      "copy": "Pay-per-clip feels harmless on Day 1. Posting 1 video a day for a year hits $25,920/yr on Vertex Veo Fast vs $360/yr flat on Avatarity."
+      "copy": "Watch where $100 in metered AI video credits actually flows."
     },
     {
-      "id": "towers-explainer-9x16-dark",
-      "engine": "towers",
-      "aspect": "9:16",
-      "theme": "avatarity-dark",
-      "spec": "specs/what-30-buys-3d-towers.json",
-      "platforms": ["youtube_shorts", "reels", "tiktok"],
-      "copy": "What $30 actually buys you in AI video — watched in real 3D scale."
+      "id": "bump-rank-race-16x9",
+      "engine": "bump",
+      "aspect": "16:9",
+      "theme": "avatarity-light",
+      "spec": "specs/ai-video-rank-race-bump.json",
+      "platforms": ["x", "linkedin"],
+      "copy": "2024 to 2026 AI video value rank race."
     }
   ]
 }

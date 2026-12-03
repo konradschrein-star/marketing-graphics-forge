@@ -98,6 +98,25 @@ def execute_campaign(brief_path: Path, out_dir: Path, skip_videos: bool = False,
         elif col == "watch-prices":
             res = run_step([sys.executable, str(SCRIPTS_DIR / "watch_prices.py")])
             collector_results.append({"collector": col, "ok": res["returncode"] == 0, "result": res["parsed"]})
+        elif col == "watch-prices-auto-forge":
+            auto_dir = out_dir / "price-updates"
+            res = run_step(
+                [
+                    sys.executable,
+                    str(SCRIPTS_DIR / "watch_prices.py"),
+                    "--auto-forge",
+                    "--out-dir",
+                    str(auto_dir),
+                    "--theme",
+                    str(default_theme),
+                ]
+            )
+            collector_results.append({"collector": col, "ok": res["returncode"] == 0, "result": res["parsed"]})
+            if isinstance(res["parsed"], dict):
+                for fa in res["parsed"].get("forgedAssets", []):
+                    if fa.get("ok") and fa.get("pngPath"):
+                        assets.append({"id": f"auto-{Path(fa['pngPath']).stem}", "kind": "image", "mode": fa["mode"], "theme": default_theme, "path": fa["pngPath"], "spec": fa["specPath"], "qcOk": True, "qc": fa.get("qc", {}), "platforms": ["x", "linkedin"], "copy": "Live OpenRouter AI model pricing update."})
+                        distribution_items.append({"id": f"auto-{Path(fa['pngPath']).stem}", "mediaType": "image", "mediaPath": fa["pngPath"], "platforms": ["x", "linkedin"], "caption": "Live OpenRouter AI model pricing update."})
 
     # 2. Static Graphics Jobs
     for idx, job in enumerate(brief.get("staticJobs", [])):
@@ -181,6 +200,68 @@ def execute_campaign(brief_path: Path, out_dir: Path, skip_videos: bool = False,
         else:
             failures.append({"job": entry["id"], "stage": "qc", "errors": qc_res["errors"], "fix_hints": qc_res["fix_hints"]})
 
+    # 2b. Optional Carousel Jobs
+    for idx, job in enumerate(brief.get("carouselJobs", [])):
+        spec_path = resolve_repo_path(job["spec"], base_dir)
+        theme = job.get("theme", default_theme)
+        scale = float(job.get("scale", 2.0))
+        job_id = job.get("id", f"carousel-{idx}")
+        car_dir = out_dir / "carousels" / job_id
+
+        val = validate_spec_file(spec_path)
+        lint_issues = lint_spec_file(spec_path)
+        if not val["ok"] or lint_issues:
+            failures.append({"job": job_id, "stage": "carousel_preflight", "spec": str(spec_path), "schemaErrors": val["errors"], "lintIssues": lint_issues})
+            continue
+
+        render_res = run_step(
+            [
+                sys.executable,
+                str(SCRIPTS_DIR / "forge.py"),
+                "carousel",
+                "--spec",
+                str(spec_path),
+                "--out-dir",
+                str(car_dir),
+                "--scale",
+                str(scale),
+                "--theme",
+                str(theme),
+            ]
+        )
+        if render_res["returncode"] != 0 or not isinstance(render_res["parsed"], dict):
+            failures.append({"job": job_id, "stage": "carousel_render", "spec": str(spec_path), "details": render_res["stderrTail"] or render_res["stdoutTail"]})
+            continue
+
+        slide_paths = [s["path"] for s in render_res["parsed"].get("slides", [])]
+        slide_qcs = [qc_image(Path(sp), max_age_days=max_age_days, vision_qc=vision_qc) for sp in slide_paths]
+        car_ok = bool(slide_paths) and all(sq["ok"] for sq in slide_qcs)
+        entry = {
+            "id": job_id,
+            "kind": "carousel",
+            "mode": "carousel",
+            "theme": theme,
+            "dir": str(car_dir),
+            "slidePaths": slide_paths,
+            "spec": str(spec_path),
+            "qcOk": car_ok,
+            "platforms": job.get("platforms", ["linkedin", "x"]),
+            "copy": job.get("copy", ""),
+        }
+        assets.append(entry)
+        if car_ok:
+            distribution_items.append(
+                {
+                    "id": job_id,
+                    "mediaType": "carousel",
+                    "mediaPaths": slide_paths,
+                    "platforms": entry["platforms"],
+                    "caption": entry["copy"],
+                }
+            )
+        else:
+            failures.append({"job": job_id, "stage": "carousel_qc", "errors": [e for sq in slide_qcs for e in sq["errors"]]})
+
     # 3. Animated Explainer Jobs
     if not skip_videos:
         for idx, job in enumerate(brief.get("videoJobs", [])):
@@ -251,6 +332,17 @@ def execute_campaign(brief_path: Path, out_dir: Path, skip_videos: bool = False,
             else:
                 failures.append({"job": job_id, "stage": "video_qc", "errors": qc_res["errors"], "fix_hints": qc_res["fix_hints"]})
 
+    # 4. Campaign Visual Diversity & Taste Audit (prevents monotonous bar/line-only feeds)
+    static_modes = [a["mode"] for a in assets if a.get("kind") == "image" and a.get("mode")]
+    unique_modes = len(set(static_modes))
+    consecutive_dupes = sum(1 for i in range(1, len(static_modes)) if static_modes[i] == static_modes[i - 1])
+    taste_warnings: List[str] = []
+    if len(static_modes) >= 3 and unique_modes < 3:
+        taste_warnings.append(f"Low visual variety: only {unique_modes} distinct format(s) across {len(static_modes)} static posts — rotate in sankey, treemap, bubbles, dumbbell, bump, funnel, waterfall, or slope.")
+    if consecutive_dupes > 0:
+        taste_warnings.append(f"Found {consecutive_dupes} back-to-back repeated static format(s) — reorder or vary visual shapes for stronger feed stop-rate.")
+    diversity_score = round((unique_modes / max(1, len(static_modes))) * 100.0, 1) if static_modes else 100.0
+
     manifest = {
         "ok": len(failures) == 0,
         "campaign": campaign_name,
@@ -260,6 +352,12 @@ def execute_campaign(brief_path: Path, out_dir: Path, skip_videos: bool = False,
         "totalAssets": len(assets),
         "approvedCount": len(distribution_items),
         "failureCount": len(failures),
+        "campaignTasteAudit": {
+            "staticModeSequence": static_modes,
+            "uniqueStaticModes": unique_modes,
+            "diversityScorePct": diversity_score,
+            "warnings": taste_warnings,
+        },
         "assets": assets,
         "failures": failures,
         "aiosDistributionItems": distribution_items,

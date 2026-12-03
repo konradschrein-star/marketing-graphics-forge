@@ -17,5 +17,28 @@
     { "name": "Kling", "ranks": [3, 3, 3, 3], "color": "#71717A" },
     { "name": "Runway", "ranks": [1, 1, 4, 4], "color": "#A1A1AA" },
     { "name": "Sora API", "ranks": [2, 5, 5, 5], "dead": true, "endLabel": "RIP" }
-  ]
+  ],
+  "explainer": {
+    "beats": [
+      {
+        "kicker": "01 · 2024 START",
+        "title": "Early hype on top",
+        "bodyHtml": "Runway and Sora led before real creators checked <strong>cost per clip</strong>"
+      },
+      {
+        "kicker": "02 · 2025 SHAKEUP",
+        "title": "Sora API crashes out",
+        "bodyHtml": "High burn rates flipped the board as <strong>Veo 3.1</strong> surged"
+      },
+      {
+        "kicker": "03 · 2026 FINISH",
+        "title": "Avatarity takes #1",
+        "bodyHtml": "Flat-rate <strong>$30/mo</strong> wins the long value race"
+      }
+    ],
+    "endCard": {
+      "headlineHtml": "New #1 in AI video value<br /><span>Avatarity.dev</span>",
+      "subline": "$30/mo · 2,000 clips + 5,000 images"
+    }
+  }
 }

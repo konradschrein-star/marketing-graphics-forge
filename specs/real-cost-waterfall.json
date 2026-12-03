@@ -1,0 +1,45 @@
+{
+  "mode": "waterfall",
+  "title": "Real Cost of a $35 AI Video Plan",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "AVATARITY.DEV",
+  "yMax": 165,
+  "provenance": {
+    "collectedAtUtc": "2026-12-03T15:00:00Z",
+    "notes": "Typical credit-plan hidden cost stack for a creator targeting consistent daily short-form output: $35 base subscription + $35 for 1080p audio credit multiplier + $70 in top-up packs covering ~50% failed retries = $140 real monthly cost vs $30 flat rate on Avatarity."
+  },
+  "steps": [
+    {
+      "label": "Base plan",
+      "value": 35,
+      "valueLabel": "$35",
+      "kind": "start",
+      "tone": "muted"
+    },
+    {
+      "label": "1080p + audio",
+      "value": 35,
+      "valueLabel": "+$35",
+      "kind": "delta",
+      "tone": "amber"
+    },
+    {
+      "label": "Failed retries",
+      "value": 70,
+      "valueLabel": "+$70",
+      "kind": "delta",
+      "tone": "warn"
+    },
+    {
+      "label": "Real monthly cost",
+      "value": 140,
+      "valueLabel": "$140",
+      "kind": "total",
+      "tone": "dark",
+      "featured": true
+    }
+  ]
+}

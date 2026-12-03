@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Then vs Now Slopegraph — Billboard Minimalist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --slate-main: #7A94B0;
+      --slate-ink: #4F6782;
+      --slate-darkest: #22303F;
+      --slate-pale: #C3D0DE;
+      --slate-tint: #EEF2F6;
+
+      --bg: #FFFFFF;
+      --panel: #F8F8F9;
+      --border: #E4E4E7;
+      --text: #0A0A0B;
+      --text-secondary: #52525B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1400px; height: 920px; overflow: hidden;
+      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text); -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas {
+      position: relative; width: 1400px; height: 920px;
+      padding: 48px 64px 38px 64px;
+      display: flex; flex-direction: column; background: var(--bg);
+    }
+
+    .corner-ref {
+      position: absolute; top: 10px; right: 16px; z-index: 40;
+      font-family: "Geist Mono", monospace; font-size: 9px; font-weight: 500;
+      letter-spacing: 0.04em; color: #6C6C72; opacity: 0.14; pointer-events: none;
+    }
+
+    .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 20px; }
+    .title-row { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      width: 44px; height: 44px; border-radius: 11px; background: var(--slate-darkest);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .title { font-size: 48px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.03; color: var(--text); }
+    .subtitle { margin-top: 8px; font-size: 19px; font-weight: 500; color: var(--text-secondary); }
+    .subtitle:empty, .pill:empty, .date:empty, .footnote:empty { display: none; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .pill {
+      padding: 8px 16px; border-radius: 10px; background: var(--slate-tint);
+      border: 1.5px solid var(--slate-pale); color: var(--slate-darkest);
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700;
+    }
+    .date { font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+
+    #stage { position: relative; flex: 1; min-height: 0; }
+    #slope-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #labels-layer { position: absolute; inset: 0; pointer-events: none; }
+
+    .side-tag {
+      position: absolute;
+      display: inline-flex; align-items: baseline; gap: 12px;
+      padding: 8px 15px; border-radius: 11px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      white-space: nowrap; box-shadow: 0 3px 10px rgba(10, 10, 11, 0.05);
+    }
+    .side-tag.left { transform: translate(-100%, -50%); }
+    .side-tag.right { transform: translate(0, -50%); }
+    .side-tag.featured {
+      background: var(--slate-tint); border-color: var(--slate-ink); border-width: 2px;
+    }
+    .st-name { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .st-val { font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .side-tag.featured .st-name, .side-tag.featured .st-val { color: var(--slate-darkest); }
+
+    .footer {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer.minimal { border-top: none; padding-top: 0; justify-content: flex-end; }
+    .footnote { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+    .watermark {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      color: var(--slate-darkest); letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas">
+    <span class="corner-ref" aria-hidden="true">TubeAPI.io</span>
+    <div class="header">
+      <div>
+        <div class="title-row">
+          <span class="logo-box">
+            <svg width="24" height="24" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+              <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+              <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+              <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+              <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+            </svg>
+          </span>
+          <div class="title" id="title"></div>
+        </div>
+        <div class="subtitle" id="subtitle"></div>
+      </div>
+      <div class="header-right">
+        <div class="pill" id="pill"></div>
+        <div class="date" id="date"></div>
+      </div>
+    </div>
+
+    <div id="stage">
+      <svg id="slope-svg"></svg>
+      <div id="labels-layer"></div>
+    </div>
+
+    <div class="footer" id="footer">
+      <div class="footnote" id="footnote"></div>
+      <div class="watermark">
+        <svg width="15" height="15" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+          <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+          <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+          <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+          <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+        </svg>
+        <span id="watermark-text">AVATARITY.DEV</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const specUrl = params.get("spec") || "/spec.json";
+      const spec = await fetch(specUrl).then((r) => r.json());
+      await document.fonts.ready;
+
+      document.getElementById("title").textContent = spec.title || "";
+      document.getElementById("subtitle").textContent = spec.subtitle || "";
+      document.getElementById("pill").textContent = spec.pill || "";
+      document.getElementById("date").textContent = spec.date || "";
+      document.getElementById("footnote").textContent = spec.footnote || "";
+      if (!spec.footnote) document.getElementById("footer").classList.add("minimal");
+      document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
+
+      const stage = document.getElementById("stage");
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      const svg = document.getElementById("slope-svg");
+      const labels = document.getElementById("labels-layer");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs = {}, text = null) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        if (text !== null) n.textContent = text;
+        return n;
+      };
+
+      const items = spec.items || [];
+      const vals = items.flatMap((it) => [Number(it.leftValue || 0), Number(it.rightValue || 0)]);
+      const minV = spec.yMin ?? Math.min(...vals, 0);
+      const maxV = spec.yMax ?? Math.max(...vals, 1) * 1.06;
+      const isLog = spec.scale === "log" && minV > 0;
+
+      const PAD = { left: 325, right: 325, top: 76, bottom: 44 };
+      const plotH = H - PAD.top - PAD.bottom;
+      const xL = PAD.left;
+      const xR = W - PAD.right;
+
+      const mapY = (v) => {
+        const clamped = Math.max(minV, Math.min(maxV, v));
+        const u = isLog
+          ? (Math.log10(clamped) - Math.log10(minV)) / (Math.log10(maxV) - Math.log10(minV))
+          : (clamped - minV) / (maxV - minV);
+        return PAD.top + (1 - u) * plotH;
+      };
+
+      const cs = getComputedStyle(document.documentElement);
+      const bgCol = cs.getPropertyValue("--bg").trim() || "#FFFFFF";
+      const borderCol = cs.getPropertyValue("--border").trim() || "#D4D4D8";
+      const textCol = cs.getPropertyValue("--text").trim() || "#0A0A0B";
+      const textSec = cs.getPropertyValue("--text-secondary").trim() || "#52525B";
+      const slateInk = cs.getPropertyValue("--slate-ink").trim() || "#4F6782";
+
+      // Two crisp vertical anchor pillars + column headers
+      svg.appendChild(el("line", { x1: xL, y1: PAD.top - 18, x2: xL, y2: PAD.top + plotH + 18, stroke: borderCol, "stroke-width": 2 }));
+      svg.appendChild(el("line", { x1: xR, y1: PAD.top - 18, x2: xR, y2: PAD.top + plotH + 18, stroke: borderCol, "stroke-width": 2 }));
+
+      svg.appendChild(el("text", { x: xL, y: 28, "text-anchor": "middle", fill: textSec, "font-family": "Geist Mono, monospace", "font-size": 19, "font-weight": 900 }, spec.leftHeader || "Then"));
+      svg.appendChild(el("text", { x: xR, y: 28, "text-anchor": "middle", fill: textCol, "font-family": "Geist Mono, monospace", "font-size": 19, "font-weight": 900 }, spec.rightHeader || "Now"));
+
+      const ordered = [...items].sort((a, b) => Number(!!a.featured) - Number(!!b.featured));
+      const leftNodes = [];
+      const rightNodes = [];
+
+      ordered.forEach((it) => {
+        const yL = mapY(Number(it.leftValue || 0));
+        const yR = mapY(Number(it.rightValue || 0));
+        const isFeat = !!it.featured;
+        const col = it.color || (isFeat ? slateInk : (it.tone === "warn" ? "#DC2626" : (it.tone === "good" ? "#15803D" : "#71717A")));
+
+        svg.appendChild(el("line", { x1: xL, y1: yL, x2: xR, y2: yR, stroke: bgCol, "stroke-width": isFeat ? 13 : 8, opacity: 0.92 }));
+        svg.appendChild(el("line", { x1: xL, y1: yL, x2: xR, y2: yR, stroke: col, "stroke-width": isFeat ? 6.5 : 3.4, "stroke-linecap": "round", opacity: isFeat ? 1 : 0.85 }));
+
+        svg.appendChild(el("circle", { cx: xL, cy: yL, r: isFeat ? 9 : 6.5, fill: col, stroke: bgCol, "stroke-width": 2.5 }));
+        svg.appendChild(el("circle", { cx: xR, cy: yR, r: isFeat ? 9 : 6.5, fill: col, stroke: bgCol, "stroke-width": 2.5 }));
+
+        const lTag = document.createElement("div");
+        lTag.className = "side-tag left" + (isFeat ? " featured" : "");
+        lTag.innerHTML = `<span class="st-name">${it.name}</span><span class="st-val" style="color:${col};">${it.leftLabel}</span>`;
+        labels.appendChild(lTag);
+
+        const rTag = document.createElement("div");
+        rTag.className = "side-tag right" + (isFeat ? " featured" : "");
+        rTag.innerHTML = `<span class="st-val" style="color:${col};">${it.rightLabel}</span><span class="st-name">${it.name}</span>`;
+        labels.appendChild(rTag);
+
+        leftNodes.push({ el: lTag, anchorY: yL, y: yL, h: lTag.offsetHeight, col });
+        rightNodes.push({ el: rTag, anchorY: yR, y: yR, h: rTag.offsetHeight, col });
+      });
+
+      function relaxColumn(nodes) {
+        const sorted = [...nodes].sort((a, b) => a.anchorY - b.anchorY);
+        for (let pass = 0; pass < 50; pass++) {
+          for (let i = 0; i < sorted.length - 1; i++) {
+            const a = sorted[i], b = sorted[i + 1];
+            const minSep = (a.h + b.h) / 2 + 12;
+            const ov = minSep - (b.y - a.y);
+            if (ov > 0) { a.y -= ov / 2; b.y += ov / 2; }
+          }
+          for (const n of sorted) {
+            n.y = Math.max(PAD.top, Math.min(PAD.top + plotH, n.y));
+          }
+        }
+      }
+
+      relaxColumn(leftNodes);
+      relaxColumn(rightNodes);
+
+      leftNodes.forEach((n) => {
+        n.el.style.left = `${(xL - 22).toFixed(1)}px`;
+        n.el.style.top = `${n.y.toFixed(1)}px`;
+        if (Math.abs(n.y - n.anchorY) > 4) {
+          svg.appendChild(el("line", { x1: xL - 8, y1: n.anchorY, x2: xL - 20, y2: n.y, stroke: n.col, "stroke-width": 1.4, opacity: 0.65 }));
+        }
+      });
+      rightNodes.forEach((n) => {
+        n.el.style.left = `${(xR + 22).toFixed(1)}px`;
+        n.el.style.top = `${n.y.toFixed(1)}px`;
+        if (Math.abs(n.y - n.anchorY) > 4) {
+          svg.appendChild(el("line", { x1: xR + 8, y1: n.anchorY, x2: xR + 20, y2: n.y, stroke: n.col, "stroke-width": 1.4, opacity: 0.65 }));
+        }
+      });
+
+      window.__OVERLAPS = 0;
+      window.__COVERS = 0;
+      window.__OVERLAP_PAIRS = [];
+      window.__READY = true;
+    })();
+  </script>
+</body>
+</html>

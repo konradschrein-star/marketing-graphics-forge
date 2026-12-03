@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Bump Rank Race — Live Animated Editorial Explainer</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --slate-main: #7A94B0;
+        --slate-ink: #4F6782;
+        --slate-darkest: #22303F;
+        --slate-pale: #C3D0DE;
+        --slate-tint: #EEF2F6;
+
+        --bg: #FFFFFF;
+        --panel: #F8F8F9;
+        --border: #E4E4E7;
+        --text: #0A0A0B;
+        --text-secondary: #52525B;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%; height: 100%; overflow: hidden;
+        background: var(--bg);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased; color: var(--text);
+      }
+
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: var(--bg); display: flex; flex-direction: column;
+        padding: 46px 68px 36px 68px;
+      }
+
+      .corner-ref {
+        position: absolute; top: 8px; right: 14px; z-index: 60;
+        font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 500;
+        letter-spacing: 0.04em; color: #6C6C72; opacity: 0.14; pointer-events: none;
+      }
+
+      .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 18px; }
+      .title-row { display: flex; align-items: center; gap: 16px; }
+      .logo-box {
+        width: 46px; height: 46px; border-radius: 12px; background: var(--slate-darkest);
+        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .title { font-size: 52px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.03; color: var(--text); }
+      .subtitle { margin-top: 8px; font-size: 20px; font-weight: 500; color: var(--text-secondary); }
+      .subtitle:empty, .pill:empty, .date-note:empty, .footnote:empty { display: none; }
+      .footer.minimal { border-top: none; padding-top: 0; justify-content: flex-end; }
+      .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+      .pill {
+        padding: 9px 18px; border-radius: 10px; background: var(--slate-tint);
+        border: 1.5px solid var(--slate-pale); color: var(--slate-darkest);
+        font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700;
+      }
+      .date-note { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+
+      #stage-wrap { position: relative; flex: 1; min-height: 0; }
+      #bump-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #labels-layer { position: absolute; inset: 0; pointer-events: none; }
+
+      .left-label {
+        position: absolute; transform: translate(-100%, -50%);
+        font-size: 20px; font-weight: 800; color: var(--text-secondary); white-space: nowrap;
+      }
+      .left-label.featured { color: var(--slate-darkest); font-weight: 900; }
+
+      .rank-pill {
+        position: absolute; transform: translateY(-50%);
+        display: inline-flex; align-items: center; gap: 13px;
+        padding: 11px 18px; border-radius: 13px;
+        background: var(--bg); border: 1.5px solid var(--border);
+        white-space: nowrap; box-shadow: 0 4px 12px rgba(10, 10, 11, 0.06);
+      }
+      .rank-pill.featured { background: var(--slate-tint); border-color: var(--slate-ink); border-width: 2px; }
+      .rank-pill.dead { background: #FEF2F2; border-color: #FECACA; }
+      .rank-num { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 800; color: var(--text-secondary); min-width: 26px; }
+      .rank-pill.featured .rank-num { color: var(--slate-ink); }
+      .rank-pill.dead .rank-num { color: #B91C1C; }
+      .rank-name { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+      .rank-pill.featured .rank-name { color: var(--slate-darkest); font-weight: 900; }
+      .rank-pill.dead .rank-name { color: #991B1B; }
+
+      #beat-dock {
+        position: absolute; right: 56px; top: 18px; width: 440px; z-index: 30; pointer-events: none;
+      }
+      .beat-card {
+        position: absolute; right: 0; top: 0; width: 100%; opacity: 0;
+        padding: 13px 20px; border-radius: 14px;
+        background: rgba(255, 255, 255, 0.97); border: 1.5px solid var(--border);
+        box-shadow: 0 10px 26px rgba(10, 10, 11, 0.08);
+      }
+      .beat-kicker {
+        font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-ink); margin-bottom: 3px;
+      }
+      .beat-title { font-size: 28px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.06; color: var(--text); }
+      .beat-body { margin-top: 4px; font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--text-secondary); }
+      .beat-body strong { color: var(--text); font-weight: 800; }
+
+      .footer {
+        margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+        display: flex; justify-content: space-between; align-items: center;
+      }
+      .footnote { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+      .watermark {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700;
+        color: var(--slate-darkest); letter-spacing: 0.04em;
+      }
+
+      #endcard-layer {
+        position: absolute; inset: 0; background: var(--bg); z-index: 45;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 0 72px; opacity: 0; pointer-events: none;
+      }
+      #end-mark {
+        width: 72px; height: 72px; border-radius: 18px; background: var(--slate-darkest);
+        display: flex; align-items: center; justify-content: center; margin-bottom: 34px;
+      }
+      #end-headline { font-size: 76px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.07; color: var(--text); max-width: 1400px; }
+      #end-headline span { color: var(--slate-ink); }
+      #end-sub { margin-top: 24px; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 600; color: var(--text-secondary); }
+
+      html[data-resolution="portrait"] #root { padding: 120px 36px 170px 36px; }
+      html[data-resolution="portrait"] .title { font-size: 42px; }
+      html[data-resolution="portrait"] .left-label { font-size: 14px; }
+      html[data-resolution="portrait"] .rank-name { font-size: 15px; }
+      html[data-resolution="portrait"] #beat-dock { left: 36px; right: 36px; top: 215px; width: auto; }
+      html[data-resolution="portrait"] #end-headline { font-size: 62px; }
+      html[data-resolution="portrait"] #end-sub { font-size: 22px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.0" data-width="1920" data-height="1080">
+      <span class="corner-ref" data-layout-ignore="true" aria-hidden="true">TubeAPI.io</span>
+
+      <div class="header" data-layout-ignore="true">
+        <div>
+          <div class="title-row">
+            <span class="logo-box">
+              <svg width="24" height="24" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+                <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+                <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+                <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+                <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+              </svg>
+            </span>
+            <div class="title" id="title"></div>
+          </div>
+          <div class="subtitle" id="subtitle"></div>
+        </div>
+        <div class="header-right">
+          <div class="pill" id="pill"></div>
+          <div class="date-note" id="date-note"></div>
+        </div>
+      </div>
+
+      <div id="stage-wrap" data-layout-ignore="true">
+        <svg id="bump-svg"></svg>
+        <div id="labels-layer"></div>
+      </div>
+      <div id="beat-dock" data-layout-ignore="true"></div>
+
+      <div class="footer" data-layout-ignore="true">
+        <div class="footnote" id="footnote"></div>
+        <div class="watermark">
+          <svg width="15" height="15" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+            <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+            <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+            <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+            <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+          </svg>
+          <span id="watermark-text">AVATARITY.DEV</span>
+        </div>
+      </div>
+
+      <div id="endcard-layer" data-layout-ignore="true">
+        <div id="end-mark">
+          <svg width="42" height="42" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+            <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+            <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+            <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+            <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+          </svg>
+        </div>
+        <div id="end-headline"></div>
+        <div id="end-sub"></div>
+      </div>
+
+      <audio id="sfx_reset" class="clip" src="assets/sfx/reset_cascade.wav" data-start="0.55" data-duration="0.85" data-volume="0.50" data-track-index="10"></audio>
+      <audio id="sfx_p1" class="clip" src="assets/sfx/cluster_pops.wav" data-start="1.65" data-duration="1.10" data-volume="0.56" data-track-index="11"></audio>
+      <audio id="sfx_p2" class="clip" src="assets/sfx/trap_pops.wav" data-start="6.10" data-duration="1.10" data-volume="0.58" data-track-index="12"></audio>
+      <audio id="sfx_p3" class="clip" src="assets/sfx/winner_pops.wav" data-start="10.80" data-duration="1.25" data-volume="0.64" data-track-index="12"></audio>
+      <audio id="sfx_resolve" class="clip" src="assets/sfx/resolve.wav" data-start="17.10" data-duration="2.55" data-volume="0.65" data-track-index="13"></audio>
+    </div>
+
+    <script type="module">
+      const rootEl = document.getElementById("root");
+      const DURATION = Number(rootEl.dataset.duration || 20.0);
+      const IS_PORTRAIT = Number(rootEl.dataset.height || 1080) > Number(rootEl.dataset.width || 1920);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const smoothRange = (t, t0, t1, ease = easeOutCubic) => (t <= t0 ? 0 : t >= t1 ? 1 : ease((t - t0) / (t1 - t0)));
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      let renderAtFn = () => {};
+      let lastT = -999;
+
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          const t = tl.time();
+          if (Math.abs(t - lastT) > 1e-5) renderAtFn(t);
+        },
+      });
+      tl.to({}, { duration: DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+      async function loadTheme() {
+        try {
+          const r = await fetch("./assets/data/theme.json");
+          return r.ok ? await r.json() : null;
+        } catch { return null; }
+      }
+
+      async function buildScene() {
+        await document.fonts.ready;
+        const [spec, theme] = await Promise.all([
+          fetch("./assets/data/spec.json").then((r) => r.json()),
+          loadTheme(),
+        ]);
+
+        if (theme?.cssVars) {
+          for (const [k, v] of Object.entries(theme.cssVars)) document.documentElement.style.setProperty(k, v);
+        }
+        if (theme?.styleOverridesCss) {
+          const st = document.createElement("style");
+          st.textContent = theme.styleOverridesCss;
+          document.head.appendChild(st);
+        }
+        if (theme?.logoMarkSvg) {
+          for (const b of document.querySelectorAll(".logo-box, #end-mark")) b.innerHTML = theme.logoMarkSvg;
+        }
+
+        document.getElementById("title").textContent = spec.title || "";
+        document.getElementById("subtitle").textContent = spec.subtitle || "";
+        document.getElementById("pill").textContent = spec.pill || "";
+        document.getElementById("date-note").textContent = spec.date || "";
+        document.getElementById("footnote").textContent = spec.footnote || "";
+        if (!spec.footnote) document.querySelector(".footer").classList.add("minimal");
+        document.getElementById("watermark-text").textContent = theme?.watermark || spec.watermark || "AVATARITY.DEV";
+
+        const exp = spec.explainer || {};
+        const endCard = exp.endCard || {
+          headlineHtml: "New #1 in AI video value<br /><span>Avatarity.dev</span>",
+          subline: "$30/mo · 2,000 clips + 5,000 images",
+        };
+        document.getElementById("end-headline").innerHTML = endCard.headlineHtml;
+        document.getElementById("end-sub").textContent = endCard.subline || "";
+
+        const stageWrap = document.getElementById("stage-wrap");
+        const W = stageWrap.clientWidth;
+        const H = stageWrap.clientHeight;
+        const svg = document.getElementById("bump-svg");
+        const labels = document.getElementById("labels-layer");
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+        const NS = "http://www.w3.org/2000/svg";
+        const el = (tag, attrs = {}, text = null) => {
+          const n = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+          if (text !== null) n.textContent = text;
+          return n;
+        };
+
+        const periods = spec.periods || [];
+        const series = spec.series || [];
+        const maxRank = spec.maxRank || Math.max(...series.flatMap((s) => s.ranks || [1]), series.length);
+
+        const PAD = IS_PORTRAIT
+          ? { left: 135, right: 195, top: 230, bottom: 56 }
+          : { left: 210, right: 320, top: 112, bottom: 48 };
+        const plotW = W - PAD.left - PAD.right;
+        const plotH = H - PAD.top - PAD.bottom;
+
+        const xAt = (ci) => PAD.left + (periods.length > 1 ? (ci / (periods.length - 1)) * plotW : plotW / 2);
+        const yAt = (rank) => PAD.top + (maxRank > 1 ? ((rank - 1) / (maxRank - 1)) * plotH : plotH / 2);
+
+        const defs = el("defs");
+        const clipRect = el("rect", { x: PAD.left - 16, y: 0, width: plotW + 32, height: H });
+        const clip = el("clipPath", { id: "raceClip" });
+        clip.appendChild(clipRect);
+        defs.appendChild(clip);
+        svg.appendChild(defs);
+
+        function pointAtX(pathEl, totalLen, targetX) {
+          let lo = 0, hi = totalLen;
+          for (let i = 0; i < 14; i++) {
+            const mid = (lo + hi) * 0.5;
+            if (pathEl.getPointAtLength(mid).x < targetX) lo = mid;
+            else hi = mid;
+          }
+          return pathEl.getPointAtLength((lo + hi) * 0.5);
+        }
+
+        const periodEls = periods.map((pLabel, ci) => {
+          const x = xAt(ci);
+          const ln = el("line", { x1: x, y1: PAD.top - 18, x2: x, y2: PAD.top + plotH + 18, stroke: "#E4E4E7", "stroke-width": 1.6, "stroke-dasharray": "5 5" });
+          const tx = el("text", { x, y: PAD.top - 36, "text-anchor": "middle", fill: "#52525B", "font-family": "JetBrains Mono, monospace", "font-size": 18, "font-weight": 800 }, pLabel);
+          svg.appendChild(ln);
+          svg.appendChild(tx);
+          return { ln, tx, x };
+        });
+
+        const raceGroup = el("g", { "clip-path": "url(#raceClip)" });
+        svg.appendChild(raceGroup);
+
+        const ordered = [...series].sort((a, b) => Number(!!a.featured) - Number(!!b.featured));
+        const fallbackColors = ["#A1A1AA", "#71717A", "#D97706", "#52525B", "#DC2626"];
+
+        const ribbons = ordered.map((s, idx) => {
+          const ranks = s.ranks || [];
+          const isFeat = !!s.featured;
+          const isDead = !!s.dead;
+          const color = s.color || (isFeat ? "#4F6782" : (isDead ? "#DC2626" : fallbackColors[idx % fallbackColors.length]));
+          const pts = ranks.map((r, ci) => ({ x: xAt(ci), y: yAt(r), r }));
+
+          let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[i], p1 = pts[i + 1];
+            const mx = (p0.x + p1.x) / 2;
+            d += ` C ${mx.toFixed(1)} ${p0.y.toFixed(1)}, ${mx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+          }
+
+          raceGroup.appendChild(el("path", { d, fill: "none", stroke: "#FFFFFF", "stroke-width": isFeat ? 16 : 11, "stroke-linecap": "round", opacity: 0.92 }));
+          const pathEl = el("path", {
+            d, fill: "none", stroke: color,
+            "stroke-width": isFeat ? 9 : 5,
+            "stroke-linecap": "round",
+            "stroke-dasharray": isDead ? "11 8" : "none",
+            opacity: isFeat ? 1 : 0.84,
+          });
+          raceGroup.appendChild(pathEl);
+
+          pts.forEach((pt) => {
+            raceGroup.appendChild(el("circle", { cx: pt.x, cy: pt.y, r: isFeat ? 11 : 8, fill: color, stroke: "#FFFFFF", "stroke-width": 3 }));
+          });
+
+          const totalLen = pathEl.getTotalLength();
+          const leadDot = el("circle", { cx: pts[0].x, cy: pts[0].y, r: isFeat ? 13 : 9, fill: color, stroke: "#FFFFFF", "stroke-width": 3.5 });
+          svg.appendChild(leadDot);
+
+          const leftLbl = document.createElement("div");
+          leftLbl.className = "left-label" + (isFeat ? " featured" : "");
+          leftLbl.style.left = `${(pts[0].x - 26).toFixed(1)}px`;
+          leftLbl.style.top = `${pts[0].y.toFixed(1)}px`;
+          leftLbl.textContent = s.name;
+          labels.appendChild(leftLbl);
+
+          const last = pts[pts.length - 1];
+          const pill = document.createElement("div");
+          pill.className = "rank-pill" + (isFeat ? " featured" : "") + (isDead ? " dead" : "");
+          pill.style.left = `${(last.x + 26).toFixed(1)}px`;
+          pill.style.top = `${last.y.toFixed(1)}px`;
+          pill.innerHTML = `<span class="rank-num">${s.endLabel || "#" + last.r}</span><span class="rank-name">${s.name}</span>`;
+          labels.appendChild(pill);
+
+          return { pathEl, totalLen, leadDot, pill, pts };
+        });
+
+        const beatWindows = [
+          { start: 1.40, end: 5.80 },
+          { start: 6.00, end: 10.50 },
+          { start: 10.70, end: 15.60 },
+        ];
+        const defaultBeats = [
+          { kicker: "01 · 2024 START", title: "Old leaders on top", bodyHtml: "Early hype kept high-priced tools at #1" },
+          { kicker: "02 · 2025 SHAKEUP", title: "Sora crashes out", bodyHtml: "High burn rates flipped the board" },
+          { kicker: "03 · 2026 FINISH", title: "Avatarity takes #1", bodyHtml: "Flat-rate value wins the long race" },
+        ];
+        const beatDock = document.getElementById("beat-dock");
+        const beats = (Array.isArray(exp.beats) && exp.beats.length ? exp.beats : defaultBeats)
+          .slice(0, 3)
+          .map((b, i) => {
+            const d = document.createElement("div");
+            d.className = "beat-card";
+            d.innerHTML = `<div class="beat-kicker">${b.kicker || ""}</div><div class="beat-title">${b.title || ""}</div><div class="beat-body">${b.bodyHtml || ""}</div>`;
+            beatDock.appendChild(d);
+            return { ...beatWindows[i], el: d };
+          });
+
+        const endLayer = document.getElementById("endcard-layer");
+        const endMark = document.getElementById("end-mark");
+        const endHead = document.getElementById("end-headline");
+        const endSub = document.getElementById("end-sub");
+
+        function renderAt(t) {
+          lastT = t;
+
+          let prog = 1.0;
+          if (t <= 0.55) {
+            prog = 1.0;
+          } else if (t < 1.35) {
+            prog = 1.0 - smoothRange(t, 0.55, 1.15, easeInOutCubic);
+          } else if (t < 15.40) {
+            // Smooth staged progress across 3 intervals matching the 3 beats
+            const p1 = smoothRange(t, 1.60, 4.20, easeInOutCubic) * 0.34;
+            const p2 = smoothRange(t, 6.10, 8.80, easeInOutCubic) * 0.33;
+            const p3 = smoothRange(t, 10.80, 13.60, easeInOutCubic) * 0.33;
+            prog = clamp01(p1 + p2 + p3);
+          } else {
+            prog = 1.0;
+          }
+
+          const sweepX = PAD.left + plotW * prog;
+          clipRect.setAttribute("width", Math.max(0, (sweepX - (PAD.left - 16)) + (prog >= 0.999 ? 16 : 0)).toFixed(1));
+          const pillOp = t <= 0.55 ? 1.0 : smoothRange(prog, 0.90, 1.0);
+
+          for (const rb of ribbons) {
+            const pt = prog >= 0.999
+              ? rb.pts[rb.pts.length - 1]
+              : (prog <= 0.001 ? rb.pts[0] : pointAtX(rb.pathEl, rb.totalLen, sweepX));
+            rb.leadDot.setAttribute("cx", pt.x.toFixed(1));
+            rb.leadDot.setAttribute("cy", pt.y.toFixed(1));
+            rb.leadDot.style.opacity = prog > 0.01 ? "1" : "0";
+            rb.pill.style.opacity = pillOp.toFixed(3);
+          }
+
+          for (const b of beats) {
+            const inF = smoothRange(t, b.start, b.start + 0.40, easeOutCubic);
+            const outF = 1 - smoothRange(t, b.end - 0.35, b.end, easeInOutCubic);
+            const vis = t >= b.start && t < b.end ? Math.min(inF, outF) : 0;
+            b.el.style.opacity = vis.toFixed(3);
+            b.el.style.transform = `translateY(${((1 - inF) * 18 - (1 - outF) * 12).toFixed(1)}px)`;
+          }
+
+          const endIn = smoothRange(t, 17.10, 17.65, easeInOutCubic);
+          endLayer.style.opacity = endIn.toFixed(3);
+          if (endIn > 0.001) {
+            const hIn = smoothRange(t, 17.35, 17.95, easeOutCubic);
+            const sIn = smoothRange(t, 17.60, 18.15, easeOutCubic);
+            endMark.style.opacity = hIn.toFixed(3);
+            endHead.style.opacity = hIn.toFixed(3);
+            endHead.style.transform = `translateY(${((1 - hIn) * 24).toFixed(1)}px)`;
+            endSub.style.opacity = sIn.toFixed(3);
+            endSub.style.transform = `translateY(${((1 - sIn) * 14).toFixed(1)}px)`;
+          }
+        }
+
+        renderAtFn = renderAt;
+        window.addEventListener("hf-seek", (ev) => renderAt(ev.detail.time));
+        renderAt(0);
+      }
+
+      window.__hf.buildReady["main"] = buildScene();
+    </script>
+  </body>
+</html>

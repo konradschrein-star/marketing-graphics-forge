@@ -1,0 +1,53 @@
+{
+  "mode": "slope",
+  "title": "Cost of 1 Full AI Video — 2024 vs 2026",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "AVATARITY.DEV",
+  "leftHeader": "2024",
+  "rightHeader": "2026",
+  "scale": "log",
+  "yMin": 0.5,
+  "yMax": 120,
+  "provenance": {
+    "collectedAtUtc": "2026-12-03T15:00:00Z",
+    "notes": "Estimated cost of 1 finished 5-minute AI video (~60 clips at ~5s each) comparing early 2024 per-clip credit pricing vs 2026 published plans: Vertex Veo Fast ($72), Runway Pro/Unlimited effective ($58), Kling Pro ($20), Avatarity $30/mo flat plan ($0.90/video at 33 videos/mo)."
+  },
+  "items": [
+    {
+      "name": "Vertex Fast",
+      "leftValue": 90,
+      "leftLabel": "$90",
+      "rightValue": 72,
+      "rightLabel": "$72",
+      "tone": "muted"
+    },
+    {
+      "name": "Runway",
+      "leftValue": 90,
+      "leftLabel": "$90",
+      "rightValue": 58,
+      "rightLabel": "$58",
+      "tone": "muted"
+    },
+    {
+      "name": "Kling",
+      "leftValue": 60,
+      "leftLabel": "$60",
+      "rightValue": 20,
+      "rightLabel": "$20",
+      "tone": "muted"
+    },
+    {
+      "name": "Avatarity",
+      "leftValue": 90,
+      "leftLabel": "$90",
+      "rightValue": 0.9,
+      "rightLabel": "$0.90",
+      "featured": true,
+      "tone": "brand"
+    }
+  ]
+}

@@ -718,6 +718,79 @@
         }
       },
       "additionalProperties": true
+    },
+    "waterfall": {
+      "type": "object",
+      "required": ["mode", "title", "steps"],
+      "properties": {
+        "mode": { "const": "waterfall" },
+        "title": { "type": "string", "minLength": 3 },
+        "subtitle": { "type": "string" },
+        "pill": { "type": "string" },
+        "date": { "type": "string" },
+        "yMax": { "type": "number", "exclusiveMinimum": 0 },
+        "footnote": { "type": "string" },
+        "watermark": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": ["label", "valueLabel"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "value": { "type": "number" },
+              "valueLabel": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string", "enum": ["start", "delta", "total"] },
+              "tone": { "type": "string", "enum": ["brand", "muted", "warn", "amber", "good", "dark"] },
+              "featured": { "type": "boolean" },
+              "color": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "slope": {
+      "type": "object",
+      "required": ["mode", "title", "items"],
+      "properties": {
+        "mode": { "const": "slope" },
+        "title": { "type": "string", "minLength": 3 },
+        "subtitle": { "type": "string" },
+        "pill": { "type": "string" },
+        "date": { "type": "string" },
+        "leftHeader": { "type": "string" },
+        "rightHeader": { "type": "string" },
+        "scale": { "type": "string", "enum": ["linear", "log"] },
+        "yMin": { "type": "number" },
+        "yMax": { "type": "number" },
+        "footnote": { "type": "string" },
+        "watermark": { "type": "string" },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": ["name", "leftValue", "leftLabel", "rightValue", "rightLabel"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "leftValue": { "type": "number" },
+              "leftLabel": { "type": "string", "minLength": 1 },
+              "rightValue": { "type": "number" },
+              "rightLabel": { "type": "string", "minLength": 1 },
+              "tone": { "type": "string", "enum": ["brand", "muted", "warn", "good"] },
+              "featured": { "type": "boolean" },
+              "color": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
     }
   }
 }

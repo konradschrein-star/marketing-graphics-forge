@@ -242,44 +242,76 @@
         // Concentric bottom-tangent circles (largest in back, smallest in front)
         const sorted = [...items].sort((a, b) => Number(b.value) - Number(a.value));
         const maxR = Math.min(H * 0.44, W * 0.34);
-        const cx = W * 0.40;
+        const cx = W * 0.37;
         const baseY = H * 0.92;
 
         svg.appendChild(el("line", { x1: 60, y1: baseY, x2: W - 60, y2: baseY, stroke: "#E4E4E7", "stroke-width": 1.5 }));
 
-        sorted.forEach((it, idx) => {
-          const r = Math.max(12, Math.sqrt(Number(it.value) / maxVal) * maxR);
+        // Precompute circle geometry & ideal anchor Y on upper-right rim
+        const geom = sorted.map((it, idx) => {
+          const r = Math.max(18, Math.sqrt(Number(it.value) / maxVal) * maxR);
           const cy = baseY - r;
+          const anchorY = idx === 0 ? cy - r * 0.46 : cy - r * 0.35;
+          const dy = anchorY - cy;
+          const dotX = cx + Math.sqrt(Math.max(0, r * r - dy * dy));
+          return { it, idx, r, cy, anchorY, dotX, labelY: anchorY };
+        });
+
+        // Vertical collision relaxation for right-side label rows (top-down + bottom-up)
+        const minGap = 62;
+        const minTop = 74;
+        const maxBot = baseY - 28;
+        geom[0].labelY = Math.max(minTop, geom[0].labelY);
+        for (let i = 1; i < geom.length; i++) {
+          geom[i].labelY = Math.max(geom[i].labelY, geom[i - 1].labelY + minGap);
+        }
+        if (geom[geom.length - 1].labelY > maxBot) {
+          geom[geom.length - 1].labelY = maxBot;
+          for (let i = geom.length - 2; i >= 0; i--) {
+            geom[i].labelY = Math.min(geom[i].labelY, geom[i + 1].labelY - minGap);
+          }
+        }
+
+        const labelX = cx + maxR + 108;
+        const elbowX = cx + maxR + 48;
+
+        geom.forEach(({ it, idx, r, cy, anchorY, dotX, labelY }) => {
           const isFeat = !!it.featured;
           svg.appendChild(el("circle", {
             cx, cy, r,
-            fill: isFeat ? "url(#gradHero)" : (idx === 1 ? "#E4E4E7" : "#F4F4F5"),
+            fill: it.color || (isFeat ? "url(#gradHero)" : (idx === 1 ? "#E4E4E7" : (idx === 2 ? "#F4F4F5" : "#FAFAFA"))),
             stroke: isFeat ? "#22303F" : "#A1A1AA",
             "stroke-width": isFeat ? 2.5 : 1.8,
           }));
+        });
 
-          // Clean horizontal pointer line to right-side label stack
-          const topY = baseY - 2 * r;
-          const labelY = sorted.length > 1
-            ? Math.max(60, Math.min(H - 80, topY + (idx === 0 ? 44 : 18)))
-            : cy;
-          const labelX = cx + maxR + 90;
-          const dotX = cx + Math.sqrt(Math.max(0, r * r - Math.pow(labelY - cy, 2)));
-
-          svg.appendChild(el("line", {
-            x1: (isFinite(dotX) ? dotX : cx + r).toFixed(1),
-            y1: labelY.toFixed(1),
-            x2: (labelX - 18).toFixed(1),
-            y2: labelY.toFixed(1),
+        // Draw crisp dogleg leader connectors & rim dots above all circles
+        geom.forEach(({ it, anchorY, dotX, labelY }) => {
+          const isFeat = !!it.featured;
+          const pathD = Math.abs(anchorY - labelY) < 2
+            ? `M ${dotX.toFixed(1)} ${anchorY.toFixed(1)} L ${(labelX - 18).toFixed(1)} ${labelY.toFixed(1)}`
+            : `M ${dotX.toFixed(1)} ${anchorY.toFixed(1)} L ${elbowX.toFixed(1)} ${anchorY.toFixed(1)} L ${(elbowX + 22).toFixed(1)} ${labelY.toFixed(1)} L ${(labelX - 18).toFixed(1)} ${labelY.toFixed(1)}`;
+          svg.appendChild(el("path", {
+            d: pathD,
+            fill: "none",
             stroke: isFeat ? "#4F6782" : "#A1A1AA",
-            "stroke-width": isFeat ? 2.2 : 1.5,
+            "stroke-width": isFeat ? 2.4 : 1.6,
             "stroke-dasharray": isFeat ? "none" : "4 4",
+            "stroke-linejoin": "round",
+          }));
+          svg.appendChild(el("circle", {
+            cx: dotX.toFixed(1),
+            cy: anchorY.toFixed(1),
+            r: isFeat ? 5.5 : 4,
+            fill: isFeat ? "#22303F" : "#71717A",
+            stroke: "#FFFFFF",
+            "stroke-width": 2,
           }));
 
           const row = document.createElement("div");
           row.style.cssText = `position:absolute; left:${labelX.toFixed(1)}px; top:${labelY.toFixed(1)}px; transform:translateY(-50%); display:flex; align-items:baseline; gap:14px; white-space:nowrap;`;
           row.innerHTML = `
-            <span style="font-family:'Geist Mono',monospace; font-size:${isFeat ? 44 : 30}px; font-weight:900; color:${isFeat ? "var(--slate-darkest)" : "var(--text)"};">${it.valueLabel}</span>
+            <span style="font-family:'Geist Mono',monospace; font-size:${isFeat ? 46 : 30}px; font-weight:900; color:${isFeat ? "var(--slate-darkest)" : "var(--text)"};">${it.valueLabel}</span>
             <span style="font-size:${isFeat ? 24 : 20}px; font-weight:800; color:${isFeat ? "var(--slate-ink)" : "var(--text-secondary)"};">${it.name}</span>
           `;
           labels.appendChild(row);

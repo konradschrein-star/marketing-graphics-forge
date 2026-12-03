@@ -1,0 +1,20 @@
+{
+  "mode": "bubbles",
+  "layout": "nested",
+  "title": "AI Video Clips for $30",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-03T15:00:00Z",
+    "notes": "Concentric area-proportional comparison of 5-second AI video clips per $30 budget: Avatarity 2,000 clips ($30 flat plan) vs Kling Pro 100 clips vs Luma 33 clips vs Runway 23 clips."
+  },
+  "items": [
+    { "name": "Avatarity", "value": 2000, "valueLabel": "2,000", "featured": true },
+    { "name": "Kling", "value": 100, "valueLabel": "100" },
+    { "name": "Luma", "value": 33, "valueLabel": "33" },
+    { "name": "Runway", "value": 23, "valueLabel": "23" }
+  ]
+}
