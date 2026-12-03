@@ -1,0 +1,25 @@
+{
+  "mode": "dumbbell",
+  "title": "Clips for $30 — Advertised vs Usable",
+  "subtitle": "",
+  "fromLegend": "Advertised",
+  "toLegend": "Usable clips",
+  "scale": "log",
+  "xMin": 8,
+  "xMax": 3200,
+  "footnote": "",
+  "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-03T12:00:00Z",
+    "datasetFile": "data/ai-video-pricing-dec-2026.json",
+    "notes": "Assumes typical 2x generation retry rate on paid credit platforms vs. free failed renders on Avatarity.",
+    "sourceUrls": ["https://avatarity.dev", "https://runwayml.com/pricing", "https://lumalabs.ai/pricing"]
+  },
+  "items": [
+    { "name": "Avatarity", "fromValue": 2000, "fromLabel": "2,000", "toValue": 2000, "toLabel": "2,000", "deltaLabel": "0% lost", "tone": "brand", "featured": true },
+    { "name": "Kling", "fromValue": 100, "fromLabel": "100", "toValue": 50, "toLabel": "50", "deltaLabel": "-50%", "tone": "warn" },
+    { "name": "Vertex", "fromValue": 75, "fromLabel": "75", "toValue": 38, "toLabel": "38", "deltaLabel": "-50%", "tone": "warn" },
+    { "name": "Luma", "fromValue": 33, "fromLabel": "33", "toValue": 17, "toLabel": "17", "deltaLabel": "-50%", "tone": "warn" },
+    { "name": "Runway", "fromValue": 23, "fromLabel": "23", "toValue": 12, "toLabel": "12", "deltaLabel": "-50%", "tone": "warn" }
+  ]
+}

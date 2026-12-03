@@ -1,12 +1,12 @@
-# Marketing Graphics Forge (v3.1 — Autonomous Swarm + Billboard Minimalism)
+# Marketing Graphics Forge (v4.0 — Tasteful Autonomous Production)
 
 [![License: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/License-Apache--2.0%20%2B%20CC%20BY%204.0-4F6782.svg)](LICENSE)
 [![Sponsor / Donate](https://img.shields.io/badge/Donate-Buy%20Me%20GPU%20Credits-22303F.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/konradschrein-star)
 [![Built by Avatarity](https://img.shields.io/badge/Built%20by-Avatarity.dev-EEF2F6.svg?labelColor=22303F)](https://avatarity.dev)
 [![TubeAPI.io](https://img.shields.io/badge/Also-TubeAPI.io-F4F4F5.svg?labelColor=4F6782)](https://tubeapi.io)
 
-> **Built for autonomous agent swarms — not fragile Figma babysitting or walls of academic text.**
-> Pulls live API pricing & detects breaking price changes (`watch_prices.py`), validates specs against strict JSON Schemas with self-healing `fix_hints[]`, enforces a hard **Billboard Minimalism / Anti-Wall-of-Text Gate** (`collect_data.py lint` — strict word budgets, zero duplicate axis numbers, auto-collapsing optional chrome), renders **9 static 2K/4K engines** + **4 live animated explainers (`16:9` X & `9:16` Shorts/Reels/TikTok)** across **5 composable brand Theme Packs**, enforces hard DOM & pixel/audio/freshness/VLM QC (`qc.py`), and exposes everything through a **zero-dependency stdio MCP server** (`mcp_server/server.py`).
+> **Built for tasteful autonomous agent swarms — not fragile Figma babysitting or walls of academic text.**
+> Gives agents an **Engine Taste Catalog (`recommend_engine`)** so they choose the right visual shape instead of defaulting to boring bar/line charts, enforces strict JSON Schemas & a **Billboard Minimalism Gate** (tight word budgets, zero trailing heading periods, zero duplicate coordinates), renders **15 static 2K/4K visual engines** (including **Sankey flows**, **Treemap bentos**, **Scale bubbles**, **Before/After dumbbells**, **Bump rank races**, **Leak funnels**, and **3D towers**) + **optional multi-slide Carousels** + **6 live animated explainers (`16:9` & `9:16` Shorts/Reels/TikTok)** across **5 brand Theme Packs**, auto-forges live OpenRouter price-drop & new-release graphics (`watch_prices.py --auto-forge`), enforces hard DOM & pixel/audio/freshness/VLM QC (`qc.py`), and exposes all 10 tools via a **zero-dependency stdio MCP server** (`mcp_server/server.py`).
 
 Built by Konrad ([Avatarity.dev](https://avatarity.dev) · [TubeAPI.io](https://tubeapi.io)) — packaged as both a drop-in AI agent skill (`SKILL.md`) and a standalone MCP server.
 
@@ -45,19 +45,19 @@ Licensed under **Apache 2.0** (code) + **CC BY 4.0** (visual templates & framewo
   - Spec schema + normie-jargon + dataset freshness (`--max-age-days`) verification.
   - Optional multimodal VLM visual critic (`--vision-qc` via `google-genai`).
 
-### Pillar 3 — Multi-Brand Styles, `9:16` Vertical Shorts & 13 Visualization Engines
+### Pillar 3 — Multi-Brand Styles, `9:16` Vertical Shorts & 22 Visual Engines
+- **Agent Taste Catalog ([`catalog/engines.json`](catalog/engines.json) + [`references/agent-taste-playbook.md`](references/agent-taste-playbook.md))** — Guides autonomous agents to pick the most engaging visual representation (`sankey`, `treemap`, `bubbles`, `dumbbell`, `bump`, `funnel`, `towers`, `matrix`, `snowball`, `quadrant`, `tier`, `budget`, `carousel`) and rotate visual shapes across campaigns.
 - **5 Composable Brand Theme Packs ([`themes/`](themes/))** — `--theme avatarity-light | avatarity-dark | tubeapi | editorial-print | swiss-mono` (styles CSS variables, logo SVG, watermark, AND Three.js WebGL lighting/floor/monolith materials!).
-- **9 Static Engines (`forge.py`)**: `matrix`, `quadrant`, `snowball`, `budget`, `tier`, `towers` (4K beveled 3D), `receipt`, `2d`, `3d` (4K isometric XYZ cube).
-- **4 Live Animated Explainers (`build_explainer.py`)** supporting BOTH **`16:9` (`1920×1080`)** AND **`9:16` (`1080×1920` Shorts/Reels/TikTok)** + `--theme`:
-  - `towers` ([`templates/explainer-3d-towers.html`](templates/explainer-3d-towers.html)) — Live Three.js beveled tower extrusion + rolling counters + dynamic pullback.
-  - `snowball` ([`templates/explainer-snowball.html`](templates/explainer-snowball.html)) — Live month-by-month bill divergence + unfolding shaded savings gap.
-  - `quadrant` ([`templates/explainer-quadrant.html`](templates/explainer-quadrant.html)) — Zone-by-zone zero-overlap quadrant drops.
-  - `cube` ([`templates/explainer-3d-cube.html`](templates/explainer-3d-cube.html)) — Live Three.js 50-node XYZ risk cube breakdown.
+- **15 Static Engines + Optional Multi-Slide `carousel` (`forge.py`)**:
+  - New in v4.0: `sankey` (money/credit flow), `treemap` (squarified area bento), `bubbles` (planet-scale `row`/`nested` circles), `dumbbell` (before/after gap), `bump` (woven rank race), `funnel` (tapered attrition), `carousel` (matched `4:5` / `16:10` / `1:1` swipe deck embedding live charts).
+  - Core & Archive: `towers` (4K beveled 3D), `matrix` (unit square grid), `snowball` (12-month divergence), `quadrant` (2x2 map), `tier` (`S/A/B/RIP`), `budget`, `receipt`, `2d`, `3d`.
+- **6 Live Animated Explainers (`build_explainer.py`)** supporting BOTH **`16:9` (`1920×1080`)** AND **`9:16` (`1080×1920` Shorts/Reels/TikTok)** + `--theme`:
+  - `sankey`, `treemap`, `towers`, `snowball`, `quadrant`, `cube`.
 
-### Pillar 4 — Swarm Campaign Orchestrator, Price-Diff Watcher & MCP Server
-- **[`scripts/watch_prices.py`](scripts/watch_prices.py)** — Compares live OpenRouter API pricing against baseline snapshots and fires alerts on breaking price drops or new flagship launches.
-- **[`scripts/run_campaign.py`](scripts/run_campaign.py)** — Executes a single `campaign.json` brief ([example](campaigns/avatarity-swarm-example.json)) end-to-end → collects live data → validates & lints → renders static + animated assets → runs strict QC → outputs verified `manifest.json` + `aiosDistributionItems[]` ready for AI OS `distribution_batch`.
-- **[`mcp_server/server.py`](mcp_server/server.py)** — Zero-dependency stdio JSON-RPC 2.0 MCP server exposing 8 native tools (`list_engines_and_themes`, `collect_live_llms`, `watch_price_diffs`, `validate_and_lint_spec`, `render_graphic`, `render_explainer`, `qc_asset`, `run_campaign`). Drop [`mcp_server/mcp-config.example.json`](mcp_server/mcp-config.example.json) straight into Claude Code, Antigravity, Cursor, or AI OS.
+### Pillar 4 — Swarm Campaign Orchestrator, Price-Drop Auto-Forge & 10-Tool MCP Server
+- **[`scripts/watch_prices.py`](scripts/watch_prices.py)** — Monitors live OpenRouter API pricing for price drops/hikes & new model releases; pass `--auto-forge --out-dir out/updates` to automatically generate, validate, lint, render, and QC minimalist announcement PNGs.
+- **[`scripts/run_campaign.py`](scripts/run_campaign.py)** — Executes a single `campaign.json` brief ([example](campaigns/avatarity-swarm-example.json)) end-to-end → outputs verified `manifest.json` + `aiosDistributionItems[]`.
+- **[`mcp_server/server.py`](mcp_server/server.py)** — Zero-dependency stdio JSON-RPC 2.0 MCP server exposing 10 native tools (`recommend_engine`, `list_engines_and_themes`, `collect_live_llms`, `watch_price_diffs`, `validate_and_lint_spec`, `render_graphic`, `render_carousel`, `render_explainer`, `qc_asset`, `run_campaign`). Drop [`mcp_server/mcp-config.example.json`](mcp_server/mcp-config.example.json) straight into Claude Code, Antigravity, Cursor, or AI OS.
 
 ---
 

@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Marketing Graphics Forge — Zero-Dependency MCP Server (stdio JSON-RPC 2.0).
+Marketing Graphics Forge — Zero-Dependency MCP Server (v4.0, stdio JSON-RPC 2.0).
 
-Exposes the complete autonomous marketing graphics & live animated explainer
-pipeline natively to Claude Code, Antigravity, Cursor, and AI OS agent swarms
-without requiring any external MCP SDK package.
+Exposes the complete tasteful autonomous marketing graphics, carousel, price-drop
+auto-forge, and live animated explainer pipeline natively to Claude Code,
+Antigravity, Cursor, and AI OS agent swarms without requiring any external MCP SDK.
 
 Tools exposed:
+  - recommend_engine
   - list_engines_and_themes
   - collect_live_llms
   - watch_price_diffs
   - validate_and_lint_spec
   - render_graphic
+  - render_carousel
   - render_explainer
   - qc_asset
   - run_campaign
@@ -32,6 +34,7 @@ from typing import Any, Dict, List, Optional
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 THEMES_DIR = REPO_ROOT / "themes"
+CATALOG_PATH = REPO_ROOT / "catalog" / "engines.json"
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -44,13 +47,50 @@ from watch_prices import diff_prices  # noqa: E402
 
 SERVER_INFO = {
     "name": "marketing-graphics-forge",
-    "version": "3.0.0",
+    "version": "4.0.0",
 }
+
+STATIC_MODES = [
+    "sankey",
+    "treemap",
+    "bubbles",
+    "dumbbell",
+    "bump",
+    "funnel",
+    "towers",
+    "matrix",
+    "snowball",
+    "quadrant",
+    "tier",
+    "budget",
+    "receipt",
+    "2d",
+    "3d",
+]
+
+EXPLAINER_ENGINES = ["towers", "snowball", "quadrant", "sankey", "treemap", "cube"]
 
 TOOLS: List[Dict[str, Any]] = [
     {
+        "name": "recommend_engine",
+        "description": (
+            "ALWAYS call this first when deciding which visual representation fits a marketing story. "
+            "Returns top 2 tasteful engine choices, why they fit, anti-patterns to avoid, strict word budget, "
+            "and a ready-to-fill minimal JSON template."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "required": ["goal"],
+            "properties": {
+                "goal": {"type": "string", "description": "Plain-English description of the data story (e.g., 'show where $100 on Runway is wasted on failed renders', 'before vs after OpenRouter price cuts', '2024 to 2026 rank race')."},
+                "item_count": {"type": "integer", "default": 5, "description": "Approximate number of items/series/stages."},
+                "prefer_animated": {"type": "boolean", "default": False, "description": "If true, prioritize engines that also have a live animated explainer."},
+            },
+        },
+    },
+    {
         "name": "list_engines_and_themes",
-        "description": "List all 9 static graphic engines, 4 live animated explainer engines, and installed brand theme packs.",
+        "description": "List all 15 static graphic engines, optional carousel mode, 6 live animated explainer engines, design rules, and installed brand theme packs.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
@@ -67,18 +107,22 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "watch_price_diffs",
-        "description": "Compare live OpenRouter pricing against cached baseline to detect breaking price drops or newly launched frontier models.",
+        "description": "Compare live OpenRouter pricing against cached baseline to detect price drops/hikes or newly released models. Set auto_forge=true to automatically generate and QC minimalist announcement graphics.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "min_pct_change": {"type": "number", "default": 5.0},
                 "update_baseline": {"type": "boolean", "default": False},
+                "auto_forge": {"type": "boolean", "default": False},
+                "out_dir": {"type": "string", "default": "out/price-updates"},
+                "theme": {"type": "string", "default": "avatarity-light"},
+                "scale": {"type": "number", "default": 2.0},
             },
         },
     },
     {
         "name": "validate_and_lint_spec",
-        "description": "Validate a chart spec JSON against strict schemas and run the Normie Jargon Linter, returning actionable fix_hints[].",
+        "description": "Validate a chart/carousel spec JSON against strict Draft-07 schemas and run the Billboard Minimalism & Normie Copy Linter (word caps, no trailing heading periods, no duplicate coordinates), returning actionable fix_hints[].",
         "inputSchema": {
             "type": "object",
             "required": ["spec_path"],
@@ -87,12 +131,12 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "render_graphic",
-        "description": "Validate and render a static 2K/4K PNG with zero-overlap & DOM runtime guards and optional brand Theme Pack.",
+        "description": "Validate and render any of the 15 static 2K/4K graphic engines with zero-overlap & DOM runtime guards and optional brand Theme Pack.",
         "inputSchema": {
             "type": "object",
             "required": ["mode", "spec_path", "out_path"],
             "properties": {
-                "mode": {"type": "string", "enum": ["2d", "3d", "receipt", "budget", "tier", "towers", "matrix", "quadrant", "snowball"]},
+                "mode": {"type": "string", "enum": STATIC_MODES},
                 "spec_path": {"type": "string"},
                 "out_path": {"type": "string"},
                 "scale": {"type": "number", "default": 2.0},
@@ -101,13 +145,27 @@ TOOLS: List[Dict[str, Any]] = [
         },
     },
     {
+        "name": "render_carousel",
+        "description": "Render an optional matched multi-slide carousel deck (4:5 LinkedIn/IG, 16:10 X 4-grid, or 1:1) with embedded live charts and DOM runtime guards.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["spec_path", "out_dir"],
+            "properties": {
+                "spec_path": {"type": "string"},
+                "out_dir": {"type": "string"},
+                "scale": {"type": "number", "default": 2.0},
+                "theme": {"type": "string", "default": "avatarity-light"},
+            },
+        },
+    },
+    {
         "name": "render_explainer",
-        "description": "Scaffold, validate, and render a live 16:9 or 9:16 animated HyperFrames explainer MP4 from a single JSON spec.",
+        "description": "Scaffold, validate, and render a live 16:9 or 9:16 animated HyperFrames explainer MP4 from a single JSON spec (6 engines: towers, snowball, quadrant, sankey, treemap, cube).",
         "inputSchema": {
             "type": "object",
             "required": ["engine", "spec_path", "project_dir", "out_mp4"],
             "properties": {
-                "engine": {"type": "string", "enum": ["towers", "cube", "snowball", "quadrant"]},
+                "engine": {"type": "string", "enum": EXPLAINER_ENGINES},
                 "spec_path": {"type": "string"},
                 "project_dir": {"type": "string"},
                 "out_mp4": {"type": "string"},
@@ -170,18 +228,67 @@ def run_cli_json(cmd: List[str]) -> Dict[str, Any]:
     return {"ok": proc.returncode == 0, "returncode": proc.returncode, "stdout": out[-1000:], "stderr": err[-1000:]}
 
 
+def recommend_from_catalog(goal: str, item_count: int = 5, prefer_animated: bool = False) -> Dict[str, Any]:
+    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    q = goal.lower()
+    q_tokens = set(q.replace("-", " ").replace("/", " ").split())
+    scored: List[tuple[float, Dict[str, Any]]] = []
+
+    for eng in catalog.get("engines", []):
+        score = 0.0
+        for kw in eng.get("keywords", []):
+            if kw.lower() in q:
+                score += 4.0 if " " in kw else 2.5
+        for cat in eng.get("categories", []):
+            cat_words = set(cat.replace("_", " ").split())
+            if cat_words & q_tokens:
+                score += 2.0
+        if eng["mode"] in q_tokens:
+            score += 5.0
+        lo, hi = eng.get("idealItemCount", [2, 8])
+        if lo <= item_count <= hi:
+            score += 1.0
+        else:
+            score -= 0.75
+        if prefer_animated:
+            score += 2.5 if eng.get("animatedEngine") else -1.5
+        scored.append((score, eng))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    top = [eng for _, eng in scored[:2]]
+    return {
+        "ok": True,
+        "goal": goal,
+        "itemCount": item_count,
+        "preferAnimated": prefer_animated,
+        "designPrinciples": catalog.get("designPrinciples", []),
+        "recommendations": top,
+    }
+
+
 def handle_tool_call(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
+    if name == "recommend_engine":
+        return recommend_from_catalog(
+            goal=str(args.get("goal", "")),
+            item_count=int(args.get("item_count", 5)),
+            prefer_animated=bool(args.get("prefer_animated", False)),
+        )
+
     if name == "list_engines_and_themes":
         themes = []
         if THEMES_DIR.exists():
             for tf in sorted(THEMES_DIR.glob("*.json")):
                 td = json.loads(tf.read_text(encoding="utf-8"))
                 themes.append({"name": tf.stem, "description": td.get("description", ""), "watermark": td.get("watermark", "")})
+        catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8")) if CATALOG_PATH.is_file() else {}
         return {
             "ok": True,
-            "staticModes": ["matrix", "quadrant", "snowball", "budget", "tier", "towers", "receipt", "2d", "3d"],
-            "explainerEngines": ["towers", "snowball", "quadrant", "cube"],
+            "staticModes": STATIC_MODES,
+            "carouselMode": "carousel",
+            "explainerEngines": EXPLAINER_ENGINES,
             "supportedAspects": ["16:9", "9:16"],
+            "carouselAspects": ["4:5", "16:10", "1:1"],
+            "designPrinciples": catalog.get("designPrinciples", []),
             "themes": themes,
         }
 
@@ -201,10 +308,14 @@ def handle_tool_call(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
         )
 
     if name == "watch_price_diffs":
+        auto_dir = resolve_path(args.get("out_dir", "out/price-updates")) if args.get("auto_forge") else None
         return diff_prices(
             baseline_path=REPO_ROOT / "data" / "openrouter-top-summary.json",
             min_pct_change=float(args.get("min_pct_change", 5.0)),
             update_baseline=bool(args.get("update_baseline", False)),
+            auto_forge_dir=auto_dir,
+            theme=str(args.get("theme", "avatarity-light")),
+            scale=float(args.get("scale", 2.0)),
         )
 
     if name == "validate_and_lint_spec":
@@ -215,8 +326,8 @@ def handle_tool_call(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "ok": val["ok"] and len(jargon) == 0,
             "schema": val,
-            "jargonCount": len(jargon),
-            "jargonIssues": jargon,
+            "lintIssueCount": len(jargon),
+            "lintIssues": jargon,
             "fix_hints": list(dict.fromkeys(hints)),
         }
 
@@ -229,6 +340,22 @@ def handle_tool_call(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             str(resolve_path(args["spec_path"])),
             "--out",
             str(resolve_path(args["out_path"])),
+            "--scale",
+            str(args.get("scale", 2.0)),
+        ]
+        if args.get("theme"):
+            cmd.extend(["--theme", str(args["theme"])])
+        return run_cli_json(cmd)
+
+    if name == "render_carousel":
+        cmd = [
+            sys.executable,
+            str(SCRIPTS_DIR / "forge.py"),
+            "carousel",
+            "--spec",
+            str(resolve_path(args["spec_path"])),
+            "--out-dir",
+            str(resolve_path(args["out_dir"])),
             "--scale",
             str(args.get("scale", 2.0)),
         ]

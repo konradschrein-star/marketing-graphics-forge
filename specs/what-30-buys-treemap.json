@@ -1,0 +1,40 @@
+{
+  "mode": "treemap",
+  "title": "Share of AI Video Clips for $30",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-03T12:00:00Z",
+    "datasetFile": "data/ai-video-pricing-dec-2026.json",
+    "notes": "Proportional area by 8-10s clips per ~$30-$35/mo spend: Avatarity 2,000 (89.6%), Kling 100 (4.5%), Vertex 75 (3.4%), Luma 33 (1.5%), Runway 23 (1.0%).",
+    "sourceUrls": ["https://avatarity.dev", "https://runwayml.com/pricing", "https://lumalabs.ai/pricing"]
+  },
+  "items": [
+    { "name": "Avatarity", "value": 2000, "valueLabel": "2,000", "subLabel": "90% of total clips", "featured": true },
+    { "name": "Kling", "value": 100, "valueLabel": "100" },
+    { "name": "Vertex", "value": 75, "valueLabel": "75" },
+    { "name": "Luma", "value": 33, "valueLabel": "33" },
+    { "name": "Runway", "value": 23, "valueLabel": "23" }
+  ],
+  "explainer": {
+    "beats": [
+      {
+        "kicker": "01 · EVERYONE ELSE",
+        "title": "Tiny corner slivers",
+        "bodyHtml": "All four rivals combined fit in <strong>10%</strong>"
+      },
+      {
+        "kicker": "02 · SAME $30",
+        "title": "90% of the board",
+        "bodyHtml": "<strong>Avatarity</strong> delivers <strong>2,000 clips</strong>"
+      }
+    ],
+    "endCard": {
+      "headlineHtml": "One slab beats the rest combined<br /><span>Avatarity.dev</span>",
+      "subline": "$30/mo · 2,000 clips + 5,000 images"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "mode": "carousel",
+  "title": "Where Your AI Video Budget Goes",
+  "aspect": "4:5",
+  "watermark": "AVATARITY.DEV",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "AI VIDEO MATH",
+      "headlineHtml": "Half your video bill<br />burns on <span>failed renders</span>",
+      "subline": "Where $100 actually goes on pay-per-clip tools",
+      "statValue": "50%",
+      "statLabel": "lost to retries"
+    },
+    {
+      "kind": "chart",
+      "headline": "Follow the money",
+      "chartSpec": "specs/where-100-goes-sankey.json"
+    },
+    {
+      "kind": "chart",
+      "headline": "Same $30, totally different scale",
+      "chartSpec": "specs/what-30-buys-treemap.json"
+    },
+    {
+      "kind": "cta",
+      "headlineHtml": "Pay for clips, not retries<br /><span>Avatarity.dev</span>",
+      "subline": "$30/mo · 2,000 clips + 5,000 images"
+    }
+  ]
+}

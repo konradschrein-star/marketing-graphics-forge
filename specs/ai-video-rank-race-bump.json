@@ -1,0 +1,21 @@
+{
+  "mode": "bump",
+  "title": "AI Video Value Rank 2024–2026",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-03T12:00:00Z",
+    "notes": "Editorial creator value ranking across 2024-2026. OpenAI discontinued Sora 2 & the Videos API on Sept 24, 2026."
+  },
+  "periods": ["2024", "Early 2025", "Late 2025", "2026"],
+  "series": [
+    { "name": "Avatarity", "ranks": [5, 4, 2, 1], "featured": true },
+    { "name": "Veo 3.1", "ranks": [4, 2, 1, 2], "color": "#52525B" },
+    { "name": "Kling", "ranks": [3, 3, 3, 3], "color": "#71717A" },
+    { "name": "Runway", "ranks": [1, 1, 4, 4], "color": "#A1A1AA" },
+    { "name": "Sora API", "ranks": [2, 5, 5, 5], "dead": true, "endLabel": "RIP" }
+  ]
+}

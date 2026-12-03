@@ -1,0 +1,56 @@
+{
+  "mode": "sankey",
+  "title": "Where $100 in AI Video Goes",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-03T12:00:00Z",
+    "datasetFile": "data/ai-video-pricing-dec-2026.json",
+    "notes": "Illustrative breakdown assuming 2x typical retry rate (50% failed/discarded clips) + 1080p audio upgrade multiplier on metered pay-per-clip tools vs. Avatarity Starter ($30/mo flat, failed renders free).",
+    "sourceUrls": ["https://avatarity.dev", "https://runwayml.com/pricing", "https://lumalabs.ai/pricing"]
+  },
+  "panels": [
+    {
+      "featured": false,
+      "source": { "label": "Metered API", "valueLabel": "$100" },
+      "flows": [
+        { "label": "Failed renders", "value": 50, "valueLabel": "$50", "tone": "warn" },
+        { "label": "1080p audio tax", "value": 25, "valueLabel": "$25", "tone": "amber" },
+        { "label": "Usable clips", "value": 25, "valueLabel": "$25", "tone": "muted" }
+      ]
+    },
+    {
+      "featured": true,
+      "source": { "label": "Avatarity", "valueLabel": "$30" },
+      "flows": [
+        { "label": "Usable clips (retries free)", "value": 30, "valueLabel": "$30", "tone": "brand", "featured": true }
+      ]
+    }
+  ],
+  "explainer": {
+    "beats": [
+      {
+        "kicker": "01 · HIDDEN WASTE",
+        "title": "Half burns on retries",
+        "bodyHtml": "<strong>$50</strong> disappears into failed clips"
+      },
+      {
+        "kicker": "02 · QUALITY TAX",
+        "title": "Only $25 ships",
+        "bodyHtml": "1080p audio eats another <strong>$25</strong>"
+      },
+      {
+        "kicker": "03 · ZERO WASTE",
+        "title": "Every dollar ships",
+        "bodyHtml": "Failed renders are free on <strong>Avatarity</strong>"
+      }
+    ],
+    "endCard": {
+      "headlineHtml": "Pay for clips, not retries<br /><span>Avatarity.dev</span>",
+      "subline": "$30/mo · 2,000 clips + 5,000 images"
+    }
+  }
+}

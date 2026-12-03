@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Before vs After Dumbbell Gap — Billboard Minimalist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --slate-main: #7A94B0;
+      --slate-ink: #4F6782;
+      --slate-darkest: #22303F;
+      --slate-pale: #C3D0DE;
+      --slate-tint: #EEF2F6;
+
+      --bg: #FFFFFF;
+      --panel: #F8F8F9;
+      --border: #E4E4E7;
+      --text: #0A0A0B;
+      --text-secondary: #52525B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1400px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas {
+      position: relative;
+      width: 1400px;
+      height: 900px;
+      padding: 48px 64px 38px 64px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .corner-ref {
+      position: absolute; top: 10px; right: 16px; z-index: 40;
+      font-family: "Geist Mono", monospace; font-size: 9px; font-weight: 500;
+      letter-spacing: 0.04em; color: #6C6C72; opacity: 0.14; pointer-events: none;
+    }
+
+    .header {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      margin-bottom: 30px;
+    }
+    .title-row { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      width: 44px; height: 44px; border-radius: 11px; background: var(--slate-darkest);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .title { font-size: 48px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.03; color: var(--text); }
+    .subtitle { margin-top: 8px; font-size: 19px; font-weight: 500; color: var(--text-secondary); }
+    .subtitle:empty, .footnote:empty { display: none; }
+
+    .legend {
+      display: inline-flex; align-items: center; gap: 22px;
+      padding: 10px 18px; border-radius: 12px;
+      background: var(--panel); border: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; color: var(--text); }
+    .leg-dot { width: 14px; height: 14px; border-radius: 999px; display: inline-block; }
+    .leg-dot.from { background: var(--bg); border: 3px solid #A1A1AA; }
+    .leg-dot.to { background: var(--slate-ink); }
+
+    .rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .db-row {
+      display: grid;
+      grid-template-columns: 245px 1fr 145px;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 26px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+    }
+    .db-row.no-delta { grid-template-columns: 245px 1fr; }
+    .db-row.featured {
+      background: var(--slate-tint);
+      border-color: var(--slate-ink);
+      border-width: 2px;
+    }
+
+    .db-name { font-size: 23px; font-weight: 900; letter-spacing: -0.025em; color: var(--text); }
+    .db-row.featured .db-name { color: var(--slate-darkest); }
+
+    .track-wrap { position: relative; height: 54px; }
+    .track-rail {
+      position: absolute; left: 0; right: 0; top: 50%; height: 4px;
+      transform: translateY(-50%); border-radius: 999px; background: var(--border);
+    }
+    .track-span {
+      position: absolute; top: 50%; height: 10px;
+      transform: translateY(-50%); border-radius: 999px;
+    }
+    .node {
+      position: absolute; top: 50%; width: 22px; height: 22px;
+      border-radius: 999px; transform: translate(-50%, -50%);
+      z-index: 4;
+    }
+    .node.from { background: var(--bg); border: 4px solid #A1A1AA; }
+    .node.to { border: 3px solid #FFFFFF; box-shadow: 0 3px 10px rgba(10, 10, 11, 0.16); }
+
+    .node-val {
+      position: absolute; top: -4px; transform: translateX(-50%);
+      font-family: "Geist Mono", monospace; font-size: 15px; font-weight: 800;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .node-val.from { color: var(--text-secondary); }
+    .node-val.bottom { top: auto; bottom: -4px; }
+
+    .delta-pill {
+      justify-self: end;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .delta-pill.warn { background: #FEF2F2; color: #B91C1C; border: 1.5px solid #FECACA; }
+    .delta-pill.good { background: #ECFDF5; color: #047857; border: 1.5px solid #A7F3D0; }
+    .delta-pill.brand { background: var(--bg); color: var(--slate-darkest); border: 1.5px solid var(--slate-pale); }
+
+    .footer {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer.minimal { border-top: none; padding-top: 0; justify-content: flex-end; }
+    .footnote { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+    .watermark {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      color: var(--slate-darkest); letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas">
+    <span class="corner-ref" aria-hidden="true">TubeAPI.io</span>
+    <div class="header">
+      <div>
+        <div class="title-row">
+          <span class="logo-box">
+            <svg width="24" height="24" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+              <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+              <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+              <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+              <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+            </svg>
+          </span>
+          <div class="title" id="title"></div>
+        </div>
+        <div class="subtitle" id="subtitle"></div>
+      </div>
+      <div class="legend" id="legend">
+        <span class="leg-item"><span class="leg-dot from"></span><span id="from-legend">Before</span></span>
+        <span class="leg-item"><span class="leg-dot to" id="to-leg-dot"></span><span id="to-legend">After</span></span>
+      </div>
+    </div>
+
+    <div class="rows" id="rows"></div>
+
+    <div class="footer" id="footer">
+      <div class="footnote" id="footnote"></div>
+      <div class="watermark">
+        <svg width="15" height="15" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+          <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+          <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+          <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+          <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+        </svg>
+        <span id="watermark-text">AVATARITY.DEV</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const specUrl = params.get("spec") || "/spec.json";
+      const spec = await fetch(specUrl).then((r) => r.json());
+      await document.fonts.ready;
+
+      document.getElementById("title").textContent = spec.title || "";
+      document.getElementById("subtitle").textContent = spec.subtitle || "";
+      document.getElementById("from-legend").textContent = spec.fromLegend || "Before";
+      document.getElementById("to-legend").textContent = spec.toLegend || "After";
+      document.getElementById("footnote").textContent = spec.footnote || "";
+      if (!spec.footnote) document.getElementById("footer").classList.add("minimal");
+      document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
+
+      const items = spec.items || [];
+      const allVals = items.flatMap((it) => [Number(it.fromValue || 0), Number(it.toValue || 0)]);
+      const minV = spec.xMin ?? 0;
+      const maxV = spec.xMax ?? Math.max(...allVals, 1) * 1.08;
+      const isLog = spec.scale === "log" && minV > 0;
+
+      const toPct = (v) => {
+        const clamped = Math.max(minV, Math.min(maxV, v));
+        const u = isLog
+          ? (Math.log10(clamped) - Math.log10(minV)) / (Math.log10(maxV) - Math.log10(minV))
+          : (clamped - minV) / (maxV - minV);
+        return 5 + u * 90;
+      };
+
+      const hasDelta = items.some((it) => !!it.deltaLabel);
+      const rowsEl = document.getElementById("rows");
+
+      const firstTone = items.find((it) => it.tone)?.tone;
+      if (firstTone === "warn") document.getElementById("to-leg-dot").style.background = "#DC2626";
+      else if (firstTone === "good") document.getElementById("to-leg-dot").style.background = "#15803D";
+
+      items.forEach((it) => {
+        const pFrom = toPct(Number(it.fromValue || 0));
+        const pTo = toPct(Number(it.toValue || 0));
+        const left = Math.min(pFrom, pTo);
+        const width = Math.max(0.8, Math.abs(pTo - pFrom));
+        const tooClose = Math.abs(pTo - pFrom) < 12;
+
+        const tone = it.tone || (it.featured ? "brand" : (Number(it.toValue) < Number(it.fromValue) ? "warn" : "good"));
+        const col = tone === "warn" ? "#DC2626" : (tone === "good" ? "#15803D" : "#4F6782");
+
+        const sameVal = Math.abs(pTo - pFrom) < 0.4;
+        const row = document.createElement("div");
+        row.className = "db-row" + (it.featured ? " featured" : "") + (!hasDelta ? " no-delta" : "");
+        row.innerHTML = `
+          <div class="db-name">${it.name}</div>
+          <div class="track-wrap">
+            <div class="track-rail"></div>
+            ${sameVal ? "" : `<div class="track-span" style="left:${left.toFixed(2)}%; width:${width.toFixed(2)}%; background:${col}; opacity:0.85;"></div>`}
+            ${sameVal ? "" : `<div class="node from" style="left:${pFrom.toFixed(2)}%;"></div>`}
+            <div class="node to" style="left:${pTo.toFixed(2)}%; background:${col};"></div>
+            ${sameVal ? "" : `<div class="node-val from${tooClose ? " bottom" : ""}" style="left:${pFrom.toFixed(2)}%;">${it.fromLabel}</div>`}
+            <div class="node-val" style="left:${pTo.toFixed(2)}%; color:${col};">${it.toLabel}</div>
+          </div>
+          ${hasDelta ? `<div class="delta-pill ${tone}">${it.deltaLabel || ""}</div>` : ""}
+        `;
+        rowsEl.appendChild(row);
+      });
+
+      window.__OVERLAPS = 0;
+      window.__COVERS = 0;
+      window.__OVERLAP_PAIRS = [];
+      window.__READY = true;
+    })();
+  </script>
+</body>
+</html>

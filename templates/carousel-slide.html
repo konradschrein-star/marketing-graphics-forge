@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Carousel Slide — Billboard Minimalist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --slate-main: #7A94B0;
+      --slate-ink: #4F6782;
+      --slate-darkest: #22303F;
+      --slate-pale: #C3D0DE;
+      --slate-tint: #EEF2F6;
+
+      --bg: #FFFFFF;
+      --panel: #F8F8F9;
+      --border: #E4E4E7;
+      --text: #0A0A0B;
+      --text-secondary: #52525B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text); -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas {
+      position: relative; width: 100%; height: 100%;
+      padding: 64px 72px 54px 72px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--bg);
+    }
+
+    .corner-ref {
+      position: absolute; top: 10px; right: 16px; z-index: 40;
+      font-family: "Geist Mono", monospace; font-size: 9px; font-weight: 500;
+      letter-spacing: 0.04em; color: #6C6C72; opacity: 0.14; pointer-events: none;
+    }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; }
+    .brand-row { display: inline-flex; align-items: center; gap: 12px; }
+    .logo-box {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--slate-darkest);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .brand-label {
+      font-family: "Geist Mono", monospace; font-size: 15px; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--slate-darkest);
+    }
+    .page-chip {
+      font-family: "Geist Mono", monospace; font-size: 15px; font-weight: 800;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--panel); border: 1.5px solid var(--border); color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .body {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      padding: 28px 0;
+    }
+
+    .kicker {
+      font-family: "Geist Mono", monospace; font-size: 16px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate-ink);
+      margin-bottom: 18px;
+    }
+    .kicker:empty, .subline:empty, .stat-sub:empty { display: none; }
+
+    .hero-headline {
+      font-size: 76px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.04; color: var(--text);
+    }
+    .hero-headline span { color: var(--slate-ink); }
+    .subline {
+      margin-top: 24px; font-size: 28px; font-weight: 500; line-height: 1.3;
+      color: var(--text-secondary); max-width: 860px;
+    }
+
+    .stat-card {
+      margin-top: 38px;
+      padding: 34px 40px;
+      border-radius: 22px;
+      background: var(--slate-tint);
+      border: 2px solid var(--slate-pale);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    }
+    .stat-big {
+      font-family: "Geist Mono", monospace; font-size: 86px; font-weight: 900;
+      letter-spacing: -0.045em; line-height: 0.95; color: var(--slate-darkest);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-sub { font-size: 24px; font-weight: 800; color: var(--slate-ink); text-align: right; }
+
+    .points { display: flex; flex-direction: column; gap: 22px; margin-top: 34px; }
+    .point-row {
+      display: flex; align-items: center; gap: 22px;
+      padding: 26px 30px; border-radius: 18px;
+      background: var(--panel); border: 1.5px solid var(--border);
+    }
+    .point-row.featured { background: var(--slate-tint); border-color: var(--slate-ink); border-width: 2px; }
+    .point-num {
+      font-family: "Geist Mono", monospace; font-size: 22px; font-weight: 900;
+      color: var(--slate-ink); min-width: 44px;
+    }
+    .point-text { font-size: 28px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); line-height: 1.18; }
+    .point-row.featured .point-text { color: var(--slate-darkest); }
+
+    .chart-wrap {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px;
+    }
+    .chart-title { font-size: 46px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.06; color: var(--text); }
+    .chart-frame {
+      width: 100%; border-radius: 20px; overflow: hidden;
+      border: 1.5px solid var(--border); background: var(--bg);
+      box-shadow: 0 12px 32px rgba(10, 10, 11, 0.07);
+    }
+    .chart-frame img { display: block; width: 100%; height: auto; }
+
+    .cta-body {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .cta-mark {
+      width: 82px; height: 82px; border-radius: 22px; background: var(--slate-darkest);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 34px;
+    }
+    .cta-headline { font-size: 72px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; color: var(--text); }
+    .cta-headline span { color: var(--slate-ink); }
+    .cta-sub {
+      margin-top: 24px; font-family: "Geist Mono", monospace; font-size: 24px; font-weight: 700; color: var(--text-secondary);
+    }
+
+    .bottom-bar { display: flex; justify-content: space-between; align-items: center; }
+    .swipe-cue {
+      font-family: "Geist Mono", monospace; font-size: 16px; font-weight: 800;
+      color: var(--slate-ink); letter-spacing: 0.04em;
+    }
+    .swipe-cue:empty { display: none; }
+    .dots { display: inline-flex; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--border); }
+    .dot.active { width: 28px; background: var(--slate-ink); }
+  </style>
+</head>
+<body>
+  <div id="canvas">
+    <span class="corner-ref" aria-hidden="true">TubeAPI.io</span>
+    <div class="top-bar">
+      <div class="brand-row">
+        <span class="logo-box" id="top-logo">
+          <svg width="22" height="22" viewBox="0 0 512 512" fill="#FCFCFC" aria-hidden="true">
+            <path d="M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z" />
+            <path d="M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z" />
+            <path d="M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z" />
+            <path d="M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z" />
+          </svg>
+        </span>
+        <span class="brand-label" id="watermark-text">AVATARITY.DEV</span>
+      </div>
+      <div class="page-chip" id="page-chip">01 / 04</div>
+    </div>
+
+    <div id="content-slot" style="flex:1; display:flex; flex-direction:column;"></div>
+
+    <div class="bottom-bar">
+      <div class="dots" id="dots"></div>
+      <div class="swipe-cue" id="swipe-cue"></div>
+    </div>
+  </div>
+
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const specUrl = params.get("spec") || "/spec.json";
+      const slideIdx = Number(params.get("slide") || 0);
+      const spec = await fetch(specUrl).then((r) => r.json());
+      await document.fonts.ready;
+
+      const slides = spec.slides || [];
+      const s = slides[slideIdx] || slides[0] || {};
+      const total = slides.length || 1;
+
+      document.getElementById("watermark-text").textContent = spec.watermark || "AVATARITY.DEV";
+      document.getElementById("page-chip").textContent = `${String(slideIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      document.getElementById("swipe-cue").textContent = slideIdx < total - 1 ? (s.swipeCue ?? "SWIPE →") : "";
+
+      const dotsEl = document.getElementById("dots");
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("span");
+        d.className = "dot" + (i === slideIdx ? " active" : "");
+        dotsEl.appendChild(d);
+      }
+
+      const slot = document.getElementById("content-slot");
+      const kind = s.kind || "hook";
+
+      if (kind === "hook") {
+        slot.innerHTML = `
+          <div class="body">
+            <div class="kicker">${s.kicker || ""}</div>
+            <div class="hero-headline">${s.headlineHtml || s.headline || ""}</div>
+            <div class="subline">${s.subline || ""}</div>
+            ${s.statValue ? `<div class="stat-card"><div class="stat-big">${s.statValue}</div><div class="stat-sub">${s.statLabel || ""}</div></div>` : ""}
+          </div>
+        `;
+      } else if (kind === "points") {
+        const pts = (s.points || []).map((pt, i) => `
+          <div class="point-row${pt.featured ? " featured" : ""}">
+            <span class="point-num">${pt.tag || String(i + 1).padStart(2, "0")}</span>
+            <span class="point-text">${pt.text || ""}</span>
+          </div>
+        `).join("");
+        slot.innerHTML = `
+          <div class="body">
+            <div class="kicker">${s.kicker || ""}</div>
+            <div class="hero-headline" style="font-size:60px;">${s.headlineHtml || s.headline || ""}</div>
+            <div class="points">${pts}</div>
+          </div>
+        `;
+      } else if (kind === "chart") {
+        slot.innerHTML = `
+          <div class="chart-wrap">
+            ${s.headline ? `<div class="chart-title">${s.headline}</div>` : ""}
+            <div class="chart-frame"><img id="slide-chart-img" src="${s.chartImageDataUrl || ""}" alt="" /></div>
+          </div>
+        `;
+        const img = document.getElementById("slide-chart-img");
+        if (img && img.src) {
+          await new Promise((res) => { if (img.complete) res(); else { img.onload = res; img.onerror = res; } });
+        }
+      } else if (kind === "cta") {
+        const logoHtml = document.getElementById("top-logo").innerHTML;
+        slot.innerHTML = `
+          <div class="cta-body">
+            <div class="cta-mark" id="end-mark">${logoHtml}</div>
+            <div class="cta-headline">${s.headlineHtml || s.headline || ""}</div>
+            <div class="cta-sub">${s.subline || ""}</div>
+          </div>
+        `;
+      }
+
+      window.__OVERLAPS = 0;
+      window.__COVERS = 0;
+      window.__OVERLAP_PAIRS = [];
+      window.__READY = true;
+    })();
+  </script>
+</body>
+</html>

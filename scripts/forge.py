@@ -17,12 +17,14 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import base64
 import http.server
 import json
 import os
 import shutil
 import socketserver
 import sys
+import tempfile
 import threading
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -41,7 +43,23 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 
 from validate_spec import validate_spec_file  # noqa: E402
 
-ALL_MODES = ("2d", "3d", "receipt", "budget", "tier", "towers", "matrix", "quadrant", "snowball")
+ALL_MODES = (
+    "2d",
+    "3d",
+    "receipt",
+    "budget",
+    "tier",
+    "towers",
+    "matrix",
+    "quadrant",
+    "snowball",
+    "sankey",
+    "treemap",
+    "bubbles",
+    "dumbbell",
+    "bump",
+    "funnel",
+)
 
 DOM_GUARD_JS = r"""
 () => {
@@ -244,6 +262,24 @@ def render_chart(
     elif mode == "snowball":
         template = "snowball-curve.html"
         viewport = {"width": 1400, "height": 920}
+    elif mode == "sankey":
+        template = "sankey-flow.html"
+        viewport = {"width": 1400, "height": 920}
+    elif mode == "treemap":
+        template = "treemap-bento.html"
+        viewport = {"width": 1400, "height": 920}
+    elif mode == "bubbles":
+        template = "scale-bubbles.html"
+        viewport = {"width": 1400, "height": 900}
+    elif mode == "dumbbell":
+        template = "dumbbell-gap.html"
+        viewport = {"width": 1400, "height": 900}
+    elif mode == "bump":
+        template = "bump-rank.html"
+        viewport = {"width": 1400, "height": 920}
+    elif mode == "funnel":
+        template = "leak-funnel.html"
+        viewport = {"width": 1400, "height": 900}
     elif mode in ("3d", "towers"):
         template = "isometric-3d-cube.html" if mode == "3d" else "3d-towers.html"
         viewport = {"width": 1600, "height": 1000}
@@ -349,8 +385,130 @@ def render_chart(
     return result
 
 
+def render_carousel(
+    spec_path: Path,
+    out_dir: Path,
+    scale: float,
+    three_dir: Optional[Path],
+    theme_ref: Optional[str] = None,
+    skip_validate: bool = False,
+) -> Dict[str, Any]:
+    """Render a multi-slide carousel deck (4:5 LinkedIn/IG, 16:10 X Grid, or 1:1) from one brief."""
+    if not skip_validate:
+        val_res = validate_spec_file(spec_path)
+        if not val_res["ok"]:
+            payload = {"ok": False, "stage": "schema_validation", "mode": "carousel", "errors": val_res["errors"], "fix_hints": val_res["fix_hints"]}
+            print(json.dumps(payload, indent=2))
+            sys.exit(2)
+
+    spec_data = json.loads(spec_path.read_text(encoding="utf-8"))
+    aspect = spec_data.get("aspect", "4:5")
+    if aspect == "16:10":
+        viewport = {"width": 1400, "height": 920}
+    elif aspect == "1:1":
+        viewport = {"width": 1080, "height": 1080}
+    else:
+        viewport = {"width": 1080, "height": 1350}
+
+    theme_data = load_theme(theme_ref)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    slides = spec_data.get("slides", [])
+    resolved_slides: List[Dict[str, Any]] = []
+
+    with tempfile.TemporaryDirectory(prefix="forge_carousel_") as tmpdir:
+        tmp_path = Path(tmpdir)
+        for idx, sl in enumerate(slides):
+            sl_copy = dict(sl)
+            if sl_copy.get("kind") == "chart" and sl_copy.get("chartSpec") and not sl_copy.get("chartImageDataUrl"):
+                raw_ref = Path(str(sl_copy["chartSpec"]))
+                chart_spec_path = raw_ref if raw_ref.is_absolute() else (REPO_ROOT / raw_ref).resolve()
+                chart_spec_data = json.loads(chart_spec_path.read_text(encoding="utf-8"))
+                chart_mode = str(sl_copy.get("chartMode") or chart_spec_data.get("mode", "towers"))
+                chart_png = tmp_path / f"embedded_{idx}.png"
+                render_chart(
+                    mode=chart_mode,
+                    spec_path=chart_spec_path,
+                    out_path=chart_png,
+                    scale=2.0,
+                    three_dir=three_dir,
+                    theme_ref=theme_ref,
+                    strict_zero_overlaps=True,
+                    skip_validate=skip_validate,
+                )
+                b64 = base64.b64encode(chart_png.read_bytes()).decode("ascii")
+                sl_copy["chartImageDataUrl"] = f"data:image/png;base64,{b64}"
+            resolved_slides.append(sl_copy)
+
+        resolved_spec_path = tmp_path / "carousel-resolved.json"
+        resolved_doc = {**spec_data, "slides": resolved_slides}
+        resolved_spec_path.write_text(json.dumps(resolved_doc, ensure_ascii=False), encoding="utf-8")
+
+        socketserver.TCPServer.allow_reuse_address = True
+        httpd = socketserver.TCPServer(("127.0.0.1", 0), make_handler(resolved_spec_path, three_dir))
+        port = httpd.server_address[1]
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+        chrome = find_chrome()
+        launch_kwargs: Dict[str, Any] = {"headless": True, "args": ["--no-sandbox"]}
+        if chrome:
+            launch_kwargs["executable_path"] = chrome
+
+        local_fonts_css = VENDOR_DIR / "fonts" / "fonts.css"
+        has_local_fonts = local_fonts_css.exists()
+        slide_outputs: List[Dict[str, Any]] = []
+        all_ok = True
+
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(**launch_kwargs)
+                context = browser.new_context(viewport=viewport, device_scale_factor=scale)
+                page = context.new_page()
+                if theme_data is not None:
+                    page.add_init_script(f"window.__FORGE_THEME = {json.dumps(theme_data)};")
+                if has_local_fonts:
+                    local_css_text = local_fonts_css.read_text(encoding="utf-8")
+                    page.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="text/css; charset=utf-8", body=local_css_text))
+                    page.route("https://fonts.gstatic.com/**", lambda r: r.abort())
+
+                for idx in range(len(resolved_slides)):
+                    out_png = out_dir / f"slide-{idx + 1:02d}.png"
+                    page.goto(f"http://127.0.0.1:{port}/carousel-slide.html?spec=/spec.json&slide={idx}", wait_until="domcontentloaded")
+                    page.wait_for_function("window.__READY === true", timeout=30000)
+                    if theme_data is not None:
+                        page.evaluate(APPLY_THEME_CSS_JS, theme_data)
+                    page.wait_for_timeout(120)
+                    dom_audit = page.evaluate(DOM_GUARD_JS)
+                    page.screenshot(path=str(out_png), full_page=False)
+                    ok_slide = (
+                        len(dom_audit.get("badLiterals", [])) == 0
+                        and len(dom_audit.get("clipped", [])) == 0
+                        and len(dom_audit.get("outOfBounds", [])) == 0
+                    )
+                    if not ok_slide:
+                        all_ok = False
+                    slide_outputs.append({"slide": idx + 1, "kind": resolved_slides[idx].get("kind"), "path": str(out_png), "ok": ok_slide, "domAudit": dom_audit})
+                browser.close()
+        finally:
+            httpd.shutdown()
+
+    manifest = {
+        "ok": all_ok,
+        "mode": "carousel",
+        "title": spec_data.get("title", ""),
+        "aspect": aspect,
+        "theme": theme_ref or "default",
+        "slideCount": len(slide_outputs),
+        "slides": slide_outputs,
+    }
+    (out_dir / "carousel-manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(manifest))
+    if not all_ok:
+        sys.exit(2)
+    return manifest
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Marketing Graphics Forge Renderer (v3.0)")
+    parser = argparse.ArgumentParser(description="Marketing Graphics Forge Renderer (v4.0)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     for mode in ALL_MODES:
@@ -362,6 +520,14 @@ def main() -> None:
         p_mode.add_argument("--three-dir", default=None, help="Path to node_modules/three or vendor/three")
         p_mode.add_argument("--allow-overlaps", action="store_true", help="Do not exit non-zero on layout/DOM guard issues")
         p_mode.add_argument("--skip-validate", action="store_true", help="Skip pre-flight JSON Schema check")
+
+    p_car = sub.add_parser("carousel", help="Render a matched multi-slide carousel deck (slide-01.png .. slide-0N.png)")
+    p_car.add_argument("--spec", required=True, help="Path to carousel JSON brief")
+    p_car.add_argument("--out-dir", required=True, help="Output directory for slide PNGs + manifest")
+    p_car.add_argument("--scale", type=float, default=2.0)
+    p_car.add_argument("--theme", default=None)
+    p_car.add_argument("--three-dir", default=None)
+    p_car.add_argument("--skip-validate", action="store_true")
 
     p_batch = sub.add_parser("batch", help="Render all JSON specs in specs/")
     p_batch.add_argument("--out-dir", required=True, help="Directory for output PNGs")
@@ -383,20 +549,38 @@ def main() -> None:
             strict_zero_overlaps=not args.allow_overlaps,
             skip_validate=args.skip_validate,
         )
+    elif args.cmd == "carousel":
+        render_carousel(
+            spec_path=Path(args.spec).resolve(),
+            out_dir=Path(args.out_dir).resolve(),
+            scale=args.scale,
+            three_dir=three_dir,
+            theme_ref=args.theme,
+            skip_validate=args.skip_validate,
+        )
     elif args.cmd == "batch":
         out_dir = Path(args.out_dir).resolve()
         for spec_file in sorted(SPECS_DIR.glob("*.json")):
             data = json.loads(spec_file.read_text(encoding="utf-8"))
             mode = data.get("mode", "2d")
-            render_chart(
-                mode=mode,
-                spec_path=spec_file,
-                out_path=out_dir / f"{spec_file.stem}.png",
-                scale=args.scale,
-                three_dir=three_dir,
-                theme_ref=args.theme,
-                strict_zero_overlaps=True,
-            )
+            if mode == "carousel":
+                render_carousel(
+                    spec_path=spec_file,
+                    out_dir=out_dir / spec_file.stem,
+                    scale=args.scale,
+                    three_dir=three_dir,
+                    theme_ref=args.theme,
+                )
+            else:
+                render_chart(
+                    mode=mode,
+                    spec_path=spec_file,
+                    out_path=out_dir / f"{spec_file.stem}.png",
+                    scale=args.scale,
+                    three_dir=three_dir,
+                    theme_ref=args.theme,
+                    strict_zero_overlaps=True,
+                )
 
 
 if __name__ == "__main__":

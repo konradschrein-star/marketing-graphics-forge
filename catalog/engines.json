@@ -1,0 +1,317 @@
+{
+  "version": "4.0.0",
+  "designPrinciples": [
+    "Billboard Minimalism: readable in < 0.5 seconds without zooming.",
+    "Never display the same fact twice (if a dot position shows price & smarts, do not print coordinates inside its card).",
+    "Leave optional chrome empty (subtitle, pill, date, footnote, planNote) unless it adds essential meaning.",
+    "Never put a trailing period at the end of a heading, chapter title, or end-card headline.",
+    "Put exact source URLs and math inside spec.provenance (invisible JSON metadata) or the social post reply.",
+    "Rotate visual engines across multi-post campaigns so the feed never looks repetitive."
+  ],
+  "engines": [
+    {
+      "mode": "sankey",
+      "name": "Sankey Money Flow",
+      "animatedEngine": "sankey",
+      "categories": ["waste_flow", "budget_breakdown", "money_flow", "hidden_costs"],
+      "keywords": ["where money goes", "waste", "failed renders", "leak", "breakdown", "budget split", "flow", "spend", "allocation"],
+      "bestFor": "Showing where a budget, credit pack, or revenue stream actually goes — especially exposing hidden waste vs. usable output.",
+      "avoidWhen": "Comparing 6+ equal-sized items or showing time-series growth.",
+      "idealItemCount": [2, 5],
+      "wordBudget": 45,
+      "minimalTemplate": {
+        "mode": "sankey",
+        "title": "Where $100 in AI Video Goes",
+        "watermark": "AVATARITY.DEV",
+        "panels": [
+          {
+            "source": { "label": "Metered API", "valueLabel": "$100" },
+            "flows": [
+              { "label": "Failed renders", "value": 52, "valueLabel": "$52", "tone": "warn" },
+              { "label": "1080p upscale tax", "value": 28, "valueLabel": "$28", "tone": "amber" },
+              { "label": "Usable clips", "value": 20, "valueLabel": "$20", "tone": "muted" }
+            ]
+          },
+          {
+            "featured": true,
+            "source": { "label": "Avatarity", "valueLabel": "$30" },
+            "flows": [
+              { "label": "Usable clips (retries free)", "value": 30, "valueLabel": "$30", "tone": "brand", "featured": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mode": "treemap",
+      "name": "Proportional Treemap Bento",
+      "animatedEngine": "treemap",
+      "categories": ["dominance", "market_share", "share_of_total"],
+      "keywords": ["dominance", "market share", "swallows", "mosaic", "bento", "proportion", "total share", "gap"],
+      "bestFor": "Dramatic winner-takes-all dominance where one giant block visually swallows 3-6 tiny competitors on the same board.",
+      "avoidWhen": "All items have nearly identical values (use dumbbell or tier instead).",
+      "idealItemCount": [3, 7],
+      "wordBudget": 35,
+      "minimalTemplate": {
+        "mode": "treemap",
+        "title": "Share of Clips for $30",
+        "watermark": "AVATARITY.DEV",
+        "items": [
+          { "name": "Avatarity", "value": 2000, "valueLabel": "2,000", "subLabel": "88% of total output", "featured": true },
+          { "name": "Kling", "value": 100, "valueLabel": "100" },
+          { "name": "Vertex", "value": 75, "valueLabel": "75" },
+          { "name": "Luma", "value": 33, "valueLabel": "33" },
+          { "name": "Runway", "value": 23, "valueLabel": "23" }
+        ]
+      }
+    },
+    {
+      "mode": "bubbles",
+      "name": "Proportional Scale Bubbles",
+      "animatedEngine": null,
+      "categories": ["scale_contrast", "planet_scale", "new_release"],
+      "keywords": ["scale", "size", "bubbles", "circles", "planet", "huge vs tiny", "books", "tokens", "context", "release"],
+      "bestFor": "Instant visual size shock (`Area = Value`) comparing 3-5 items from tiny to massive, in either horizontal `row` or concentric `nested` layout.",
+      "avoidWhen": "More than 6 items or exact multi-decimal comparisons.",
+      "idealItemCount": [3, 5],
+      "wordBudget": 30,
+      "minimalTemplate": {
+        "mode": "bubbles",
+        "title": "Books Written for $10",
+        "layout": "row",
+        "watermark": "AVATARITY.DEV",
+        "items": [
+          { "name": "Claude Fable", "value": 2.5, "valueLabel": "2.5" },
+          { "name": "Opus 5.5", "value": 5, "valueLabel": "5" },
+          { "name": "Gemini Carbon", "value": 10, "valueLabel": "10" },
+          { "name": "Haiku 5.5", "value": 200, "valueLabel": "200" },
+          { "name": "DeepSeek Flash", "value": 500, "valueLabel": "500", "featured": true }
+        ]
+      }
+    },
+    {
+      "mode": "dumbbell",
+      "name": "Before vs After Dumbbell Gap",
+      "animatedEngine": null,
+      "categories": ["before_after", "price_drop", "advertised_vs_reality"],
+      "keywords": ["before", "after", "price drop", "price cut", "advertised", "reality", "retries", "gap", "delta", "change", "update"],
+      "bestFor": "Showing crisp directional shifts between two states: Old Price -> New Price, Advertised -> Usable After Retries, or 720p -> 1080p.",
+      "avoidWhen": "Comparing a single metric without a before/after pair.",
+      "idealItemCount": [3, 6],
+      "wordBudget": 45,
+      "minimalTemplate": {
+        "mode": "dumbbell",
+        "title": "Advertised vs Usable Clips for $30",
+        "fromLegend": "Advertised",
+        "toLegend": "After retries",
+        "watermark": "AVATARITY.DEV",
+        "items": [
+          { "name": "Avatarity", "fromValue": 2000, "fromLabel": "2,000", "toValue": 2000, "toLabel": "2,000", "deltaLabel": "0% lost", "tone": "brand", "featured": true },
+          { "name": "Kling", "fromValue": 100, "fromLabel": "100", "toValue": 50, "toLabel": "50", "deltaLabel": "-50%", "tone": "warn" }
+        ]
+      }
+    },
+    {
+      "mode": "bump",
+      "name": "Bump Rank Race",
+      "animatedEngine": null,
+      "categories": ["ranking_over_time", "leaderboard_shift", "winners_and_losers"],
+      "keywords": ["over time", "rank", "ranking", "overtook", "2024", "2025", "2026", "history", "evolution", "rise", "fall", "leaderboard"],
+      "bestFor": "Showing who climbed to #1 and who fell off across 3-5 time checkpoints (years or quarters).",
+      "avoidWhen": "You need exact dollar/unit magnitudes rather than rank order.",
+      "idealItemCount": [4, 6],
+      "wordBudget": 45,
+      "minimalTemplate": {
+        "mode": "bump",
+        "title": "AI Video Leaderboard 2024–2026",
+        "periods": ["2024", "Early 2025", "Late 2025", "2026"],
+        "watermark": "AVATARITY.DEV",
+        "series": [
+          { "name": "Avatarity", "ranks": [5, 4, 2, 1], "featured": true },
+          { "name": "Veo 3.1", "ranks": [4, 2, 1, 2] },
+          { "name": "Kling", "ranks": [3, 3, 3, 3] },
+          { "name": "Runway", "ranks": [1, 1, 4, 4] },
+          { "name": "Sora API", "ranks": [2, 5, 5, 5], "dead": true, "endLabel": "RIP" }
+        ]
+      }
+    },
+    {
+      "mode": "funnel",
+      "name": "Credit-Leak Tapered Funnel",
+      "animatedEngine": null,
+      "categories": ["dropoff_funnel", "shrinkage", "conversion"],
+      "keywords": ["funnel", "drop off", "shrink", "credits", "burn", "steps", "stages", "retention", "left over"],
+      "bestFor": "Step-by-step shrinkage showing how a big advertised credit pack melts down stage by stage into tiny real output.",
+      "avoidWhen": "Comparing multiple unrelated tools side by side.",
+      "idealItemCount": [3, 5],
+      "wordBudget": 35,
+      "minimalTemplate": {
+        "mode": "funnel",
+        "title": "What Happens to 3,000 AI Video Credits",
+        "watermark": "AVATARITY.DEV",
+        "stages": [
+          { "label": "Plan credits", "value": 100, "valueLabel": "100 clips", "tone": "brand" },
+          { "label": "1080p audio", "value": 50, "valueLabel": "50 clips", "dropLabel": "-50%", "tone": "muted" },
+          { "label": "After retries", "value": 25, "valueLabel": "25 clips", "dropLabel": "-50%", "tone": "amber" },
+          { "label": "Full videos", "value": 10, "valueLabel": "< 1 video", "dropLabel": "dry", "tone": "warn" }
+        ]
+      }
+    },
+    {
+      "mode": "towers",
+      "name": "3D Architectural Monolith Towers",
+      "animatedEngine": "towers",
+      "categories": ["dominance", "hero_comparison"],
+      "keywords": ["3d", "towers", "pillars", "monolith", "scale", "winner", "extreme contrast", "shorts", "reels"],
+      "bestFor": "Iconic 3D architectural contrast where 1 winner stands 10×-100× taller than 3-4 rivals on true linear scale.",
+      "avoidWhen": "More than 6 items or small <2× differences.",
+      "idealItemCount": [4, 5],
+      "wordBudget": 35,
+      "minimalTemplate": {
+        "mode": "towers",
+        "title": "AI Video Clips for $30",
+        "watermark": "AVATARITY.DEV",
+        "items": [
+          { "name": "Runway", "value": 23, "valueLabel": "23" },
+          { "name": "Kling", "value": 100, "valueLabel": "100" },
+          { "name": "Avatarity", "value": 2000, "valueLabel": "2,000", "featured": true }
+        ]
+      }
+    },
+    {
+      "mode": "matrix",
+      "name": "Unit Counting Square Matrix",
+      "animatedEngine": null,
+      "categories": ["unit_count", "tangible_comparison"],
+      "keywords": ["squares", "videos", "units", "count", "tangible", "grid", "how many videos"],
+      "bestFor": "Making abstract credits visceral by counting physical squares (`1 square = 1 full video`, e.g., `<1` vs `33`).",
+      "avoidWhen": "Counts exceed 80 units (switch to `treemap` or `towers`).",
+      "idealItemCount": [3, 5],
+      "wordBudget": 50,
+      "minimalTemplate": {
+        "mode": "matrix",
+        "title": "Full YouTube Videos for $30",
+        "unitLegend": "1 square = 1 video",
+        "watermark": "AVATARITY.DEV",
+        "competitors": [
+          { "name": "Runway", "units": 0.38, "countLabel": "< 1" },
+          { "name": "Kling", "units": 1.67, "countLabel": "2" }
+        ],
+        "hero": { "name": "Avatarity", "units": 33, "columns": 11, "countLabel": "33", "numberTiles": false }
+      }
+    },
+    {
+      "mode": "snowball",
+      "name": "12-Month Cost Snowball",
+      "animatedEngine": "snowball",
+      "categories": ["cost_over_time", "cumulative_savings"],
+      "keywords": ["year", "12 months", "annual", "monthly", "snowball", "cumulative", "subscription", "bill", "savings"],
+      "bestFor": "Showing how tiny per-use costs explode into $25K+ over 12 months vs. a flat monthly plan.",
+      "avoidWhen": "Comparing one-time purchases (use `sankey`, `towers`, or `treemap`).",
+      "idealItemCount": [3, 5],
+      "wordBudget": 40,
+      "minimalTemplate": {
+        "mode": "snowball",
+        "title": "1 AI Video a Day for a Year",
+        "sparseMonths": true,
+        "watermark": "AVATARITY.DEV",
+        "gapCallout": { "value": "$25K saved", "sub": "Year 1 vs. Vertex", "monthIndex": 8, "yFrac": 0.48 },
+        "series": [
+          { "name": "Vertex Fast", "monthlyRate": 2160, "annualLabel": "$26K", "color": "#DC2626", "gapTop": true },
+          { "name": "Avatarity", "monthlyRate": 30, "annualLabel": "$360", "color": "#4F6782", "featured": true }
+        ]
+      }
+    },
+    {
+      "mode": "quadrant",
+      "name": "2x2 Value Quadrant",
+      "animatedEngine": "quadrant",
+      "categories": ["value_map", "price_vs_quality"],
+      "keywords": ["price vs quality", "smarts", "value", "quadrant", "2x2", "sweet spot", "overpriced", "models", "matrix"],
+      "bestFor": "Mapping 2 dimensions (`Price vs Quality`) cleanly with `hideTicks: true` and 4 punchy corner zones (`Sweet Spot`, `Luxury`, `Budget`, `Overpriced`).",
+      "avoidWhen": "Only 1 dimension matters or >12 items would crowd the plot.",
+      "idealItemCount": [6, 11],
+      "wordBudget": 65,
+      "minimalTemplate": {
+        "mode": "quadrant",
+        "title": "Best AI Models",
+        "hideTicks": true,
+        "watermark": "AVATARITY.DEV",
+        "xAxis": { "title": "← Cheaper · Pricier →", "min": 0.15, "max": 60, "split": 10, "scale": "log" },
+        "yAxis": { "title": "Smarter ↑", "min": 25, "max": 70, "split": 50 },
+        "quadrants": {
+          "topLeft": { "label": "Sweet Spot", "tone": "good" },
+          "topRight": { "label": "Luxury", "tone": "brand" },
+          "bottomLeft": { "label": "Budget", "tone": "neutral" },
+          "bottomRight": { "label": "Overpriced", "tone": "warn" }
+        },
+        "items": [
+          { "name": "Gemini 4 Carbon", "x": 10, "y": 60, "featured": true }
+        ]
+      }
+    },
+    {
+      "mode": "tier",
+      "name": "Minimalist Tier Board",
+      "animatedEngine": null,
+      "categories": ["tier_ranking", "opinion_board"],
+      "keywords": ["tier list", "rank", "best", "worst", "niches", "tools", "S tier", "RIP", "debate", "replies"],
+      "bestFor": "High-engagement `S / A / B / RIP` rankings when exact numbers are unnecessary or unavailable — just bold names per row.",
+      "avoidWhen": "Exact quantitative scale differences are the punchline.",
+      "idealItemCount": [8, 16],
+      "wordBudget": 65,
+      "minimalTemplate": {
+        "mode": "tier",
+        "title": "Faceless YouTube Niches",
+        "hideChips": true,
+        "watermark": "AVATARITY.DEV",
+        "tiers": [
+          { "letter": "S", "label": "Print Money", "bg": "#EEF2F6", "color": "#22303F", "items": [{ "name": "Personal Finance", "featured": true }] }
+        ]
+      }
+    },
+    {
+      "mode": "budget",
+      "name": "Clean Proportional Bar Comparison",
+      "animatedEngine": null,
+      "categories": ["simple_comparison"],
+      "keywords": ["bars", "horizontal", "what budget buys", "simple list"],
+      "bestFor": "Ultra-clean 2-column horizontal bar comparison when you want direct left-to-right scanning (`hideChips: true`).",
+      "avoidWhen": "A `treemap`, `bubbles`, or `towers` would create stronger visual shock.",
+      "idealItemCount": [4, 7],
+      "wordBudget": 55,
+      "minimalTemplate": {
+        "mode": "budget",
+        "title": "Books Written for $10",
+        "hideChips": true,
+        "watermark": "AVATARITY.DEV",
+        "items": [
+          { "name": "DeepSeek Flash", "clips": 500, "valueLabel": "500 books", "featured": true },
+          { "name": "Claude Fable", "clips": 2.5, "valueLabel": "2.5 books" }
+        ]
+      }
+    },
+    {
+      "mode": "carousel",
+      "name": "Multi-Slide Swipe Carousel Deck",
+      "animatedEngine": null,
+      "categories": ["swipe_deck", "linkedin_carousel", "x_4grid"],
+      "keywords": ["carousel", "slides", "swipe", "linkedin", "instagram", "4-image", "thread", "deck"],
+      "bestFor": "Matched 4-slide swipe decks (Hook -> Embedded Chart -> Key Takeaways -> Clean CTA) in `4:5`, `16:10`, or `1:1`.",
+      "avoidWhen": "A single punchy graphic already says everything in one frame.",
+      "idealItemCount": [3, 5],
+      "wordBudget": 60,
+      "minimalTemplate": {
+        "mode": "carousel",
+        "title": "Where Your AI Video Budget Goes",
+        "aspect": "4:5",
+        "watermark": "AVATARITY.DEV",
+        "slides": [
+          { "kind": "hook", "kicker": "AI VIDEO MATH", "headlineHtml": "Half your video bill<br />goes to <span>wasted renders</span>", "statValue": "52%", "statLabel": "burned on retries" },
+          { "kind": "chart", "headline": "Follow the money", "chartSpec": "specs/where-100-goes-sankey.json" },
+          { "kind": "cta", "headlineHtml": "Pay for clips, not retries<br /><span>Avatarity.dev</span>", "subline": "$30/mo · Failed renders free" }
+        ]
+      }
+    }
+  ]
+}

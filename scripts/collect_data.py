@@ -65,12 +65,24 @@ MODE_WORD_BUDGETS: Dict[str, int] = {
     "budget": 55,
     "tier": 65,
     "quadrant": 65,
+    "sankey": 45,
+    "treemap": 35,
+    "bubbles": 30,
+    "dumbbell": 45,
+    "bump": 45,
+    "funnel": 35,
 }
 
 # Keys excluded from static canvas text extraction (styling/provenance/non-copy).
 NON_TEXT_KEYS = {
     "iconDataUrl",
     "image",
+    "chartImageDataUrl",
+    "chartSpec",
+    "chartMode",
+    "layout",
+    "aspect",
+    "kind",
     "sourceUrl",
     "sourceUrls",
     "datasetFile",
@@ -345,6 +357,13 @@ def lint_spec_file(spec_path: Path) -> List[Dict[str, str]]:
         ec = exp_block.get("endCard")
         if isinstance(ec, dict) and isinstance(ec.get("headlineHtml"), str):
             heading_candidates.append(("explainer.endCard.headlineHtml", ec["headlineHtml"]))
+    if mode == "carousel":
+        for i, sl in enumerate(data.get("slides") or []):
+            if isinstance(sl, dict):
+                if isinstance(sl.get("headline"), str):
+                    heading_candidates.append((f"slides[{i}].headline", sl["headline"]))
+                if isinstance(sl.get("headlineHtml"), str):
+                    heading_candidates.append((f"slides[{i}].headlineHtml", sl["headlineHtml"]))
 
     for h_field, raw_val in heading_candidates:
         for line in re.split(r"(?i)<br\s*/?>", raw_val):

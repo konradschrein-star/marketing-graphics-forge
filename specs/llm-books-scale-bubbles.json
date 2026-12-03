@@ -1,0 +1,23 @@
+{
+  "mode": "bubbles",
+  "title": "Books Written for $10",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "layout": "row",
+  "watermark": "AVATARITY.DEV",
+  "provenance": {
+    "collectedAtUtc": "2026-12-01T12:00:00Z",
+    "datasetFile": "data/llm-verified-dec-2026.json",
+    "notes": "Circle area proportional to 300-page books (100K output tokens) per $10 on live OpenRouter rates.",
+    "sourceUrls": ["https://openrouter.ai/api/v1/models"]
+  },
+  "items": [
+    { "name": "Claude Fable", "value": 2.5, "valueLabel": "2.5" },
+    { "name": "Opus 5.5", "value": 5, "valueLabel": "5" },
+    { "name": "Gemini Carbon", "value": 10, "valueLabel": "10" },
+    { "name": "Haiku 5.5", "value": 200, "valueLabel": "200" },
+    { "name": "DeepSeek Flash", "value": 500, "valueLabel": "500", "featured": true }
+  ]
+}
