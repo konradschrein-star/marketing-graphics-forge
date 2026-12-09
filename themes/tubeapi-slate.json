@@ -1,0 +1,33 @@
+{
+  "name": "tubeapi-slate",
+  "description": "TubeAPI.io Look B Editorial Brand — #FCFCFC gallery ground, obsidian ink, hairline borders, and disciplined TubeAPI Slate Blue (#4F6782 / #22303F) accents. Zero red, zero purple, zero neon.",
+  "watermark": "TUBEAPI.IO",
+  "logoMarkSvg": "<svg width='21' height='21' viewBox='0 0 24 24' fill='none' aria-hidden='true'><rect x='2' y='4' width='20' height='16' rx='4' stroke='#FCFCFC' stroke-width='2.2'/><path d='M10 8.5L16 12L10 15.5V8.5Z' fill='#FCFCFC'/></svg>",
+  "cssVars": {
+    "--bg": "#FCFCFC",
+    "--panel": "#F7F8FA",
+    "--border": "#E4E6EB",
+    "--text": "#0A0A0B",
+    "--text-secondary": "#636973",
+    "--slate-main": "#7A94B0",
+    "--slate-ink": "#4F6782",
+    "--slate-darkest": "#22303F",
+    "--slate-pale": "#C3D0DE",
+    "--slate-tint": "#EEF2F6"
+  },
+  "styleOverridesCss": ".logo-box, .brand-icon-pill { background: #22303F !important; } .watermark svg { display: none !important; } .quad-stamp.brand { background: #EEF2F6 !important; color: #22303F !important; border-color: #C3D0DE !important; } .quad-stamp.neutral { background: #F4F5F7 !important; color: #525866 !important; border-color: #DFE3EA !important; }",
+  "three": {
+    "background": "#FCFCFC",
+    "floor": "#F7F8FA",
+    "grid": "#E4E6EB",
+    "pillar": "#D4D8DF",
+    "pillarCap": "#ECEFF3",
+    "pillarFeatured": "#4F6782",
+    "pillarFeaturedCap": "#7A94B0",
+    "plinth": "#E4E6EB",
+    "plinthFeatured": "#C3D0DE",
+    "hemiSky": "#FCFCFC",
+    "hemiGround": "#E4E6EB",
+    "fillLight": "#EEF2F6"
+  }
+}

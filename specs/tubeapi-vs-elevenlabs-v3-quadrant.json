@@ -1,0 +1,117 @@
+{
+  "mode": "quadrant",
+  "title": "Best AI Voices for YouTube",
+  "subtitle": "",
+  "pill": "FREE UNLIMITED RIGHT NOW",
+  "date": "",
+  "footnote": "",
+  "hideTicks": true,
+  "watermark": "TUBEAPI.IO",
+  "provenance": {
+    "collectedAtUtc": "2026-12-09T17:15:00Z",
+    "notes": "X = effective cost per 1M characters (log scale, $0.80-$260, centered split at $16; TubeAPI Voice currently $0 Free Unlimited promo plotted at left floor 1.65; Amazon Polly Neural $16/1M; OpenAI tts-1-hd $30/1M; Cartesia Sonic ~$42/1M; ElevenLabs Flash v2.5 ~$82/1M; Murf Studio ~$120/1M equiv; ElevenLabs v3 ~$165/1M Pro to $182/1M Creator). Y = expressive YouTube vocal realism & acting range (whisper, natural laugh, documentary gravitas, excited hook, sighs).",
+    "sourceUrls": [
+      "https://tubeapi.io/audio",
+      "https://tubeapi.io/docs/voice",
+      "https://artificialanalysis.ai"
+    ]
+  },
+  "xAxis": {
+    "title": "← Free / Cheaper     ·     Pricier →",
+    "min": 0.8,
+    "max": 260,
+    "split": 16,
+    "scale": "log"
+  },
+  "yAxis": {
+    "title": "More Human & Expressive ↑",
+    "min": 20,
+    "max": 100,
+    "split": 60
+  },
+  "quadrantFills": {
+    "topLeft": "rgba(238, 242, 246, 0.86)",
+    "topRight": "rgba(248, 248, 250, 0.58)",
+    "bottomLeft": "rgba(244, 245, 247, 0.50)",
+    "bottomRight": "rgba(238, 240, 244, 0.72)"
+  },
+  "quadrants": {
+    "topLeft": {
+      "label": "Sweet Spot",
+      "tone": "brand"
+    },
+    "topRight": {
+      "label": "Pricey",
+      "tone": "neutral"
+    },
+    "bottomLeft": {
+      "label": "Basic",
+      "tone": "neutral"
+    },
+    "bottomRight": {
+      "label": "Overpriced",
+      "tone": "neutral"
+    }
+  },
+  "items": [
+    {
+      "name": "TubeAPI Voice",
+      "meta": "Free unlimited · 59 voices",
+      "x": 1.65,
+      "y": 90,
+      "color": "#22303F",
+      "featured": true,
+      "dx": 22,
+      "dy": -30
+    },
+    {
+      "name": "ElevenLabs v3",
+      "meta": "Credit meter",
+      "x": 165,
+      "y": 80,
+      "color": "#3F3F46",
+      "dx": -192,
+      "dy": -26
+    },
+    {
+      "name": "ElevenLabs Flash v2.5",
+      "x": 86,
+      "y": 71,
+      "color": "#71717A",
+      "dx": -248,
+      "dy": -20
+    },
+    {
+      "name": "Cartesia Sonic",
+      "x": 38,
+      "y": 63,
+      "color": "#71717A",
+      "dx": 18,
+      "dy": -20
+    },
+    {
+      "name": "OpenAI TTS HD",
+      "x": 28,
+      "y": 49,
+      "color": "#71717A",
+      "dx": 18,
+      "dy": -20
+    },
+    {
+      "name": "Murf Studio",
+      "x": 122,
+      "y": 41,
+      "color": "#71717A",
+      "dx": -168,
+      "dy": -20
+    },
+    {
+      "name": "Amazon Polly",
+      "x": 6.5,
+      "y": 34,
+      "color": "#A1A1AA",
+      "dx": 18,
+      "dy": -20
+    }
+  ]
+}
