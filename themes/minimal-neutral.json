@@ -1,0 +1,33 @@
+{
+  "name": "minimal-neutral",
+  "description": "Clean brand-agnostic starter theme — copy this file to create your own brand colors, icon SVG, and footer watermark in 30 seconds.",
+  "watermark": "YOURBRAND.COM",
+  "logoMarkSvg": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='4' stroke='#FCFCFC' stroke-width='2.2'/><circle cx='12' cy='12' r='3' fill='#FCFCFC'/></svg>",
+  "cssVars": {
+    "--bg": "#FFFFFF",
+    "--panel": "#F7F7F8",
+    "--border": "#E4E4E7",
+    "--text": "#0A0A0B",
+    "--text-secondary": "#63636B",
+    "--slate-main": "#4F6782",
+    "--slate-ink": "#2F4863",
+    "--slate-darkest": "#182433",
+    "--slate-pale": "#C8D5E2",
+    "--slate-tint": "#EFF3F8"
+  },
+  "styleOverridesCss": "",
+  "three": {
+    "background": "#FFFFFF",
+    "floor": "#FAFAFB",
+    "grid": "#E4E4E7",
+    "pillar": "#D4D4D8",
+    "pillarCap": "#ECECEF",
+    "pillarFeatured": "#2F4863",
+    "pillarFeaturedCap": "#4F6782",
+    "plinth": "#E4E4E7",
+    "plinthFeatured": "#C8D5E2",
+    "hemiSky": "#FFFFFF",
+    "hemiGround": "#E4E4E7",
+    "fillLight": "#EFF3F8"
+  }
+}
