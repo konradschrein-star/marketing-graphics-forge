@@ -1,0 +1,111 @@
+{
+  "mode": "tutorial",
+  "kicker": "FULL TUTORIAL",
+  "title": "Sleep video setup\nfor YouTube",
+  "heroImage": "assets/hero-sleep-tablet.png",
+  "height": 1510,
+  "provenance": {
+    "collectedAtUtc": "2026-12-10T10:30:00Z",
+    "notes": "Editorial step-by-step faceless YouTube sleep video production workflow featuring Algrow for niche/outlier research, Claude + ffmpeg for 2-3 hour scripting & timeline assembly, and TubeAPI (tubeapi.io) as a batch supplier for dark ambient video clips."
+  },
+  "topLeftSteps": [
+    {
+      "num": "01",
+      "text": "Open Algrow and filter for rising sleep channels",
+      "aside": "(history, space, rain, stories)"
+    },
+    {
+      "num": "02",
+      "text": "Study top outlier videos in Algrow for title, length, and pacing patterns"
+    },
+    {
+      "num": "03",
+      "text": "Pick one calm topic people already fall asleep to",
+      "aside": "(nothing loud or dramatic)"
+    },
+    {
+      "num": "04",
+      "text": "Feed your Algrow research into Claude to outline a 2-3 hour chaptered script"
+    },
+    {
+      "num": "05",
+      "text": "Prompt Claude for slow, steady narration with zero sudden hooks after minute 3"
+    },
+    {
+      "num": "06",
+      "text": "Generate voiceover in a warm, low tone and export clean `WAV` stems"
+    }
+  ],
+  "topRightSteps": [
+    {
+      "num": "07",
+      "text": "Source slow, dark video clips from TubeAPI",
+      "aside": "(tubeapi.io is solid for cheap batch clips)"
+    },
+    {
+      "num": "08",
+      "text": "Prep 10-15 subtle night loops instead of one still image",
+      "aside": "(avoids reused flags)"
+    },
+    {
+      "num": "09",
+      "text": "Layer a soft rain or brown-noise loop underneath the narration track"
+    },
+    {
+      "num": "10",
+      "text": "Have Claude write an `ffmpeg` script to edit and stitch the full timeline"
+    },
+    {
+      "num": "11",
+      "text": "Fade screen brightness down over the first 20 minutes so rooms stay dark"
+    },
+    {
+      "num": "12",
+      "text": "Go through Export & Audio",
+      "arrowDown": true
+    }
+  ],
+  "settingsCard": {
+    "num": "12",
+    "title": "Export & Audio",
+    "items": [
+      { "label": "Voice pacing", "value": "0.88x", "tone": "on" },
+      { "label": "Ambient rain bed", "value": "-28 dB", "tone": "on" },
+      { "label": "Loudness target", "value": "-16 LUFS", "tone": "on" },
+      { "label": "Output resolution", "value": "1080p", "tone": "on" },
+      { "label": "Warm low-pass EQ", "value": "ON", "tone": "on" },
+      { "label": "Frame rate", "value": "24 FPS", "tone": "on" },
+      { "label": "Sudden SFX / peaks", "value": "OFF", "tone": "off" },
+      { "label": "Auto screen dim", "value": "ON", "tone": "on" },
+      { "label": "Bright white flashes", "value": "OFF", "tone": "off" },
+      { "label": "Mid-roll ads", "value": "OFF", "tone": "off" },
+      { "label": "Scene crossfades", "value": "3 SEC", "tone": "on" },
+      { "label": "Target runtime", "value": "2-3 HRS", "tone": "on" }
+    ]
+  },
+  "bottomLeftSteps": [
+    {
+      "num": "13",
+      "text": "Run Claude's `ffmpeg` render and spot-check 3 timestamps for audio pops"
+    },
+    {
+      "num": "14",
+      "text": "Make a dark, low-contrast thumbnail",
+      "aside": "(calm mood beats bright clickbait)"
+    },
+    {
+      "num": "15",
+      "text": "Check thumbnail readability at phone size in dark mode before exporting"
+    }
+  ],
+  "bottomRightSteps": [
+    {
+      "num": "16",
+      "text": "Upload unlisted, turn mid-roll ads off, and paste chapter timestamps"
+    },
+    {
+      "num": "17",
+      "text": "Schedule for 9-10 PM US East Coast time and you're good to go"
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1140, height=1510, initial-scale=1.0" />
+  <title>Tutorial Cheatsheet — Editorial Step-by-Step Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --panel: #F5F5F7;
+      --border: #F0F0F2;
+      --text: #141416;
+      --text-body: #1C1C1E;
+      --text-secondary: #8E8E93;
+      --num-color: #9A9AA0;
+      --code-bg: #F2F2F4;
+      --slate-ink: #4F6782;
+      --good: #2F9E59;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--text-body);
+    }
+
+    #canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      padding: 68px 76px 76px 76px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .corner-ref {
+      position: absolute; top: 8px; right: 14px; z-index: 60;
+      font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 500;
+      letter-spacing: 0.04em; color: #6C6C72; opacity: 0.14; pointer-events: none;
+    }
+    .corner-ref.hidden { display: none; }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      min-height: 342px;
+      margin-bottom: 14px;
+      gap: 32px;
+    }
+    .hero.no-visual {
+      min-height: 0;
+      margin-bottom: 34px;
+    }
+
+    .hero-copy {
+      padding-top: 8px;
+      max-width: 610px;
+    }
+    .hero.no-visual .hero-copy {
+      max-width: 100%;
+    }
+
+    .kicker {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .kicker:empty { display: none; }
+
+    .title {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.042em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: 19px;
+      font-weight: 450;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+    .subtitle:empty { display: none; }
+
+    .hero-visual {
+      width: 332px;
+      height: 356px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      margin-top: -10px;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+    .hero-visual.hidden { display: none; }
+
+    .hero-visual img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 350px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      user-select: none;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 56px;
+    }
+    .steps-grid.hidden { display: none; }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .col .step:last-child { border-bottom: none; }
+
+    .num {
+      font-size: 13.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--num-color);
+      width: 22px;
+      flex-shrink: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .body {
+      font-size: 17px;
+      font-weight: 450;
+      line-height: 1.42;
+      letter-spacing: -0.012em;
+      color: var(--text-body);
+    }
+
+    .aside {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    code {
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-body);
+      background: var(--code-bg);
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: -0.01em;
+    }
+
+    .arrow-down {
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-left: 3px;
+    }
+
+    .settings-card {
+      margin: 18px 0 20px 0;
+      background: var(--panel);
+      border-radius: 22px;
+      padding: 24px 34px 26px 34px;
+    }
+    .settings-card.hidden { display: none; }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 56px;
+      row-gap: 11px;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 16.5px;
+      line-height: 1.35;
+    }
+
+    .setting-label {
+      color: var(--text-body);
+      font-weight: 450;
+      letter-spacing: -0.01em;
+    }
+
+    .setting-val {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .val-on { color: var(--good); }
+    .val-off { color: var(--text-secondary); }
+    .val-brand { color: var(--slate-ink); }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .footer.hidden { display: none; }
+
+    .watermark {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas">
+    <span class="corner-ref hidden" id="corner-ref" aria-hidden="true">TubeAPI.io</span>
+
+    <div class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="kicker" id="kicker"></div>
+        <h1 class="title" id="title"></h1>
+        <div class="subtitle" id="subtitle"></div>
+      </div>
+      <div class="hero-visual hidden" id="hero-visual">
+        <img id="hero-img" alt="" />
+      </div>
+    </div>
+
+    <div class="steps-grid" id="top-grid">
+      <div class="col" id="top-left"></div>
+      <div class="col" id="top-right"></div>
+    </div>
+
+    <div class="settings-card hidden" id="settings-card">
+      <div class="card-header">
+        <span class="num" id="card-num"></span>
+        <span class="card-title" id="card-title"></span>
+      </div>
+      <div class="settings-grid" id="settings-grid"></div>
+    </div>
+
+    <div class="steps-grid hidden" id="bottom-grid">
+      <div class="col" id="bottom-left"></div>
+      <div class="col" id="bottom-right"></div>
+    </div>
+
+    <div class="footer hidden" id="footer">
+      <div class="watermark" id="watermark-text"></div>
+    </div>
+  </div>
+
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const specUrl = params.get("spec") || "/spec.json";
+      const spec = await fetch(specUrl).then((r) => r.json());
+      await document.fonts.ready;
+
+      const esc = (s) =>
+        String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      // Convert `inline code` backticks and keep digit ranges like 2-3 non-breaking
+      function formatText(raw) {
+        const parts = String(raw || "").split(/(`[^`]+`)/g);
+        return parts
+          .map((part) => {
+            if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
+              return `<code>${esc(part.slice(1, -1))}</code>`;
+            }
+            return esc(part).replace(/(\d)-(\d)/g, "$1&#8209;$2");
+          })
+          .join("");
+      }
+
+      if (spec.showCornerRef) {
+        document.getElementById("corner-ref").classList.remove("hidden");
+      }
+
+      document.getElementById("kicker").textContent = spec.kicker || "";
+      document.getElementById("title").innerHTML = esc(spec.title || "").replace(/\n/g, "<br />");
+      document.getElementById("subtitle").textContent = spec.subtitle || "";
+
+      const heroEl = document.getElementById("hero");
+      const heroVisual = document.getElementById("hero-visual");
+      const heroImg = document.getElementById("hero-img");
+      const heroSrc = window.__FORGE_HERO_URL || spec.heroImage || "";
+
+      if (heroSrc) {
+        if (spec.heroHeight) heroImg.style.height = `${Number(spec.heroHeight)}px`;
+        heroVisual.classList.remove("hidden");
+        await new Promise((resolve) => {
+          heroImg.onload = resolve;
+          heroImg.onerror = resolve;
+          heroImg.src = heroSrc;
+        });
+      } else {
+        heroEl.classList.add("no-visual");
+      }
+
+      function renderStepList(container, steps, startIndex) {
+        container.innerHTML = "";
+        (steps || []).forEach((st, idx) => {
+          const numText = st.num || String(startIndex + idx).padStart(2, "0");
+          const row = document.createElement("div");
+          row.className = "step";
+          const asideHtml = st.aside ? ` <span class="aside">${formatText(st.aside)}</span>` : "";
+          const arrowHtml = st.arrowDown ? ` <span class="arrow-down">↓</span>` : "";
+          row.innerHTML = `<span class="num">${esc(numText)}</span><span class="body">${formatText(st.text || "")}${asideHtml}${arrowHtml}</span>`;
+          container.appendChild(row);
+        });
+      }
+
+      const topL = spec.topLeftSteps || [];
+      const topR = spec.topRightSteps || [];
+      renderStepList(document.getElementById("top-left"), topL, 1);
+      renderStepList(document.getElementById("top-right"), topR, topL.length + 1);
+
+      const card = spec.settingsCard;
+      if (card && Array.isArray(card.items) && card.items.length) {
+        const cardEl = document.getElementById("settings-card");
+        cardEl.classList.remove("hidden");
+        document.getElementById("card-num").textContent = card.num || String(topL.length + topR.length).padStart(2, "0");
+        document.getElementById("card-title").textContent = card.title || "Settings";
+        const grid = document.getElementById("settings-grid");
+        grid.innerHTML = "";
+        card.items.forEach((it) => {
+          const tone = it.tone === "off" ? "val-off" : (it.tone === "brand" ? "val-brand" : "val-on");
+          const row = document.createElement("div");
+          row.className = "setting-row";
+          row.innerHTML = `<span class="setting-label">${esc(it.label || "")}</span><span class="setting-val ${tone}">${esc(it.value || "")}</span>`;
+          grid.appendChild(row);
+        });
+      }
+
+      const botL = spec.bottomLeftSteps || [];
+      const botR = spec.bottomRightSteps || [];
+      if (botL.length || botR.length) {
+        document.getElementById("bottom-grid").classList.remove("hidden");
+        const baseIdx = topL.length + topR.length + 1;
+        renderStepList(document.getElementById("bottom-left"), botL, baseIdx);
+        renderStepList(document.getElementById("bottom-right"), botR, baseIdx + botL.length);
+      }
+
+      if (spec.watermark) {
+        document.getElementById("footer").classList.remove("hidden");
+        document.getElementById("watermark-text").textContent = spec.watermark;
+      }
+
+      window.__OVERLAPS = 0;
+      window.__COVERS = 0;
+      window.__OVERLAP_PAIRS = [];
+      window.__READY = true;
+    })();
+  </script>
+</body>
+</html>

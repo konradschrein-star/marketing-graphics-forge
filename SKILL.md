@@ -1,15 +1,15 @@
 ---
 name: marketing-graphics-forge
-description: Autonomous swarm-grade engine for tasteful, billboard-minimalist viral marketing graphics (17 static engines + optional multi-slide carousels) and 7 live animated explainers (16:9 & 9:16 Shorts/Reels) — with an agent Engine Taste Catalog (`recommend_engine`), one-shot `agent_forge.py` / `auto_produce`, strict JSON Schemas, anti-wall-of-text & no-heading-period linting, DOM runtime guards, autonomous pixel/audio/freshness/VLM QC, campaign diversity auditing, composable brand Theme Packs, price-drop & release auto-forging, and a 12-tool zero-dependency stdio MCP server.
+description: Autonomous swarm-grade engine for tasteful, billboard-minimalist viral marketing graphics (18 static engines including editorial tutorial cheatsheets + optional multi-slide carousels) and 7 live animated explainers (16:9 & 9:16 Shorts/Reels) — with an agent Engine Taste Catalog (`recommend_engine`), one-shot `agent_forge.py` / `auto_produce`, strict JSON Schemas, anti-wall-of-text & no-heading-period linting, DOM runtime guards, autonomous pixel/audio/freshness/VLM QC, campaign diversity auditing, composable brand Theme Packs, price-drop & release auto-forging, and a 12-tool zero-dependency stdio MCP server.
 ---
 
-# Marketing Graphics Forge (v4.1 — Tasteful Autonomous Production)
+# Marketing Graphics Forge (v4.2 — Tasteful Autonomous Production)
 
 Deterministic, self-verifying data-collection, rendering, and autonomous QC pipeline for turning live public APIs, rate cards, and benchmarks into crisp 2K/4K PNGs, matched carousels, and live animated `16:9` & `9:16` explainer videos safe for unsupervised agent swarms.
 
 > **Read First Before Designing:** Consult [`references/agent-taste-playbook.md`](references/agent-taste-playbook.md) and [`catalog/engines.json`](catalog/engines.json) (or run `python scripts/agent_forge.py recommend --goal "..."`) so you pick the right visual representation instead of defaulting to boring bar/line charts.
 
-## Visual Engine Decision Table (17 Static + Carousel + 7 Live Animated)
+## Visual Engine Decision Table (18 Static + Carousel + 7 Live Animated)
 
 | Story Shape | Static Engine | Animated (`16:9` / `9:16`) | Word Cap | Template |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@ Deterministic, self-verifying data-collection, rendering, and autonomous QC pipe
 | 2-axis Price vs Quality map (`hideTicks: true`) | **`quadrant`** | `--engine quadrant` | <= 65 | [`templates/quadrant-2x2.html`](templates/quadrant-2x2.html) |
 | Opinion / debate ranking (`S / A / B / RIP`) | **`tier`** | — | <= 65 | [`templates/tier-board.html`](templates/tier-board.html) |
 | Simple 2-column horizontal bar comparison | **`budget`** | — | <= 55 | [`templates/what-budget-buys.html`](templates/what-budget-buys.html) |
+| High-bookmark vertical step-by-step workflow / native tutorial | **`tutorial`** | — | <= 280 | [`templates/tutorial-cheatsheet.html`](templates/tutorial-cheatsheet.html) |
 | Multi-slide swipe deck (`4:5`, `16:10`, `1:1`) | **`carousel`** (optional) | — | <= 60 | [`templates/carousel-slide.html`](templates/carousel-slide.html) |
 | Legacy / Archive Engines | `receipt`, `2d`, `3d` | `--engine cube` | — | `templates/` |
 
@@ -64,7 +65,8 @@ python scripts/watch_prices.py --min-pct-change 5 --auto-forge --out-dir out/pri
 
 ### 3. Direct Rendering, Campaigns & Regression Tests
 ```bash
-# Any of the 17 static engines or optional multi-slide carousel
+# Any of the 18 static engines or optional multi-slide carousel
+python scripts/forge.py tutorial  --spec specs/sleep-video-workflow-tutorial.json --out out/tutorial.png --scale 2
 python scripts/forge.py waterfall --spec specs/real-cost-waterfall.json --out out/waterfall.png --scale 2
 python scripts/forge.py slope     --spec specs/ai-video-cost-slope.json --out out/slope-dark.png --scale 2 --theme avatarity-dark
 python scripts/forge.py carousel  --spec specs/avatarity-carousel-example.json --out-dir out/carousel

@@ -1,4 +1,4 @@
-# Agent Taste Playbook — Autonomous Production Guide (v4.1)
+# Agent Taste Playbook — Autonomous Production Guide (v4.2)
 
 This playbook teaches autonomous agents how to consistently produce **tasteful, high-curiosity, 0.5-second viral marketing graphics** without human babysitting.
 
@@ -20,6 +20,7 @@ Call MCP tool `recommend_engine` or `python scripts/agent_forge.py recommend --g
 | Price vs Quality tradeoff | **`quadrant`** (+ animated) | `hideTicks: true` + 4 crisp corner labels (`Sweet Spot` vs `Overpriced`) |
 | Visceral count of finished things | **`matrix`** | Counting 33 physical squares vs `<1` hits harder than raw numbers |
 | Opinion / debate ranking (no hard numbers) | **`tier`** | Bold `S / A / B / RIP` names without fake decimal precision |
+| High-bookmark operator tutorial / native tool drop | **`tutorial`** | Clean `3:4` gallery white sheet, 12-17 numbered steps + Settings card + floating studio object — zero ad feel |
 | LinkedIn / X 4-image swipe story | **`carousel`** (optional) | Matched 4-slide deck embedding any live forge chart |
 
 ## 2. Campaign Rotation Rule (Enforced by `campaignTasteAudit`)

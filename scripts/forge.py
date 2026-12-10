@@ -61,6 +61,7 @@ ALL_MODES = (
     "funnel",
     "waterfall",
     "slope",
+    "tutorial",
 )
 
 DOM_GUARD_JS = r"""
@@ -198,12 +199,27 @@ def load_theme(theme_ref: Optional[str]) -> Optional[Dict[str, Any]]:
     raise FileNotFoundError(f"Theme '{theme_ref}' not found. Available themes: {', '.join(available)}")
 
 
-def make_handler(spec_path: Path, three_dir: Optional[Path]):
+def resolve_local_asset(asset_ref: Optional[str], spec_path: Path) -> Optional[Path]:
+    if not asset_ref or asset_ref.startswith(("http://", "https://", "data:", "/")):
+        return None
+    cand = Path(asset_ref)
+    if cand.is_absolute() and cand.is_file():
+        return cand
+    for base in (spec_path.parent, REPO_ROOT):
+        p = (base / cand).resolve()
+        if p.is_file():
+            return p
+    return None
+
+
+def make_handler(spec_path: Path, three_dir: Optional[Path], hero_asset_path: Optional[Path] = None):
     class ForgeHandler(http.server.SimpleHTTPRequestHandler):
         def translate_path(self, path: str) -> str:
             clean = path.split("?", 1)[0].split("#", 1)[0]
             if clean == "/spec.json":
                 return str(spec_path)
+            if clean == "/hero-asset" and hero_asset_path is not None:
+                return str(hero_asset_path)
             if clean.startswith("/three/") and three_dir is not None:
                 rel = clean[len("/three/"):].lstrip("/")
                 return str(three_dir / rel.replace("/", os.sep))
@@ -288,6 +304,10 @@ def render_chart(
     elif mode == "slope":
         template = "slope-shift.html"
         viewport = {"width": 1400, "height": 920}
+    elif mode == "tutorial":
+        template = "tutorial-cheatsheet.html"
+        spec_peek = json.loads(spec_path.read_text(encoding="utf-8"))
+        viewport = {"width": 1140, "height": int(spec_peek.get("height") or 1510)}
     elif mode in ("3d", "towers"):
         template = "isometric-3d-cube.html" if mode == "3d" else "3d-towers.html"
         viewport = {"width": 1600, "height": 1000}
@@ -298,10 +318,13 @@ def render_chart(
     else:
         raise ValueError(f"Unsupported mode: {mode}")
 
+    spec_raw = json.loads(spec_path.read_text(encoding="utf-8"))
+    hero_asset_path = resolve_local_asset(spec_raw.get("heroImage"), spec_path) if isinstance(spec_raw, dict) else None
+
     theme_data = load_theme(theme_ref)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     socketserver.TCPServer.allow_reuse_address = True
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), make_handler(spec_path, three_dir))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), make_handler(spec_path, three_dir, hero_asset_path))
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
@@ -324,6 +347,8 @@ def render_chart(
 
             if theme_data is not None:
                 page.add_init_script(f"window.__FORGE_THEME = {json.dumps(theme_data)};")
+            if hero_asset_path is not None:
+                page.add_init_script('window.__FORGE_HERO_URL = "/hero-asset";')
 
             if has_local_fonts:
                 local_css_text = local_fonts_css.read_text(encoding="utf-8")

@@ -50,7 +50,7 @@ from watch_prices import diff_prices  # noqa: E402
 
 SERVER_INFO = {
     "name": "marketing-graphics-forge",
-    "version": "4.1.0",
+    "version": "4.2.0",
 }
 
 STATIC_MODES = [
@@ -62,6 +62,7 @@ STATIC_MODES = [
     "slope",
     "bump",
     "funnel",
+    "tutorial",
     "towers",
     "matrix",
     "snowball",
@@ -103,7 +104,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "list_engines_and_themes",
-        "description": "List all 17 static graphic engines, optional carousel mode, 7 live animated explainer engines, design rules, and installed brand theme packs.",
+        "description": "List all 18 static graphic engines (including editorial tutorial cheatsheets), optional carousel mode, 7 live animated explainer engines, design rules, and installed brand theme packs.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
@@ -170,7 +171,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "render_graphic",
-        "description": "Validate and render any of the 17 static 2K/4K graphic engines with zero-overlap & DOM runtime guards and optional brand Theme Pack.",
+        "description": "Validate and render any of the 18 static 2K/4K graphic engines (including `tutorial` cheatsheets) with zero-overlap & DOM runtime guards and optional brand Theme Pack.",
         "inputSchema": {
             "type": "object",
             "required": ["mode", "spec_path", "out_path"],

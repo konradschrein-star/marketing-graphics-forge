@@ -1,4 +1,4 @@
-# Marketing Graphics Forge (v4.1 — Tasteful Autonomous Production)
+# Marketing Graphics Forge (v4.2 — Tasteful Autonomous Production)
 
 [![License: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/License-Apache--2.0%20%2B%20CC%20BY%204.0-4F6782.svg)](LICENSE)
 [![Sponsor / Donate](https://img.shields.io/badge/Donate-Buy%20Me%20GPU%20Credits-22303F.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/konradschrein-star)
@@ -6,7 +6,7 @@
 [![TubeAPI.io](https://img.shields.io/badge/Also-TubeAPI.io-F4F4F5.svg?labelColor=4F6782)](https://tubeapi.io)
 
 > **Built for tasteful autonomous agent swarms — not fragile Figma babysitting or walls of academic text.**
-> Gives agents an **Engine Taste Catalog (`recommend_engine`)** and one-shot **`agent_forge.py` / `auto_produce`** so they pick the right visual shape instead of defaulting to boring bar/line charts, enforces strict JSON Schemas & a **Billboard Minimalism Gate** (tight word budgets, zero trailing heading periods, zero duplicate coordinates), renders **17 static 2K/4K visual engines** (including **Sankey flows**, **Treemap bentos**, **Scale & nested bubbles**, **Before/After dumbbells**, **Waterfall cost bridges**, **Then-vs-Now slopegraphs**, **Bump rank races**, **Leak funnels**, and **3D towers**) + **optional multi-slide Carousels** + **7 live animated explainers (`16:9` & `9:16` Shorts/Reels/TikTok)** across **5 brand Theme Packs**, auto-forges live OpenRouter price-drop & new-release graphics (`watch_prices.py --auto-forge`), audits visual diversity across campaigns (`campaignTasteAudit`), enforces hard DOM & pixel/audio/freshness/VLM QC (`qc.py`), and exposes all **12 tools** via a **zero-dependency stdio MCP server** (`mcp_server/server.py`).
+> Gives agents an **Engine Taste Catalog (`recommend_engine`)** and one-shot **`agent_forge.py` / `auto_produce`** so they pick the right visual shape instead of defaulting to boring bar/line charts, enforces strict JSON Schemas & a **Billboard Minimalism Gate** (tight word budgets, zero trailing heading periods, zero duplicate coordinates), renders **18 static 2K/4K visual engines** (including **Editorial Tutorial Cheatsheets**, **Sankey flows**, **Treemap bentos**, **Scale & nested bubbles**, **Before/After dumbbells**, **Waterfall cost bridges**, **Then-vs-Now slopegraphs**, **Bump rank races**, **Leak funnels**, and **3D towers**) + **optional multi-slide Carousels** + **7 live animated explainers (`16:9` & `9:16` Shorts/Reels/TikTok)** across **5 brand Theme Packs**, auto-forges live OpenRouter price-drop & new-release graphics (`watch_prices.py --auto-forge`), audits visual diversity across campaigns (`campaignTasteAudit`), enforces hard DOM & pixel/audio/freshness/VLM QC (`qc.py`), and exposes all **12 tools** via a **zero-dependency stdio MCP server** (`mcp_server/server.py`).
 
 Built by Konrad ([Avatarity.dev](https://avatarity.dev) · [TubeAPI.io](https://tubeapi.io)) — packaged as both a drop-in AI agent skill (`SKILL.md`) and a standalone MCP server.
 
@@ -46,11 +46,11 @@ Licensed under **Apache 2.0** (code) + **CC BY 4.0** (visual templates & framewo
   - Spec schema + normie-jargon + dataset freshness (`--max-age-days`) verification.
   - Optional multimodal VLM visual critic (`--vision-qc` via `google-genai`).
 
-### Pillar 3 — Multi-Brand Styles, `9:16` Vertical Shorts & 25 Visual Engines
+### Pillar 3 — Multi-Brand Styles, `9:16` Vertical Shorts & 26 Visual Engines
 - **Agent Taste Catalog ([`catalog/engines.json`](catalog/engines.json) + [`references/agent-taste-playbook.md`](references/agent-taste-playbook.md))** — Guides autonomous agents to pick the most engaging visual representation and rotate visual shapes across campaigns.
 - **5 Composable Brand Theme Packs ([`themes/`](themes/))** — `--theme avatarity-light | avatarity-dark | tubeapi | editorial-print | swiss-mono` (styles CSS variables, logo SVG, watermark, AND Three.js WebGL lighting/floor/monolith materials!).
-- **17 Static Engines + Optional Multi-Slide `carousel` (`forge.py`)**:
-  - Visual variety suite: `sankey` (money/credit flow), `treemap` (squarified area bento), `bubbles` (planet-scale `row` & concentric `nested` circles), `dumbbell` (before/after gap), `waterfall` (additive fee/cost bridge), `slope` (2-period then-vs-now shift), `bump` (woven rank race), `funnel` (tapered attrition), `carousel` (matched `4:5` / `16:10` / `1:1` swipe deck embedding live charts).
+- **18 Static Engines + Optional Multi-Slide `carousel` (`forge.py`)**:
+  - Visual variety & native-marketing suite: `tutorial` (high-bookmark vertical `3:4` step-by-step operator cheatsheet + floating transparent studio hero graphic + rounded `Settings` card), `sankey` (money/credit flow), `treemap` (squarified area bento), `bubbles` (planet-scale `row` & concentric `nested` circles), `dumbbell` (before/after gap), `waterfall` (additive fee/cost bridge), `slope` (2-period then-vs-now shift), `bump` (woven rank race), `funnel` (tapered attrition), `carousel` (matched `4:5` / `16:10` / `1:1` swipe deck embedding live charts).
   - Core & Archive: `towers` (4K beveled 3D), `matrix` (unit square grid), `snowball` (12-month divergence), `quadrant` (2x2 map), `tier` (`S/A/B/RIP`), `budget`, `receipt`, `2d`, `3d`.
 - **7 Live Animated Explainers (`build_explainer.py`)** supporting BOTH **`16:9` (`1920×1080`)** AND **`9:16` (`1080×1920` Shorts/Reels/TikTok)** + `--theme`:
   - `sankey`, `treemap`, `bump`, `towers`, `snowball`, `quadrant`, `cube`.

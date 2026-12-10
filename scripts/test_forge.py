@@ -141,6 +141,7 @@ def test_engine_recommender_accuracy() -> Dict[str, Any]:
         ("who overtook whom in the 2024 to 2026 rank race", 4, True, "bump"),
         ("credit pack melting step by step down a funnel", 4, False, "funnel"),
         ("planet scale circle size contrast of books per $10", 4, False, "bubbles"),
+        ("step-by-step full tutorial cheatsheet setup workflow with settings card", 14, False, "tutorial"),
     ]
     results = []
     for goal, n, anim, expected in cases:
@@ -180,11 +181,12 @@ def test_mcp_server_stdio() -> Dict[str, Any]:
     assert proc.returncode == 0, f"MCP server exited {proc.returncode}: {proc.stderr}"
     lines = [json.loads(ln) for ln in proc.stdout.strip().splitlines() if ln.strip()]
     assert len(lines) == 4, f"Expected 4 JSON-RPC responses, got {len(lines)}"
-    assert lines[0]["result"]["serverInfo"]["version"] == "4.1.0"
+    assert lines[0]["result"]["serverInfo"]["version"] == "4.2.0"
     tools = {t["name"]: t for t in lines[1]["result"]["tools"]}
     assert len(tools) == 12, f"Expected 12 MCP tools, got {len(tools)}: {sorted(tools.keys())}"
     assert "waterfall" in tools["render_graphic"]["inputSchema"]["properties"]["mode"]["enum"]
     assert "slope" in tools["render_graphic"]["inputSchema"]["properties"]["mode"]["enum"]
+    assert "tutorial" in tools["render_graphic"]["inputSchema"]["properties"]["mode"]["enum"]
     assert "bump" in tools["render_explainer"]["inputSchema"]["properties"]["engine"]["enum"]
     assert "auto_produce" in tools and "doctor" in tools
     rec_payload = json.loads(lines[2]["result"]["content"][0]["text"])

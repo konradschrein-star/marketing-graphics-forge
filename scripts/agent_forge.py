@@ -132,6 +132,14 @@ def auto_trim_spec(spec_path: Path) -> List[str]:
                 it["meta"] = ""
                 changes.append(f"Removed duplicate axis coordinates from items[{i}].meta")
 
+    if data.get("mode") == "tutorial":
+        sc = data.get("settingsCard")
+        if isinstance(sc, dict) and isinstance(sc.get("title"), str):
+            fixed = _strip_heading_period(sc["title"])
+            if fixed != sc["title"]:
+                sc["title"] = fixed
+                changes.append("Stripped trailing period from settingsCard.title")
+
     if data.get("mode") == "carousel":
         for i, sl in enumerate(data.get("slides") or []):
             if isinstance(sl, dict):

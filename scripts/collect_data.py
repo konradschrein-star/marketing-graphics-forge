@@ -73,12 +73,18 @@ MODE_WORD_BUDGETS: Dict[str, int] = {
     "funnel": 35,
     "waterfall": 40,
     "slope": 45,
+    "tutorial": 280,
 }
 
 # Keys excluded from static canvas text extraction (styling/provenance/non-copy).
 NON_TEXT_KEYS = {
     "iconDataUrl",
     "image",
+    "heroImage",
+    "heroHeight",
+    "showCornerRef",
+    "arrowDown",
+    "num",
     "chartImageDataUrl",
     "chartSpec",
     "chartMode",
@@ -359,6 +365,10 @@ def lint_spec_file(spec_path: Path) -> List[Dict[str, str]]:
         ec = exp_block.get("endCard")
         if isinstance(ec, dict) and isinstance(ec.get("headlineHtml"), str):
             heading_candidates.append(("explainer.endCard.headlineHtml", ec["headlineHtml"]))
+    if mode == "tutorial":
+        sc = data.get("settingsCard")
+        if isinstance(sc, dict) and isinstance(sc.get("title"), str):
+            heading_candidates.append(("settingsCard.title", sc["title"]))
     if mode == "carousel":
         for i, sl in enumerate(data.get("slides") or []):
             if isinstance(sl, dict):
@@ -368,7 +378,7 @@ def lint_spec_file(spec_path: Path) -> List[Dict[str, str]]:
                     heading_candidates.append((f"slides[{i}].headlineHtml", sl["headlineHtml"]))
 
     for h_field, raw_val in heading_candidates:
-        for line in re.split(r"(?i)<br\s*/?>", raw_val):
+        for line in re.split(r"(?i)(?:<br\s*/?>|\r?\n)", raw_val):
             clean_line = re.sub(r"<[^>]+>", "", line).strip()
             if clean_line.endswith(".") and not clean_line.endswith("..."):
                 issues.append(

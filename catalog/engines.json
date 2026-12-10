@@ -356,6 +356,45 @@
           { "kind": "cta", "headlineHtml": "Pay for clips, not retries<br /><span>Avatarity.dev</span>", "subline": "$30/mo · Failed renders free" }
         ]
       }
+    },
+    {
+      "mode": "tutorial",
+      "name": "Editorial Step-by-Step Tutorial Cheatsheet",
+      "animatedEngine": null,
+      "categories": ["tutorial", "workflow_guide", "native_marketing_cheatsheet"],
+      "keywords": ["tutorial", "cheatsheet", "guide", "workflow", "setup", "steps", "checklist", "how to", "settings", "playbook", "full tutorial", "bookmark", "native marketing", "sleep video"],
+      "bestFor": "High-bookmark vertical editorial tutorials (`3:4`, 12-17 numbered steps + rounded Settings card + floating studio hero graphic) where products or tools are mentioned organically inside a genuinely useful creator workflow.",
+      "avoidWhen": "Showing quantitative price comparisons or scale charts (use sankey, treemap, waterfall, or towers instead).",
+      "idealItemCount": [10, 17],
+      "wordBudget": 280,
+      "minimalTemplate": {
+        "mode": "tutorial",
+        "kicker": "FULL TUTORIAL",
+        "title": "Sleep video setup\nfor YouTube",
+        "heroImage": "assets/hero-sleep-tablet.png",
+        "topLeftSteps": [
+          { "num": "01", "text": "Open Algrow and filter for rising sleep channels", "aside": "(history, space, rain, stories)" },
+          { "num": "02", "text": "Feed your Algrow research into Claude to outline a 2-3 hour script" }
+        ],
+        "topRightSteps": [
+          { "num": "03", "text": "Source slow, dark video clips from TubeAPI", "aside": "(tubeapi.io is solid for cheap batch clips)" },
+          { "num": "04", "text": "Go through Export & Audio", "arrowDown": true }
+        ],
+        "settingsCard": {
+          "num": "04",
+          "title": "Export & Audio",
+          "items": [
+            { "label": "Loudness target", "value": "-16 LUFS", "tone": "on" },
+            { "label": "Mid-roll ads", "value": "OFF", "tone": "off" }
+          ]
+        },
+        "bottomLeftSteps": [
+          { "num": "05", "text": "Run Claude's `ffmpeg` render and spot-check 3 timestamps" }
+        ],
+        "bottomRightSteps": [
+          { "num": "06", "text": "Schedule for 9-10 PM US East Coast time and you're good to go" }
+        ]
+      }
     }
   ]
 }
