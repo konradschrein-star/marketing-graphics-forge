@@ -199,12 +199,21 @@
         return node;
       };
 
-      const qColors = spec.quadrantFills || {
-        topLeft: "rgba(236, 253, 245, 0.55)",
-        topRight: "rgba(238, 242, 246, 0.55)",
-        bottomLeft: "rgba(244, 244, 245, 0.55)",
-        bottomRight: "rgba(254, 242, 242, 0.50)",
-      };
+      const themeBg = (window.__FORGE_THEME && window.__FORGE_THEME.cssVars && window.__FORGE_THEME.cssVars["--bg"]) || "#FFFFFF";
+      const isDarkTheme = /^#0[0-9a-f]|^#1[0-9a-f]/i.test(themeBg.trim());
+      const qColors = spec.quadrantFills || (isDarkTheme
+        ? {
+            topLeft: "rgba(47, 106, 76, 0.14)",
+            topRight: "rgba(122, 148, 176, 0.09)",
+            bottomLeft: "rgba(255, 255, 255, 0.02)",
+            bottomRight: "rgba(185, 28, 28, 0.11)",
+          }
+        : {
+            topLeft: "rgba(236, 253, 245, 0.55)",
+            topRight: "rgba(238, 242, 246, 0.55)",
+            bottomLeft: "rgba(244, 244, 245, 0.55)",
+            bottomRight: "rgba(254, 242, 242, 0.50)",
+          });
       svg.appendChild(el("rect", { x: PAD.left, y: PAD.top, width: midX - PAD.left, height: midY - PAD.top, fill: qColors.topLeft }));
       svg.appendChild(el("rect", { x: midX, y: PAD.top, width: PAD.left + plotW - midX, height: midY - PAD.top, fill: qColors.topRight }));
       svg.appendChild(el("rect", { x: PAD.left, y: midY, width: midX - PAD.left, height: PAD.top + plotH - midY, fill: qColors.bottomLeft }));

@@ -1,0 +1,53 @@
+{
+  "mode": "waterfall",
+  "title": "What a Full YouTube Tool Stack Costs",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "TUBEAPI.IO",
+  "yMax": 380,
+  "provenance": {
+    "collectedAtUtc": "2026-12-11T22:50:00Z",
+    "datasetFile": "data/youtube-tools-verified-dec-2026.json",
+    "notes": "Typical fragmented faceless YouTube SaaS bill: Claude Pro ($20) + Algrow Starter ($25) = $45 core research/script; plus Pikzels ($39 thumbnails) + ElevenLabs Pro ($99 voice) + TubeGen Starter ($149 video) = $332/mo total. Replacing thumbnails, voice & video with TubeAPI Starter ($30) drops the entire stack to $75/mo."
+  },
+  "steps": [
+    {
+      "label": "Claude + Algrow",
+      "value": 45,
+      "valueLabel": "$45",
+      "kind": "start",
+      "tone": "muted"
+    },
+    {
+      "label": "Thumbnails",
+      "value": 39,
+      "valueLabel": "+$39",
+      "kind": "delta",
+      "tone": "amber"
+    },
+    {
+      "label": "AI Voices",
+      "value": 99,
+      "valueLabel": "+$99",
+      "kind": "delta",
+      "tone": "amber"
+    },
+    {
+      "label": "AI Video",
+      "value": 149,
+      "valueLabel": "+$149",
+      "kind": "delta",
+      "tone": "warn"
+    },
+    {
+      "label": "Old Stack",
+      "value": 332,
+      "valueLabel": "$332/mo",
+      "kind": "total",
+      "tone": "dark",
+      "featured": true
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "mode": "quadrant",
+  "title": "YouTube Tools: Value vs Cost",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "TUBEAPI.IO",
+  "hideTicks": true,
+  "provenance": {
+    "collectedAtUtc": "2026-12-11T22:50:00Z",
+    "datasetFile": "data/youtube-tools-verified-dec-2026.json",
+    "sourceUrls": [
+      "https://tubeapi.io",
+      "https://claude.com",
+      "https://algrow.online",
+      "https://nexlev.io",
+      "https://makina.so",
+      "https://1of10.com",
+      "https://tubegen.ai",
+      "https://vidrush.ai",
+      "https://invideo.io",
+      "https://elevenlabs.io"
+    ],
+    "notes": "X-axis plots published monthly cost (log scale, left = cheaper, right = pricier): vidIQ $19, Claude $20, Gemini $20, TubeAPI $30 Starter, Algrow $35 avg ($25-$45), Pikzels $39, NexLev $42 Pro, InVideo $60 Plus, 1of10 $89 Pro, ElevenLabs $99 Pro, VidRush $99 Starter, Makina ~$155 custom operator runtime, TubeGen $297 Pro. Y-axis reflects overall creator workflow value."
+  },
+  "xAxis": {
+    "title": "Monthly Cost (Cheaper Left)",
+    "min": 14,
+    "max": 360,
+    "split": 55,
+    "scale": "log",
+    "invert": false
+  },
+  "yAxis": {
+    "title": "Creator Value",
+    "min": 25,
+    "max": 100,
+    "split": 62
+  },
+  "quadrants": {
+    "topLeft": { "label": "Sweet Spot", "tone": "good" },
+    "topRight": { "label": "Powerhouse", "tone": "brand" },
+    "bottomLeft": { "label": "Budget Pick", "tone": "neutral" },
+    "bottomRight": { "label": "Overpriced", "tone": "warn" }
+  },
+  "items": [
+    { "name": "TubeAPI", "x": 30, "y": 95, "featured": true },
+    { "name": "Claude", "x": 20, "y": 87 },
+    { "name": "Algrow", "x": 35, "y": 81 },
+    { "name": "Gemini", "x": 20, "y": 73 },
+    { "name": "NexLev", "x": 42, "y": 67 },
+    { "name": "1of10", "x": 89, "y": 77 },
+    { "name": "ElevenLabs", "x": 99, "y": 67 },
+    { "name": "Makina", "x": 155, "y": 71 },
+    { "name": "Pikzels", "x": 39, "y": 49 },
+    { "name": "vidIQ", "x": 19, "y": 41 },
+    { "name": "InVideo", "x": 65, "y": 39 },
+    { "name": "VidRush", "x": 105, "y": 43 },
+    { "name": "TubeGen", "x": 297, "y": 47 }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "collectedAtUtc": "2026-12-11T22:50:00Z",
+  "category": "YouTube Creator & Faceless Automation Tools (2026)",
+  "sourceUrls": [
+    "https://tubeapi.io",
+    "https://claude.com",
+    "https://algrow.online",
+    "https://nexlev.io",
+    "https://makina.so",
+    "https://1of10.com",
+    "https://tubegen.ai",
+    "https://vidrush.ai",
+    "https://viewstats.com",
+    "https://invideo.io",
+    "https://elevenlabs.io",
+    "https://pikzels.com",
+    "https://vidiq.com"
+  ],
+  "tools": [
+    { "name": "TubeAPI", "role": "Flat-rate AI video (Veo 3.1, Omni, Seedance soon), images (Nano Banana), voice & footage analysis", "monthlyUsd": 30, "proUsd": 70, "videoMinutesPer100Usd": 888, "notes": "Starter $30/mo = 2,000 8s Veo clips (266.7 min) + 5,000 images = 888 min per $100 (1,524 min/$100 on $70 Pro)." },
+    { "name": "Claude", "role": "Scripting, Claude Code ffmpeg editing & MCP workflows", "monthlyUsd": 20, "proUsd": 100 },
+    { "name": "Gemini", "role": "Google AI Pro — research, multimodal video understanding & 5TB storage", "monthlyUsd": 20, "proUsd": 100 },
+    { "name": "Algrow", "role": "YouTube niche & outlier research, desktop AI & MCP", "monthlyUsd": 25, "proUsd": 45 },
+    { "name": "NexLev", "role": "YouTube niche finder, Chrome extension & RPM predictor", "monthlyUsd": 42, "liteUsd": 13 },
+    { "name": "Makina", "role": "Custom AI agent runtimes & DaVinci Resolve editing integrations (makina.so)", "monthlyUsd": 150, "notes": "Custom/usage-based agency & operator runtime positioning." },
+    { "name": "1of10", "role": "YouTube outlier research & packaging AI", "monthlyUsd": 89, "basicUsd": 19 },
+    { "name": "ElevenLabs", "role": "AI voiceover & cloning (Pro 10h/mo)", "monthlyUsd": 99, "creatorUsd": 22 },
+    { "name": "Pikzels", "role": "AI YouTube thumbnail generation (monthly Essential)", "monthlyUsd": 39, "annualUsd": 27 },
+    { "name": "Viewstats", "role": "YouTube analytics & outlier tracking (Pro)", "monthlyUsd": 50 },
+    { "name": "vidIQ", "role": "YouTube SEO & Chrome extension (Boost)", "monthlyUsd": 19, "maxUsd": 49 },
+    { "name": "InVideo", "role": "Prompt-to-video credit SaaS (Plus/Max generative)", "monthlyUsd": 60, "maxUsd": 150, "videoMinutesPer100Usd": 33 },
+    { "name": "VidRush", "role": "Credit-metered long-form AI video (Starter 45 min / $99)", "monthlyUsd": 99, "proUsd": 239, "videoMinutesPer100Usd": 45 },
+    { "name": "TubeGen", "role": "Credit-metered faceless AI video (Pro 148 min / $297)", "monthlyUsd": 297, "starterUsd": 149, "videoMinutesPer100Usd": 50 }
+  ]
+}

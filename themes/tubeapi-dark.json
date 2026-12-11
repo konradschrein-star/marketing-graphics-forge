@@ -1,0 +1,33 @@
+{
+  "name": "tubeapi-dark",
+  "description": "TubeAPI.io Dark Mode — #08090A neutral obsidian ground, hairline borders, #7A94B0 Slate Blue accents, #93C2A6 muted green, and TubeAPI play-screen mark.",
+  "watermark": "TUBEAPI.IO",
+  "logoMarkSvg": "<svg width='21' height='21' viewBox='0 0 24 24' fill='none' aria-hidden='true'><rect x='2' y='4' width='20' height='16' rx='4' stroke='#FCFCFC' stroke-width='2.2'/><path d='M10 8.5L16 12L10 15.5V8.5Z' fill='#FCFCFC'/></svg>",
+  "cssVars": {
+    "--bg": "#08090A",
+    "--panel": "#111316",
+    "--border": "#22252A",
+    "--text": "#F5F7FA",
+    "--text-secondary": "#9AA3AF",
+    "--slate-main": "#7A94B0",
+    "--slate-ink": "#94AEC9",
+    "--slate-darkest": "#E4ECF5",
+    "--slate-pale": "#33475E",
+    "--slate-tint": "#141D27"
+  },
+  "styleOverridesCss": "html, body, #canvas, #stage, #root { background: #08090A !important; color: #F5F7FA !important; } .logo-box, .brand-icon-pill, #end-mark, .cta-mark { background: #1D2B3A !important; border: 1px solid #33475E !important; } .watermark svg { display: none !important; } .hero-matrix-box, .bonus-panel, .end-tag, .pt-card, .gap-callout, .card, .row, .sankey-panel, .db-row, .rank-pill, .side-tag, .legend, .micro-chip, .point-row, .page-chip { background: #111316 !important; border-color: #242830 !important; color: #F5F7FA !important; } .sankey-panel.single { background: transparent !important; border-color: transparent !important; } .tm-tile.mid, .tm-tile.large, .tm-tile.small { background: #13161B !important; border-color: #242830 !important; color: #F5F7FA !important; } .tm-tile.tiny { background: #1E2229 !important; border-color: #323842 !important; } .hero-card, .row.featured, .card.featured, .end-tag.featured, .pt-card.featured, .sankey-panel.featured, .db-row.featured, .rank-pill.featured, .side-tag.featured, .point-row.featured, .stat-card { background: #141D27 !important; border-color: #7A94B0 !important; } .tier-row { background: #111316 !important; border-color: #242830 !important; } .tier-label { background: #161A20 !important; color: #DCE5F0 !important; border-right-color: #242830 !important; } .quad-stamp.good { background: #0E2419 !important; color: #93C2A6 !important; border-color: #224C36 !important; } .quad-stamp.brand { background: #141D27 !important; color: #B8CCE0 !important; border-color: #33475E !important; } .quad-stamp.neutral { background: #16191F !important; color: #C5CDD8 !important; border-color: #2A2F38 !important; } .quad-stamp.warn, .rank-pill.dead, .drop-tag, .delta-pill.warn { background: #291316 !important; color: #F2A2A2 !important; border-color: #6B2329 !important; } .delta-pill.good { background: #0E2419 !important; color: #93C2A6 !important; border-color: #224C36 !important; } svg text { fill: #9AA3AF; } svg rect[fill='none'] { stroke: #2D333D; } svg line[stroke='#E4E4E7'], svg line[stroke='#D4D4D8'] { stroke: #22262E; } svg line[stroke='#A1A1AA'] { stroke: #39414E; } svg line[stroke='#F4F4F5'] { stroke: #15181E; } svg path[stroke='#FFFFFF'], svg line[stroke='#FFFFFF'], svg circle[stroke='#FFFFFF'] { stroke: #08090A; } .settings-card { background: #111316 !important; border: 1px solid #242830 !important; } .step { border-bottom-color: #1C2027 !important; } .body, .setting-label { color: #E4E8EE !important; } .card-title, .title { color: #F5F7FA !important; } code { background: #1A1E25 !important; color: #F5F7FA !important; border: 1px solid #2A303B !important; } .val-on { color: #93C2A6 !important; } .hero-visual img { mix-blend-mode: normal !important; }",
+  "three": {
+    "background": "#08090A",
+    "floor": "#101216",
+    "grid": "#22262E",
+    "pillar": "#39404B",
+    "pillarCap": "#4C5563",
+    "pillarFeatured": "#5C7896",
+    "pillarFeaturedCap": "#7A94B0",
+    "plinth": "#22262E",
+    "plinthFeatured": "#33475E",
+    "hemiSky": "#DCE6F2",
+    "hemiGround": "#15181E",
+    "fillLight": "#33475E"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "mode": "tier",
+  "title": "2026 YouTube Tool Tier List",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "TUBEAPI.IO",
+  "hideChips": true,
+  "provenance": {
+    "collectedAtUtc": "2026-12-11T22:50:00Z",
+    "datasetFile": "data/youtube-tools-verified-dec-2026.json",
+    "notes": "Editorial value-for-money tier ranking across 2026 YouTube creator & faceless automation tools. Zero fake precision — bold names only."
+  },
+  "tiers": [
+    {
+      "letter": "S",
+      "label": "Must-Have",
+      "bg": "#EEF2F6",
+      "color": "#22303F",
+      "items": [
+        { "name": "TubeAPI", "featured": true },
+        { "name": "Claude" },
+        { "name": "Algrow" }
+      ]
+    },
+    {
+      "letter": "A",
+      "label": "Strong",
+      "bg": "#F4F5F7",
+      "color": "#334155",
+      "items": [
+        { "name": "Gemini" },
+        { "name": "NexLev" },
+        { "name": "1of10" }
+      ]
+    },
+    {
+      "letter": "B",
+      "label": "Niche",
+      "bg": "#F4F4F5",
+      "color": "#52525B",
+      "items": [
+        { "name": "Makina" },
+        { "name": "ElevenLabs" },
+        { "name": "Viewstats" },
+        { "name": "Pikzels" }
+      ]
+    },
+    {
+      "letter": "C",
+      "label": "Overpriced",
+      "bg": "#FEF2F2",
+      "color": "#991B1B",
+      "items": [
+        { "name": "TubeGen" },
+        { "name": "VidRush" },
+        { "name": "InVideo" },
+        { "name": "vidIQ" }
+      ]
+    }
+  ]
+}

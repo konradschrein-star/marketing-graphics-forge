@@ -1,0 +1,20 @@
+{
+  "mode": "treemap",
+  "title": "AI Video Minutes for $100",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "TUBEAPI.IO",
+  "provenance": {
+    "collectedAtUtc": "2026-12-11T22:50:00Z",
+    "datasetFile": "data/youtube-tools-verified-dec-2026.json",
+    "notes": "Verified published video output normalized per $100: TubeAPI Starter ($30/mo = 2,000 8s clips = 266.7 min -> 888 min/$100; Pro is 1,524 min/$100), TubeGen Pro ($297/mo = 148 min -> 50 min/$100), VidRush Starter ($99/mo = 45 min -> 45 min/$100), InVideo generative tiers (~33 min/$100)."
+  },
+  "items": [
+    { "name": "TubeAPI", "value": 888, "valueLabel": "888 min", "featured": true },
+    { "name": "TubeGen", "value": 50, "valueLabel": "50 min" },
+    { "name": "VidRush", "value": 45, "valueLabel": "45 min" },
+    { "name": "InVideo", "value": 33, "valueLabel": "33 min" }
+  ]
+}
